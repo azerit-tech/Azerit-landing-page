@@ -457,7 +457,8 @@ button {
    compact, the title comes up under the bar */
 .hero-flat {
   min-height: 0;
-  background: linear-gradient(to bottom, rgb(var(--sky-rgb)) 0%, var(--hero-tint) 100%);
+  /* the sky pale, as the home's clouds are: half the pink over the white */
+  background: linear-gradient(to bottom, rgba(var(--sky-rgb), 0.5) 0%, var(--hero-tint) 100%), var(--bg);
 }
 .hero-flat .hero-stage-text {
   padding-top: 160px;
@@ -492,7 +493,7 @@ button {
    melting into the page's white under the byline, as no panel follows */
 .hero-narrow {
   padding: 112px 0 36px;
-  background: linear-gradient(to bottom, rgb(var(--sky-rgb)) 0%, var(--hero-tint) 52%, var(--bg) 100%);
+  background: linear-gradient(to bottom, rgba(var(--sky-rgb), 0.5) 0%, rgba(var(--hero-tint-rgb), 0.7) 45%, rgba(var(--hero-tint-rgb), 0) 100%), var(--bg);
 }
 @media (max-width: 900px) {
   .hero-narrow {

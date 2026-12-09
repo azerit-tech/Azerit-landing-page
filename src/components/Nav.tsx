@@ -35,7 +35,7 @@ export function TopBar({ sky = false }: { sky?: boolean }) {
   );
 }
 
-// `plain` is for the reading pages (/about, /blog): no rails or crossings,
+// `plain` is for the pages without rails (/engineers): no rails or crossings,
 // just a hairline above the line of links.
 // The footer carries the address: a recruiting firm you can't write to is
 // one you don't trust with a hire. "for engineers" is for the developers we
