@@ -129,14 +129,17 @@ const SITE_GRAPH = [
     publisher: { "@id": ORG_ID },
   },
   {
-    "@type": "SoftwareApplication",
-    "@id": `${SITE_URL}/#product`,
+    "@type": "ProfessionalService",
+    "@id": `${SITE_URL}/#service`,
     name: "Azerit",
     url: `${SITE_URL}/`,
-    applicationCategory: "BusinessApplication",
-    operatingSystem: "Web",
     description:
-      "Azerit analyzes GitHub to find the developers who have already built what you are hiring for, scores them on their public code, contacts them about their work, and sends you the one who fits.",
+      "Azerit recruits engineers from their code: it finds on GitHub the developers who have already built what you are hiring for, reads their work, reaches out, and sends you the one who fits.",
+    serviceType: "Software engineer recruitment",
+    areaServed: [
+      { "@type": "City", name: "Paris" },
+      { "@type": "AdministrativeArea", name: "Île-de-France" },
+    ],
     // a fee per hire, set on the first call: no fixed price to publish
     offers: {
       "@type": "Offer",
@@ -144,7 +147,7 @@ const SITE_GRAPH = [
       url: `${SITE_URL}/pricing`,
       description: "One fee per engineer hired, quoted on the role. No hire, no fee.",
     },
-    publisher: { "@id": ORG_ID },
+    provider: { "@id": ORG_ID },
   },
 ];
 
