@@ -44,7 +44,7 @@ End on a question that takes five seconds to answer: "Interested?" or "Open to a
 
 > Hi Léa, your lock-free matching engine in rt-order-matching caught my eye. We're building a trading system with similar latency challenges and looking for a Rust engineer. Interested?
 
-That's the whole email. It's short because the research happened before it was written.
+That's the whole email. It's short because the research happened before it was written. Where that research fits in the rest of the hiring process: [how to hire a developer](/blog/comment-recruter-un-developpeur).
 
 That research is the part Azerit does for you: it finds the engineers whose code matches your role and drafts each first email around their own work. [Try it on one of your open roles](/try).
 `,
@@ -83,7 +83,7 @@ Terminez sur une question à laquelle on répond en cinq secondes : « Ça t'int
 
 > Salut Léa, ton moteur de matching lock-free dans rt-order-matching m'a tapé dans l'œil. On construit un système de trading avec des contraintes de latence proches et on cherche un ingénieur Rust. Ça t'intéresse ?
 
-C'est tout l'email. Il est court parce que la recherche a eu lieu avant de l'écrire.
+C'est tout l'email. Il est court parce que la recherche a eu lieu avant de l'écrire. Où cette recherche s'insère dans le reste du recrutement : [comment recruter un développeur](/blog/comment-recruter-un-developpeur).
 
 Cette recherche, c'est la partie qu'Azerit fait pour vous : il trouve les ingénieurs dont le code correspond à votre poste et rédige chaque premier email autour de leur propre travail. [Essayez-le sur un de vos postes ouverts](/try).
 `,

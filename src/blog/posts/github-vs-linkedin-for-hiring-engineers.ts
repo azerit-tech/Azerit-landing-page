@@ -73,7 +73,7 @@ The combination we recommend:
 2. **Check on LinkedIn.** For each name, look at the career context: current company, seniority, location, whether a move makes sense now.
 3. **Write about the work.** Open the message with what you saw on GitHub, not with the job description.
 
-This finds people a LinkedIn search misses, and it gives you a better reason to write to them than anyone else has.
+This finds people a LinkedIn search misses, and it gives you a better reason to write to them than anyone else has. The whole process, from the search to the interview, is in [how to hire a developer](/blog/comment-recruter-un-developpeur).
 
 It's also exactly the work Azerit does for you: it reads GitHub for the engineers who have already built what you're hiring for, shows the projects behind each score, finds a professional email and drafts a first message about their own code. [Try it on one of your roles](/try).
 `,
@@ -141,7 +141,7 @@ La combinaison qu'on recommande :
 2. **Vérifier sur LinkedIn.** Pour chaque nom, regardez le contexte de carrière : entreprise actuelle, séniorité, localisation, et si un changement a du sens maintenant.
 3. **Écrire sur le travail.** Ouvrez le message sur ce que vous avez vu sur GitHub, pas sur la fiche de poste.
 
-Vous trouvez ainsi des gens qu'une recherche LinkedIn rate, avec une meilleure raison de leur écrire que n'importe qui d'autre.
+Vous trouvez ainsi des gens qu'une recherche LinkedIn rate, avec une meilleure raison de leur écrire que n'importe qui d'autre. Tout le processus, de la recherche à l'entretien, est dans [comment recruter un développeur](/blog/comment-recruter-un-developpeur).
 
 C'est aussi exactement le travail qu'Azerit fait pour vous : il lit GitHub pour trouver les ingénieurs qui ont déjà construit ce que vous recrutez, montre les projets derrière chaque score, trouve un email professionnel et rédige un premier message sur leur propre code. [Essayez-le sur un de vos postes](/try).
 `,

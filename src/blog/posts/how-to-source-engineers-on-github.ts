@@ -112,7 +112,7 @@ GitHub is not a messaging platform, and engineers notice when they are treated a
 
 Done properly, this takes time. Expect 15 to 30 minutes per good candidate between the project search, reading the profile and writing a message that isn't generic. For one role, that's a day or two to get a shortlist of twenty.
 
-Keep a simple sheet per role: login, the project that brought you to them, what you noticed, the date of your message, the answer. After two or three roles, you'll know which searches work for your stack.
+Keep a simple sheet per role: login, the project that brought you to them, what you noticed, the date of your message, the answer. After two or three roles, you'll know which searches work for your stack. For the steps after sourcing, up to the interview, see [how to hire a developer](/blog/comment-recruter-un-developpeur).
 
 That day or two is exactly what Azerit automates. You describe the role in one sentence; it searches the projects and the contributions, ranks the engineers who have already built something close, shows the work behind each score, finds a professional email and drafts a first message about their own code. If you'd rather see it than do it by hand, [try it on one of your roles](/try).
 
@@ -207,7 +207,7 @@ GitHub n'est pas une messagerie, et les ingénieurs sentent tout de suite quand 
 
 Bien fait, c'est long. Comptez 15 à 30 minutes par bon candidat entre la recherche de projets, la lecture du profil et un message qui ne soit pas générique. Pour un poste, ça fait un à deux jours pour une shortlist de vingt personnes.
 
-Tenez un tableau simple par poste : identifiant, le projet qui vous a menés à la personne, ce que vous avez remarqué, la date du message, la réponse. Après deux ou trois postes, vous saurez quelles recherches marchent pour votre stack.
+Tenez un tableau simple par poste : identifiant, le projet qui vous a menés à la personne, ce que vous avez remarqué, la date du message, la réponse. Après deux ou trois postes, vous saurez quelles recherches marchent pour votre stack. Pour les étapes qui suivent le sourcing, jusqu'à l'entretien, voir [comment recruter un développeur](/blog/comment-recruter-un-developpeur).
 
 Ce jour ou deux, c'est exactement ce qu'Azerit automatise. Vous décrivez le poste en une phrase ; il cherche dans les projets et les contributions, classe les ingénieurs qui ont déjà construit quelque chose de proche, montre le travail derrière chaque score, trouve un email professionnel et rédige un premier message sur leur propre code. Si vous préférez le voir que le faire à la main, [essayez-le sur un de vos postes](/try).
 

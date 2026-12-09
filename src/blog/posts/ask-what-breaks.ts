@@ -35,7 +35,7 @@ Then comes a paid trial, on real tasks, with one candidate at a time.
 
 It applies well beyond GTM engineers. For an engineer, the right question is no longer "implement a cache." It's "tell me about the last time a cache failed on you in production."
 
-And often, the answer is already written down somewhere: in an issue, a PR, a public post-mortem.
+And often, the answer is already written down somewhere: in an issue, a PR, a public post-mortem. The interview is one step; the others are in [how to hire a developer](/blog/comment-recruter-un-developpeur).
 `,
   },
   fr: {
@@ -57,7 +57,7 @@ Ensuite, un essai payé, sur de vraies tâches, avec un seul candidat à la fois
 
 Ça vaut bien au-delà des GTM engineers. Pour un ingénieur, la bonne question n'est plus « implémente un cache ». C'est « raconte-moi la dernière fois qu'un cache t'a lâché en prod ».
 
-Et souvent, la réponse est déjà écrite quelque part : dans une issue, une PR, un post-mortem public.
+Et souvent, la réponse est déjà écrite quelque part : dans une issue, une PR, un post-mortem public. L'entretien n'est qu'une étape ; les autres sont dans [comment recruter un développeur](/blog/comment-recruter-un-developpeur).
 `,
   },
 };
