@@ -12,6 +12,7 @@ import { PageEnd } from "../components/PageEnd";
 import { href, useLang, type Lang } from "../lang";
 import { homeTitle, usePageTitle } from "../meta";
 import { FAQ } from "../faq";
+import { FEES } from "../fees";
 
 // The page's words, in its two languages. Under each key the notes say what
 // the piece is for; the French says the same thing, not more.
@@ -24,20 +25,20 @@ type Words = {
   why: { lead: string; text: string; href?: string; more?: string }[];
   quote: string;
   quoteRole: string;
-  people: string;
   how: string;
   steps: { title: string; text: string }[];
   hireTitle: string;
   hire: { day: string; text: string }[];
   teamAlt: string;
   team: string;
-  // the four sales sections (Jacques's SEO audit, 2026-12-09): who we work
-  // for, the roles, the fees, the questions. Nothing here that the site or
-  // Jacques has not already said, and no figure: no price, no percentage,
-  // no delay
-  forWhom: { title: string; text: string; guide: string; guideLink: string };
+  // the sales sections (Jacques's SEO audit, 2026-12-09): who we work for,
+  // the roles, the fees (src/fees.ts), the questions (src/faq.tsx). Nothing
+  // here that the site or Jacques has not already said, and no figure: no
+  // price, no percentage, no delay
+  forWhom: { title: string; text: string; guide: string; guideLink: string; alt: string };
+  // the title of the people's section, and the roles in one line under it
   roles: { title: string; list: string[] };
-  fees: { title: string; tiles: { lead: string; text?: string }[]; more: string };
+  feesAlt: string;
 };
 
 const T: Record<Lang, Words> = {
@@ -64,7 +65,6 @@ const T: Record<Lang, Words> = {
     // Gauthier Favier (CEO, Auditoo) before it ships
     quote: "They didn't send us a pile of CVs. They sent us one engineer, and we hired him.",
     quoteRole: "CEO, Auditoo",
-    people: "The kinds of engineers we find",
     how: "How it works",
     // The four steps of a search, the four stations of the picture: an
     // explicit title, one line on what it means for the hire. Azerit does the
@@ -93,20 +93,13 @@ const T: Record<Lang, Words> = {
       // the home's link to the hiring guide (SEO audit, 2026-12-09)
       guide: "Hiring on your own?",
       guideLink: "Our guide: how to hire a developer",
+      alt: "A voxel startup office on a patch of grass, two engineers at the door, the Eiffel Tower behind",
     },
     roles: {
       title: "The engineers we recruit",
       list: ["Backend engineer", "Full-stack engineer", "Data engineer", "Lead developer", "CTO"],
     },
-    fees: {
-      title: "Fees",
-      tiles: [
-        { lead: "One fee per engineer hired.", text: "Set on the first call, from the role." },
-        { lead: "Invoiced when you hire.", text: "Nothing to pay to start the search." },
-        { lead: "No subscription." },
-      ],
-      more: "the details on the pricing page",
-    },
+    feesAlt: "Voxel figures: a recruiter and a founder shake hands beside an engineer at a laptop",
   },
   fr: {
     // not the English title in French: the words a French buyer searches for
@@ -132,7 +125,6 @@ const T: Record<Lang, Words> = {
     // envoyé un seul ingénieur, et nous l'avons recruté."
     quote: "",
     quoteRole: "CEO, Auditoo",
-    people: "Le genre d'ingénieurs que nous trouvons",
     how: "Notre méthode",
     steps: [
       { title: "Les trouver sur GitHub", text: "Les développeurs qui construisent déjà ce pour quoi vous recrutez." },
@@ -154,20 +146,13 @@ const T: Record<Lang, Words> = {
       text: "Nous recrutons des ingénieurs logiciels pour les startups et les PME tech, à Paris et en Île-de-France. Du recrutement informatique fait par des ingénieurs\u00a0: nous lisons le code avant de vous présenter quelqu'un.",
       guide: "Vous recrutez seul\u00a0?",
       guideLink: "Notre guide\u00a0: comment recruter un développeur",
+      alt: "Un bureau de startup en voxels sur un carré d'herbe, deux ingénieurs devant la porte, la tour Eiffel derrière",
     },
     roles: {
       title: "Les ingénieurs que nous recrutons",
       list: ["Ingénieur backend", "Ingénieur full-stack", "Ingénieur data", "Lead dev", "CTO"],
     },
-    fees: {
-      title: "Honoraires",
-      tiles: [
-        { lead: "Un honoraire par ingénieur embauché.", text: "Fixé au premier appel, à partir du poste." },
-        { lead: "Facturé à l'embauche.", text: "Rien à payer pour lancer la recherche." },
-        { lead: "Pas d'abonnement." },
-      ],
-      more: "le détail sur la page Tarifs",
-    },
+    feesAlt: "Personnages voxels\u00a0: une recruteuse et un fondateur se serrent la main, à côté d'un ingénieur devant son ordinateur",
   },
 };
 
@@ -185,6 +170,7 @@ export function Landing() {
   const lang = useLang();
   const t = T[lang];
   const faq = FAQ[lang];
+  const fees = FEES[lang];
   usePageTitle(homeTitle(lang));
 
   return (
@@ -289,42 +275,34 @@ export function Landing() {
           unbroken to the footer */}
       <Seam />
 
-      {/* who we work for and where, in one short paragraph; then the roles,
-          a tile each (the sales sections, see T) */}
+      {/* who we work for and where: the words on the left, a startup's
+          office in Paris on the right, the way "Who we are" sets its picture
+          beside its words */}
       <section className="band">
-        <div className="container sell">
-          <h2>{t.forWhom.title}</h2>
-          <p className="sell-lede">{t.forWhom.text}</p>
-          <p className="sell-lede">
-            {t.forWhom.guide}{" "}
-            <Link to={href(lang, "/blog/comment-recruter-un-developpeur")}>{t.forWhom.guideLink}</Link>
-          </p>
+        <div className="container duo">
+          <div className="duo-side">
+            <h2>{t.forWhom.title}</h2>
+            <p className="duo-lede">{t.forWhom.text}</p>
+            <p className="duo-more">
+              {t.forWhom.guide}{" "}
+              <Link to={href(lang, "/blog/comment-recruter-un-developpeur")}>{t.forWhom.guideLink}</Link>
+            </p>
+          </div>
+          <img className="duo-pic" src="/home/for-whom.webp" alt={t.forWhom.alt} width={840} height={840} loading="lazy" />
         </div>
       </section>
 
       <Seam />
 
-      <section className="band">
-        <div className="container sell">
-          <h2>{t.roles.title}</h2>
-          <ul className="sell-grid sell-roles">
-            {t.roles.list.map((role) => (
-              <li key={role} className="bento-tile">
-                {role}
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <Seam />
-
-      {/* the kinds of engineers we find, as people of the hero's world
-          (People). No lede: "already interested in your role" was tried and
-          dropped, every agency can say it (2026-11-04) */}
+      {/* the engineers we recruit: the roles in one line, then four of the
+          kinds we find, as people of the hero's world (People). No lede:
+          "already interested in your role" was tried and dropped, every
+          agency can say it (2026-11-04). The roles had a band of five tiles
+          to themselves, a name each: empty (2026-12-10) */}
       <section className="band">
         <div className="container people">
-          <h2>{t.people}</h2>
+          <h2>{t.roles.title}</h2>
+          <p className="people-roles">{t.roles.list.join(" · ")}</p>
           <People lang={lang} />
         </div>
       </section>
@@ -388,25 +366,22 @@ export function Landing() {
 
       <Seam />
 
-      {/* the fees, in the bridge's tiles and other words than its "you pay
-          when you hire" tile; how much is never written, the pricing page
-          says how */}
+      {/* the fees: three points (src/fees.ts, shared with the pricing page)
+          beside the handshake; how much is never written */}
       <section className="band">
-        <div className="container sell">
-          <h2>{t.fees.title}</h2>
-          <ul className="sell-grid sell-fees">
-            {t.fees.tiles.map((tile, i) => (
-              <li key={tile.lead} className="bento-tile bento-why">
-                <b>{tile.lead}</b>
-                {tile.text && <p>{tile.text}</p>}
-                {i === t.fees.tiles.length - 1 && (
-                  <Link to={href(lang, "/pricing")} className="why-link">
-                    {t.fees.more} <span aria-hidden>→</span>
-                  </Link>
-                )}
-              </li>
-            ))}
-          </ul>
+        <div className="container duo">
+          <div className="duo-side">
+            <h2>{fees.title}</h2>
+            <ul className="duo-points">
+              {fees.points.map((point) => (
+                <li key={point.lead}>
+                  <b>{point.lead}</b>
+                  <span>{point.text}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <img className="duo-pic" src="/home/fees.webp" alt={t.feesAlt} width={648} height={648} loading="lazy" />
         </div>
       </section>
 

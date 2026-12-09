@@ -1,133 +1,97 @@
-import type { ReactNode } from "react";
 import { usePageTitle, pageTitle } from "../meta";
 import { Link } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
-import { ContribBg } from "../components/ContribBg";
-import { LogoMark } from "../components/Logo";
+import { Hero } from "../components/Hero";
+import { Seam } from "../components/Seam";
 import { DemoLink } from "../components/DemoLink";
 import { href, useLang, type Lang } from "../lang";
+import { FEES } from "../fees";
 
-// The page's words, in its two languages. `included` and `quote` are lines
-// with a strong part or a link in them, cut around it.
+// The page's words, in its two languages. `title` and `quote` are lines with
+// an emphasised word or a link in them, cut around it. The three points
+// themselves are FEES (src/fees.ts), shared with the home.
 type Words = {
-  title: string;
-  card: string;
-  sub: string;
-  amount: string;
-  included: [strong: string, rest: string][];
-  billed: string;
-  features: string[];
+  title: [before: string, em: string, after: string];
+  promise: string;
+  alt: string;
   cta: string;
   quote: [before: string, link: string, after: string];
 };
 
 const T: Record<Lang, Words> = {
   en: {
-    title: "Pricing",
-    card: "Per hire",
-    sub: "We find the engineer, read the code, make the introduction. You pay when you hire, nothing before.",
-    amount: "No hire, no fee",
-    included: [
-      ["One fee", " per engineer hired, set on our first call from the role"],
-      ["Nothing", " to start a search, no retainer, no subscription"],
-    ],
-    billed: "Invoiced when the engineer signs · VAT not applicable",
-    features: [
-      "A search across the GitHub developers who have already built what you need",
-      "Their code read: commits, pull requests and reviews, not a CV",
-      "The one who fits, with the projects behind each skill in the role",
-      "Already contacted about their work, already interested when you meet",
-      "The founders on the call, from the job description to the signature",
-    ],
+    title: ["Pricing: no hire, no ", "fee", "."],
+    promise: "You pay when you hire, nothing before.",
+    alt: "Voxel figures: a recruiter and a founder shake hands beside an engineer at a laptop",
     cta: "Find My Engineer",
     quote: ["Or ", "book 30 minutes", " and we'll quote the fee on your role."],
   },
   fr: {
-    title: "Tarifs",
-    card: "À l'embauche",
-    sub: "Nous trouvons l'ingénieur, lisons son code et vous le présentons. Vous payez quand vous recrutez, rien avant.",
-    amount: "Sans embauche, rien à payer",
-    included: [
-      ["Un honoraire", " par ingénieur embauché, fixé à notre premier appel selon le poste"],
-      ["Rien", " pour lancer une recherche, ni acompte, ni abonnement"],
-    ],
-    billed: "Facturé à la signature de l'ingénieur · TVA non applicable",
-    features: [
-      "Une recherche parmi les développeurs GitHub qui ont déjà construit ce dont vous avez besoin",
-      "Leur code lu\u00a0: commits, pull requests et relectures de code, pas un CV",
-      "Celui qu'il vous faut, avec les projets derrière chaque compétence du poste",
-      "Déjà contacté à propos de son travail, déjà intéressé quand vous le rencontrez",
-      "Les fondateurs au téléphone, de la fiche de poste à la signature",
-    ],
+    // "honoraires": the word French buyers type (SEO audit, 2026-12-09)
+    title: ["Honoraires : sans embauche, ", "rien", " à payer."],
+    promise: "Vous payez quand vous recrutez, rien avant.",
+    alt: "Personnages voxels : une recruteuse et un fondateur se serrent la main, à côté d'un ingénieur devant son ordinateur",
     cta: "Trouver mon ingénieur",
     quote: ["Ou ", "réservez 30 minutes", " et nous chiffrons l'honoraire pour votre poste."],
   },
 };
 
-const strong = ([lead, rest]: [string, string]): ReactNode => (
-  <p key={lead}>
-    <strong>{lead}</strong>
-    {rest}
-  </p>
-);
-
 // Azerit is a recruiting service: the fee comes with the hire, not before.
 // The amount depends on the role and is set on the first call, so this page
-// says how we charge, not how much. (The page stays at /pricing for the
-// links already out there; it is no longer in the nav.)
+// says how we charge, not how much, and nothing else: the home's stage (Hero,
+// the handshake where the home has its words), then the bridge panel with the
+// three points and the way in. It replaced a card with a feature list that
+// repeated the home (2026-12-10). (The page stays at /pricing for the links
+// already out there; it is not in the nav.)
 export function Pricing() {
   const lang = useLang();
   const t = T[lang];
+  const fees = FEES[lang];
   usePageTitle(pageTitle(lang, "/pricing"));
 
   return (
     <>
-      <TopBar lang={lang} />
-      <div className="hero-zone">
-        <ContribBg />
-        <main className="pricing-wrap">
-          <h1 className="pricing-title">
-            <span className="pricing-title-text">
-              <span className="pricing-logo">
-                <LogoMark size={40} />
-              </span>
-              {t.title}
-            </span>
-          </h1>
+      <TopBar sky lang={lang} />
+      <main>
+        <Hero
+          title={
+            <>
+              {t.title[0]}
+              <em>{t.title[1]}</em>
+              {t.title[2]}
+            </>
+          }
+        >
+          <img className="hero-pic" src="/home/fees.webp" alt={t.alt} width={648} height={648} fetchPriority="high" />
+        </Hero>
 
-          <div className="price-grid price-grid-single">
-            <div className="price-card price-card-pro">
-              <h2>{t.card}</h2>
-              <p className="price-sub">{t.sub}</p>
-
-              <div className="price-amount">
-                <span className="amount amount-text">{t.amount}</span>
-              </div>
-              <div className="price-included">{t.included.map(strong)}</div>
-              <p className="price-billed">{t.billed}</p>
-
-              <ul className="price-features">
-                {t.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-
-              <div className="price-cta">
-                <Link to={href(lang, "/try")} className="btn-try" style={{ display: "block", textAlign: "center" }}>
-                  {t.cta}
-                </Link>
-                <p className="price-nocard">
-                  {t.quote[0]}
-                  <DemoLink className="demo-link" lang={lang}>
-                    {t.quote[1]}
-                  </DemoLink>
-                  {t.quote[2]}
-                </p>
-              </div>
+        <section className="bridge">
+          <div className="bridge-panel">
+            <h2>{t.promise}</h2>
+            <ul className="price-points">
+              {fees.points.map((point) => (
+                <li key={point.lead} className="bento-tile bento-why">
+                  <b>{point.lead}</b>
+                  <p>{point.text}</p>
+                </li>
+              ))}
+            </ul>
+            <div className="price-cta">
+              <Link to={href(lang, "/try")} className="btn-try">
+                {t.cta}
+              </Link>
+              <p>
+                {t.quote[0]}
+                <DemoLink className="demo-link" lang={lang}>
+                  {t.quote[1]}
+                </DemoLink>
+                {t.quote[2]}
+              </p>
             </div>
           </div>
-        </main>
-      </div>
+        </section>
+        <Seam />
+      </main>
       <Footer lang={lang} />
     </>
   );

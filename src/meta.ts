@@ -50,8 +50,9 @@ export const PAGES_FR = {
     desc: "Décrivez-nous votre poste. Nous trouvons sur GitHub l'ingénieur qui l'a déjà construit, lisons son code et vous le présentons. Sans embauche, rien à payer.",
   },
   "/pricing": {
-    title: "Tarifs · Azerit · Un honoraire à l'embauche, rien avant",
-    desc: "Un honoraire par ingénieur embauché, fixé au premier appel selon le poste. Ni acompte, ni abonnement, rien pour lancer une recherche : sans embauche, rien à payer.",
+    // "honoraires", "cabinet de recrutement": the words French buyers type (SEO audit, 2026-12-09)
+    title: "Honoraires · Cabinet de recrutement tech au succès · Azerit",
+    desc: "Les honoraires d'Azerit, cabinet de recrutement tech : un honoraire par ingénieur embauché, fixé au premier appel selon le poste. Ni acompte, ni abonnement : sans embauche, rien à payer.",
   },
   "/engineers": {
     title: "Vous avez reçu un message d'Azerit ? · Pour les ingénieurs",
