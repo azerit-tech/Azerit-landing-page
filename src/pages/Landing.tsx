@@ -30,6 +30,14 @@ type Words = {
   hire: { day: string; text: string }[];
   teamAlt: string;
   team: string;
+  // the four sales sections (Jacques's SEO audit, 2026-12-09): who we work
+  // for, the roles, the fees, the questions. Nothing here that the site or
+  // Jacques has not already said, and no figure: no price, no percentage,
+  // no delay
+  forWhom: { title: string; text: string };
+  roles: { title: string; list: string[] };
+  fees: { title: string; tiles: { lead: string; text?: string }[]; more: string };
+  faq: { title: string; items: { q: string; a: ReactNode }[] };
 };
 
 const T: Record<Lang, Words> = {
@@ -79,6 +87,43 @@ const T: Record<Lang, Words> = {
     ],
     teamAlt: "The two founders as voxel figures, reviewing code on a laptop",
     team: "Who we are",
+    forWhom: {
+      title: "A recruiting firm for startups and tech SMEs",
+      text: "We recruit software engineers for startups and small and mid-sized tech companies, in Paris and the Île-de-France region. Tech recruiting done by engineers: we read the code before we introduce anyone.",
+    },
+    roles: {
+      title: "The engineers we recruit",
+      list: ["Backend engineer", "Full-stack engineer", "Data engineer", "Lead developer", "CTO"],
+    },
+    fees: {
+      title: "Fees",
+      tiles: [
+        { lead: "One fee per engineer hired.", text: "Set on the first call, from the role." },
+        { lead: "Invoiced when you hire.", text: "Nothing to pay to start the search." },
+        { lead: "No subscription." },
+      ],
+      more: "the details on the pricing page",
+    },
+    faq: {
+      title: "Frequently asked questions",
+      items: [
+        { q: "How is the fee calculated?", a: "One fee per engineer hired, set on the first call, based on the role." },
+        { q: "What if we don't hire anyone?", a: "No hire, no fee." },
+        {
+          q: "How long until the first profile?",
+          a: (
+            <>
+              It depends on the role. <a href="#hire">The hire at Auditoo</a>, further up this page, shows one search
+              day by day.
+            </>
+          ),
+        },
+        {
+          q: "How is this different from an IT services firm?",
+          a: "We don't place consultants. We recruit engineers you hire as permanent employees, on your own team.",
+        },
+      ],
+    },
   },
   fr: {
     // not the English title in French: the words a French buyer searches for
@@ -116,6 +161,44 @@ const T: Record<Lang, Words> = {
     ],
     teamAlt: "Les deux fondateurs en personnages voxels, en train de relire du code sur un ordinateur portable",
     team: "Qui nous sommes",
+    forWhom: {
+      // "IT" and "informatique": the words French buyers type
+      title: "Un cabinet de recrutement IT pour startups et PME tech",
+      text: "Nous recrutons des ingénieurs logiciels pour les startups et les PME tech, à Paris et en Île-de-France. Du recrutement informatique fait par des ingénieurs\u00a0: nous lisons le code avant de vous présenter quelqu'un.",
+    },
+    roles: {
+      title: "Les ingénieurs que nous recrutons",
+      list: ["Ingénieur backend", "Ingénieur full-stack", "Ingénieur data", "Lead dev", "CTO"],
+    },
+    fees: {
+      title: "Honoraires",
+      tiles: [
+        { lead: "Un honoraire par ingénieur embauché.", text: "Fixé au premier appel, à partir du poste." },
+        { lead: "Facturé à l'embauche.", text: "Rien à payer pour lancer la recherche." },
+        { lead: "Pas d'abonnement." },
+      ],
+      more: "le détail sur la page Tarifs",
+    },
+    faq: {
+      title: "Questions fréquentes",
+      items: [
+        { q: "Comment sont calculés vos honoraires\u00a0?", a: "Un honoraire par ingénieur embauché, fixé au premier appel, selon le poste." },
+        { q: "Et si nous n'embauchons personne\u00a0?", a: "Sans embauche, rien à payer." },
+        {
+          q: "En combien de temps arrive le premier profil\u00a0?",
+          a: (
+            <>
+              Cela dépend du poste. <a href="#hire">Le recrutement chez Auditoo</a>, plus haut sur cette page, montre
+              une recherche jour par jour.
+            </>
+          ),
+        },
+        {
+          q: "Quelle différence avec une ESN\u00a0?",
+          a: "Nous ne plaçons pas de consultants. Nous recrutons des ingénieurs que vous embauchez en CDI, chez vous.",
+        },
+      ],
+    },
   },
 };
 
@@ -234,6 +317,32 @@ export function Landing() {
           unbroken to the footer */}
       <Seam />
 
+      {/* who we work for and where, in one short paragraph; then the roles,
+          a tile each (the sales sections, see T) */}
+      <section className="band">
+        <div className="container sell">
+          <h2>{t.forWhom.title}</h2>
+          <p className="sell-lede">{t.forWhom.text}</p>
+        </div>
+      </section>
+
+      <Seam />
+
+      <section className="band">
+        <div className="container sell">
+          <h2>{t.roles.title}</h2>
+          <ul className="sell-grid sell-roles">
+            {t.roles.list.map((role) => (
+              <li key={role} className="bento-tile">
+                {role}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Seam />
+
       {/* the kinds of engineers we find, as people of the hero's world
           (People). No lede: "already interested in your role" was tried and
           dropped, every agency can say it (2026-11-04) */}
@@ -298,6 +407,47 @@ export function Landing() {
             <h2>{t.team}</h2>
             <Founders lang={lang} />
           </div>
+        </div>
+      </section>
+
+      <Seam />
+
+      {/* the fees, in the bridge's tiles and other words than its "you pay
+          when you hire" tile; how much is never written, the pricing page
+          says how */}
+      <section className="band">
+        <div className="container sell">
+          <h2>{t.fees.title}</h2>
+          <ul className="sell-grid sell-fees">
+            {t.fees.tiles.map((tile, i) => (
+              <li key={tile.lead} className="bento-tile bento-why">
+                <b>{tile.lead}</b>
+                {tile.text && <p>{tile.text}</p>}
+                {i === t.fees.tiles.length - 1 && (
+                  <Link to={href(lang, "/pricing")} className="why-link">
+                    {t.fees.more} <span aria-hidden>→</span>
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+
+      <Seam />
+
+      {/* the questions, all open: two columns of tiles, one on phones */}
+      <section className="band">
+        <div className="container sell">
+          <h2>{t.faq.title}</h2>
+          <ul className="sell-grid sell-faq">
+            {t.faq.items.map((item) => (
+              <li key={item.q} className="bento-tile bento-why">
+                <h3>{item.q}</h3>
+                <p>{item.a}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

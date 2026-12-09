@@ -1710,6 +1710,101 @@ a.pp-tag.active {
   }
 }
 
+/* ---- the home's sales sections (pages/Landing): who we work for, the
+   roles, the fees, the questions. Bands like the others: the serif title
+   centred, then one short paragraph or a grid of the bridge's tiles ---- */
+.sell {
+  padding-top: 72px;
+  padding-bottom: 72px;
+  text-align: center;
+}
+.sell h2 {
+  font-family: var(--font-serif);
+  font-size: var(--h2-size);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.sell-lede {
+  max-width: 64ch;
+  margin: 16px auto 0;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-dim);
+  text-wrap: pretty;
+}
+.sell-grid {
+  list-style: none;
+  max-width: 1000px;
+  margin: 36px auto 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+.sell-roles {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+/* a role is its name, nothing else: the tile's serif, centred */
+.sell-roles .bento-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px 12px;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  /* "full-stack" stays whole when the name runs over two lines */
+  text-wrap: balance;
+}
+.sell-fees {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sell-faq {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* a question reads like a tile's lead (.bento-why b) */
+.sell-faq h3 {
+  font-family: var(--font-serif);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  color: var(--text);
+}
+.sell-faq p {
+  max-width: none;
+}
+.sell-faq a {
+  color: var(--green);
+}
+@media (max-width: 800px) {
+  .sell {
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+  .sell-lede {
+    font-size: 16px;
+  }
+  .sell-grid {
+    margin-top: 24px;
+  }
+  .sell-fees,
+  .sell-faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* the roles two by two, the fifth across */
+  .sell-roles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sell-roles .bento-tile:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
 /* ---- team ---- */
 /* right under the islands: the clouds' pink comes down over the title as
    one glow, a touch, not a wash (beats `.band > .container`) */
