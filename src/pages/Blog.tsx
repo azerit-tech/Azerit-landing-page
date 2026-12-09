@@ -4,7 +4,8 @@ import { TopBar, Footer } from "../components/Nav";
 import { Hero } from "../components/Hero";
 import { PageEnd } from "../components/PageEnd";
 import { CATEGORIES, POSTS, type CategoryId } from "../blog/posts";
-import { UI, blogPath, useLang } from "../blog/lang";
+import { UI, blogPath } from "../blog/lang";
+import { useLang } from "../lang";
 import { Story } from "../blog/Story";
 import { typo } from "../blog/Prose";
 
@@ -25,7 +26,7 @@ export function Blog() {
 
   return (
     <>
-      <TopBar sky />
+      <TopBar sky lang={lang} />
       <main>
         <Hero
           title={
@@ -65,9 +66,9 @@ export function Blog() {
             )}
           </div>
         </section>
-        <PageEnd text={t.boxTitle} />
+        <PageEnd lang={lang} text={t.boxTitle} />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

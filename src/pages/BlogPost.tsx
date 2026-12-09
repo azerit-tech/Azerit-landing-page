@@ -3,12 +3,13 @@ import { TopBar, Footer } from "../components/Nav";
 import { Hero } from "../components/Hero";
 import { PageEnd } from "../components/PageEnd";
 import { POSTS, categoryLabel, formatDate } from "../blog/posts";
-import { UI, blogPath, useLang } from "../blog/lang";
+import { UI, blogPath } from "../blog/lang";
+import { useLang } from "../lang";
 import { Story } from "../blog/Story";
 import { Prose, readingMinutes, typo } from "../blog/Prose";
 import { PostVisual } from "../blog/PostVisual";
 import { NotFound } from "./NotFound";
-import { postTitle, usePageTitle } from "../meta";
+import { NOT_FOUND_TITLE, postTitle, usePageTitle } from "../meta";
 
 // An article page, in the home's family: the glass bar over the narrow stage
 // (Hero) with the way back, the rubrique, the title, the standfirst and the
@@ -21,7 +22,7 @@ export function BlogPost() {
   const t = UI[lang];
   const v = post?.[lang];
 
-  usePageTitle(v ? postTitle(v.title) : "Page not found · Azerit");
+  usePageTitle(v ? postTitle(v.title) : NOT_FOUND_TITLE[lang]);
 
   if (!post || !v) return <NotFound />;
 
@@ -33,7 +34,7 @@ export function BlogPost() {
 
   return (
     <>
-      <TopBar sky />
+      <TopBar sky lang={lang} />
       <main>
         <article>
           <Hero narrow>
@@ -90,9 +91,9 @@ export function BlogPost() {
           </div>
         </section>
 
-        <PageEnd text={t.boxTitle} />
+        <PageEnd lang={lang} text={t.boxTitle} />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

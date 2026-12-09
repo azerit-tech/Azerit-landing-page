@@ -14,10 +14,13 @@ import {
   COMPANY_LINKEDIN,
   FOUNDERS,
   BLOG_META,
+  HOME_FR,
   HOME_TITLE,
   PAGES,
+  PAGES_FR,
   SITE_URL,
   postTitle,
+  href,
 } from "../dist-ssr/entry-prerender.js";
 
 // The day files were last committed: the sitemap's lastmod and the posts'
@@ -33,6 +36,8 @@ const latest = (...dates) => dates.filter(Boolean).sort().at(-1);
 
 const LOCALE = { en: "en_US", fr: "fr_FR" };
 const blogPath = (lang, rest = "") => `${lang === "fr" ? "/fr" : ""}/blog/${rest}`;
+// a page and its French twin under /fr (src/lang.ts; the home's is "/fr/", a directory index)
+const twins = (path) => ({ en: path, fr: href("fr", path) });
 
 // the pages, each with the files whose last commit dates it
 const SOURCES = {
@@ -51,13 +56,26 @@ const posts = POSTS.map((post) => ({
 }));
 
 const ROUTES = [
-  { path: "/", out: "index.html", lang: "en", lastmod: lastCommit(...SOURCES["/"]) },
+  { path: "/", out: "index.html", lang: "en", alternates: twins("/"), lastmod: lastCommit(...SOURCES["/"]) },
   ...Object.entries(PAGES).map(([path, { title, desc }]) => ({
     path,
     out: `${path.slice(1)}.html`,
     title,
     desc,
     lang: "en",
+    // legal and terms have no French twin
+    alternates: PAGES_FR[path] && twins(path),
+    lastmod: lastCommit(...SOURCES[path]),
+  })),
+  // the same pages in French, under fr/
+  { path: "/fr/", out: "fr/index.html", ...HOME_FR, lang: "fr", alternates: twins("/"), lastmod: lastCommit(...SOURCES["/"]) },
+  ...Object.entries(PAGES_FR).map(([path, { title, desc }]) => ({
+    path: href("fr", path),
+    out: `fr${path}.html`,
+    title,
+    desc,
+    lang: "fr",
+    alternates: twins(path),
     lastmod: lastCommit(...SOURCES[path]),
   })),
   // the blog, once per language. The front pages are directory indexes, not
@@ -345,6 +363,10 @@ ${posts.map(({ post }) => llmsPage(`/blog/${post.slug}`, post.en.title, post.en.
 
 ${llmsPage("/terms", "Terms of sale", "What the subscription includes, price, cancellation, use of candidate data.")}
 ${llmsPage("/legal", "Legal notice and privacy policy", "Publisher, data collected and why, retention, your rights.")}
+${llmsPage("/fr/", HOME_FR.title, HOME_FR.desc)}
+${Object.entries(PAGES_FR)
+  .map(([path, { title, desc }]) => llmsPage(href("fr", path), title, desc))
+  .join("\n")}
 ${posts.map(({ post }) => llmsPage(`/fr/blog/${post.slug}`, post.fr.title, post.fr.description)).join("\n")}
 `;
 writeFileSync(new URL("../dist/llms.txt", import.meta.url), llms);

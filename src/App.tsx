@@ -1,6 +1,7 @@
 import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation } from "react-router-dom";
 import { Landing } from "./pages/Landing";
+import { SITE_URL } from "./meta";
 
 // Only the landing page is needed for the initial paint; split the rest.
 const Try = lazy(() => import("./pages/Try").then((m) => ({ default: m.Try })));
@@ -28,7 +29,8 @@ function CanonicalSync() {
   const { pathname } = useLocation();
   useEffect(() => {
     const link = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (link) link.href = `https://www.azerit.tech${pathname === "/" ? "/" : pathname}`;
+    // the French home's address ends with a slash, as its file is fr/index.html
+    if (link) link.href = `${SITE_URL}${pathname === "/fr" ? "/fr/" : pathname}`;
   }, [pathname]);
   return null;
 }
@@ -57,7 +59,13 @@ export function App() {
           <Route path="/engineers" element={<Engineers />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
-          {/* the same blog in French, see src/blog/lang.ts */}
+          {/* the same pages in French, see src/lang.ts: each reads its
+              language from the URL. Legal and terms have one URL, in English */}
+          <Route path="/fr" element={<Landing />} />
+          <Route path="/fr/try" element={<Try />} />
+          <Route path="/fr/pricing" element={<Pricing />} />
+          <Route path="/fr/about" element={<About />} />
+          <Route path="/fr/engineers" element={<Engineers />} />
           <Route path="/fr/blog" element={<Blog />} />
           <Route path="/fr/blog/:slug" element={<BlogPost />} />
           <Route path="*" element={<NotFound />} />

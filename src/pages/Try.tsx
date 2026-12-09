@@ -2,22 +2,62 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
 import { saveLead } from "../leads";
-import { PAGES, usePageTitle } from "../meta";
+import { pageTitle, usePageTitle } from "../meta";
 import { Hero } from "../components/Hero";
 import { Seam } from "../components/Seam";
+import { href, useLang } from "../lang";
 
 // The request form, in the home's language: the glass bar over the flat stage
 // (Hero) with the ask as its title, then the bridge panel holding the form in
 // a white tile beside what we promise, in the home's own tiles. No final call
 // under it: it would point back here.
-const PROMISES: { lead: string; text?: string }[] = [
-  { lead: "No fee until you hire." },
-  { lead: "Not the one?", text: "We keep searching." },
-  { lead: "We reply within one business day." },
-];
+const T = {
+  en: {
+    // each title in three pieces: before, the word set in teal italic, after
+    title: ["Find my ", "engineer", "."],
+    sub: "Tell us who you're hiring. We search GitHub, read code, and come back with the one who fits.",
+    email: "work email",
+    emailHint: "you@company.com",
+    role: "the role you're hiring for",
+    roleHint: "senior backend eng, real-time systems",
+    submit: "Find My Engineer",
+    sending: "Sending Your Request…",
+    promises: [
+      { lead: "No fee until you hire." },
+      { lead: "Not the one?", text: "We keep searching." },
+      { lead: "We reply within one business day." },
+    ] as { lead: string; text?: string }[],
+    doneTitle: ["We're on your ", "role", "."],
+    // around the visitor's address
+    doneSub: ["One of us writes back to ", " within one business day to go through the role with you."],
+    received: "✓ request received",
+    back: "Back",
+  },
+  fr: {
+    title: ["Trouver mon ", "ingénieur", "."],
+    sub: "Dites-nous qui vous cherchez. Nous fouillons GitHub, lisons le code et revenons avec celui qu'il vous faut.",
+    email: "email professionnel",
+    emailHint: "vous@entreprise.com",
+    role: "le poste à pourvoir",
+    roleHint: "ingénieur backend senior, systèmes temps réel",
+    submit: "Trouver mon ingénieur",
+    sending: "Envoi de votre demande…",
+    promises: [
+      { lead: "Aucun honoraire avant l'embauche." },
+      { lead: "Ce n'est pas le bon\u00a0?", text: "Nous continuons à chercher." },
+      { lead: "Nous répondons sous un jour ouvré." },
+    ] as { lead: string; text?: string }[],
+    doneTitle: ["Nous nous occupons de votre ", "poste", "."],
+    doneSub: ["L'un de nous vous répond à ", " sous un jour ouvré pour parcourir le poste avec vous."],
+    received: "✓ demande reçue",
+    back: "Retour",
+  },
+} as const;
 
 export function Try() {
-  usePageTitle(PAGES["/try"].title);
+  const lang = useLang();
+  const t = T[lang];
+  usePageTitle(pageTitle(lang, "/try"));
   const [email, setEmail] = useState("");
   const [role, setRole] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -35,27 +75,30 @@ export function Try() {
 
   return (
     <>
-      <TopBar sky />
+      <TopBar sky lang={lang} />
       <main>
         {done ? (
           <>
             <Hero
               title={
                 <>
-                  We're on your <em>role</em>.
+                  {t.doneTitle[0]}
+                  <em>{t.doneTitle[1]}</em>
+                  {t.doneTitle[2]}
                 </>
               }
             >
               <p className="sub">
-                One of us writes back to <strong>{email}</strong> within one business day to go
-                through the role with you.
+                {t.doneSub[0]}
+                <strong>{email}</strong>
+                {t.doneSub[1]}
               </p>
             </Hero>
             <section className="bridge">
               <div className="bridge-panel try-done">
-                <div className="check">✓ request received</div>
-                <Link to="/" className="btn-ghost">
-                  Back
+                <div className="check">{t.received}</div>
+                <Link to={href(lang, "/")} className="btn-ghost">
+                  {t.back}
                 </Link>
               </div>
             </section>
@@ -65,47 +108,46 @@ export function Try() {
             <Hero
               title={
                 <>
-                  Find my <em>engineer</em>.
+                  {t.title[0]}
+                  <em>{t.title[1]}</em>
+                  {t.title[2]}
                 </>
               }
             >
-              <p className="sub">
-                Tell us who you're hiring. We search GitHub, read code, and come back with the one
-                who fits.
-              </p>
+              <p className="sub">{t.sub}</p>
             </Hero>
             <section className="bridge">
               <div className="bridge-panel">
                 <div className="try-grid">
                   <form className="bento-tile try-form" onSubmit={submit}>
                     <div className="field">
-                      <label htmlFor="email">work email</label>
+                      <label htmlFor="email">{t.email}</label>
                       <input
                         id="email"
                         type="email"
                         required
-                        placeholder="you@company.com"
+                        placeholder={t.emailHint}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                       />
                     </div>
                     <div className="field">
-                      <label htmlFor="role">the role you're hiring for</label>
+                      <label htmlFor="role">{t.role}</label>
                       <input
                         id="role"
                         type="text"
                         required
-                        placeholder="senior backend eng, real-time systems"
+                        placeholder={t.roleHint}
                         value={role}
                         onChange={(e) => setRole(e.target.value)}
                       />
                     </div>
                     <button type="submit" className="btn-try" disabled={submitting}>
-                      {submitting ? "Sending Your Request…" : "Find My Engineer"}
+                      {submitting ? t.sending : t.submit}
                     </button>
                   </form>
                   <ul className="try-promises">
-                    {PROMISES.map((promise) => (
+                    {t.promises.map((promise) => (
                       <li key={promise.lead} className="bento-tile bento-why">
                         <b>{promise.lead}</b>
                         {promise.text && <p>{promise.text}</p>}
@@ -119,7 +161,7 @@ export function Try() {
         )}
         <Seam />
       </main>
-      <Footer />
+      <Footer lang={lang} />
     </>
   );
 }

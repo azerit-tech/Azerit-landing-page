@@ -1,0 +1,65 @@
+import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+
+// The site is bilingual: every page exists in English at its own URL ("/",
+// "/about", "/blog/<slug>") and in French under /fr ("/fr/", "/fr/about",
+// "/fr/blog/<slug>"). Each version has its own URL so search engines index
+// both (they read one language per URL). No switch on the page: the
+// visitor's browser picks the version (see useLang), and every internal link
+// stays in the page's language (see href).
+export type Lang = "en" | "fr";
+
+// Legal texts are not translated without validation: these pages have one
+// URL, in English, with the English bar and footer, and never redirect.
+const ENGLISH_ONLY = ["/legal", "/terms"];
+
+// "/fr" and "/fr/" are the French home
+export function langOf(pathname: string): Lang {
+  return /^\/fr(\/|$)/.test(pathname) ? "fr" : "en";
+}
+
+// An internal link in the given language: href("fr", "/about") is
+// "/fr/about", href("fr", "/") is "/fr/". Write the English path, with its
+// query or hash if it has one.
+export function href(lang: Lang, path: string) {
+  if (lang === "en" || ENGLISH_ONLY.includes(path.split(/[?#]/)[0])) return path;
+  return path === "/" ? "/fr/" : `/fr${path}`;
+}
+
+// the same page in the other language
+export function switchPath(pathname: string, to: Lang) {
+  return href(to, pathname.replace(/^\/fr(?=\/|$)/, "") || "/");
+}
+
+function browserPrefersFr() {
+  const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
+  // the first of the two we publish wins, so "de, fr" reads French and "en, fr" English
+  const first = langs.find((l) => /^(en|fr)\b/i.test(l ?? ""));
+  return !!first?.toLowerCase().startsWith("fr");
+}
+
+// The language of the page being shown, for every bilingual page to call.
+export function useLang() {
+  const { pathname, search } = useLocation();
+  const navigate = useNavigate();
+  const lang = langOf(pathname);
+
+  // French browsers land on the French version. Nothing ever leaves a
+  // French URL: crawlers browse in English, so they must stay on whichever
+  // URL they asked for, or the French pages would never be indexed.
+  useEffect(() => {
+    if (lang === "en" && browserPrefersFr()) {
+      const to = switchPath(pathname, "fr");
+      if (to !== pathname) navigate(to + search, { replace: true });
+    }
+  }, [pathname]);
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    return () => {
+      document.documentElement.lang = "en";
+    };
+  }, [lang]);
+
+  return lang;
+}

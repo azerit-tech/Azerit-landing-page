@@ -1,57 +1,13 @@
-import { useEffect } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { href, type Lang } from "../lang";
 
-// The blog is bilingual: each post exists in English, under /blog/, and in
-// French, under /fr/blog/. Each version has its own URL so search engines
-// index both (they read one language per URL). No switch on the page: the
-// reader's browser picks the version (see useLang). The rest of the site
-// stays English.
-export type Lang = "en" | "fr";
-
-export function langOf(pathname: string): Lang {
-  return pathname.startsWith("/fr/") ? "fr" : "en";
-}
+// The blog's own words and paths. The language itself (which one a URL is in,
+// the browser's pick, links that stay in it) belongs to the whole site: see
+// src/lang.ts.
+export type { Lang };
 
 // "/blog/", "/blog/<slug>", "/blog/?category=<id>" in the given language
 export function blogPath(lang: Lang, rest = "") {
-  return `${lang === "fr" ? "/fr" : ""}/blog/${rest}`;
-}
-
-// the same page in the other language
-export function switchPath(pathname: string, to: Lang) {
-  const bare = pathname.replace(/^\/fr(?=\/)/, "");
-  return to === "fr" ? `/fr${bare}` : bare;
-}
-
-function browserPrefersFr() {
-  const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
-  // the first of the two we publish wins, so "de, fr" reads French and "en, fr" English
-  const first = langs.find((l) => /^(en|fr)\b/i.test(l ?? ""));
-  return !!first?.toLowerCase().startsWith("fr");
-}
-
-export function useLang() {
-  const { pathname, search } = useLocation();
-  const navigate = useNavigate();
-  const lang = langOf(pathname);
-
-  // French browsers land on the French version. Nothing ever leaves a
-  // French URL: crawlers browse in English, so they must stay on whichever
-  // URL they asked for, or the French pages would never be indexed.
-  useEffect(() => {
-    if (lang === "en" && browserPrefersFr()) {
-      navigate(switchPath(pathname, "fr") + search, { replace: true });
-    }
-  }, [pathname]);
-
-  useEffect(() => {
-    document.documentElement.lang = lang;
-    return () => {
-      document.documentElement.lang = "en";
-    };
-  }, [lang]);
-
-  return lang;
+  return href(lang, `/blog/${rest}`);
 }
 
 export const UI = {
@@ -60,12 +16,12 @@ export const UI = {
     heading: ["Hiring engineers from their ", "code", "."],
     back: "← Blog",
     all: "All",
-    categories: "Rubriques",
+    categories: "Topics",
     readNext: "Read next",
     minRead: "min read",
     by: "By",
     sources: "Sources",
-    empty: "No posts in this rubrique yet.",
+    empty: "No posts in this topic yet.",
     // the final call, the link of the band that ends every blog page (PageEnd)
     boxTitle: "Find the engineers who have already built it",
   },

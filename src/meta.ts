@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import type { Lang } from "./lang";
 
 // Every page's title and meta description, in one place: the build bakes them
 // into each prerendered HTML file (scripts/prerender.mjs) and the pages set
@@ -34,6 +35,41 @@ export const PAGES = {
     title: "About · Azerit",
     desc: "Azerit is two engineers from Centrale who read a developer's code before writing to them. Software searches; deciding who fits your role stays with us.",
   },
+} as const;
+
+// The same pages in French, under /fr (src/lang.ts). Legal and terms have one
+// URL, in English. The English home's description is the one in index.html.
+export const HOME_FR = {
+  title: "Cabinet de recrutement tech et IT à Paris · Azerit",
+  desc: "Azerit recrute vos ingénieurs logiciels à Paris et en Île-de-France. Nous lisons leur code sur GitHub et vous présentons celui qui correspond. Honoraires au succès.",
+} as const;
+
+export const PAGES_FR = {
+  "/try": {
+    title: "Essayez Azerit sur votre poste · Recrutement d'ingénieurs sur GitHub",
+    desc: "Décrivez-nous votre poste. Nous trouvons sur GitHub l'ingénieur qui l'a déjà construit, lisons son code et vous le présentons. Sans embauche, rien à payer.",
+  },
+  "/pricing": {
+    title: "Tarifs · Azerit · Un honoraire à l'embauche, rien avant",
+    desc: "Un honoraire par ingénieur embauché, fixé au premier appel selon le poste. Ni acompte, ni abonnement, rien pour lancer une recherche : sans embauche, rien à payer.",
+  },
+  "/engineers": {
+    title: "Vous avez reçu un message d'Azerit ? · Pour les ingénieurs",
+    desc: "Pourquoi Azerit vous a écrit à propos de votre code, ce que nous avons regardé sur GitHub, la suite si vous répondez, et comment ne plus recevoir de message.",
+  },
+  "/about": {
+    title: "À propos · Azerit",
+    desc: "Azerit, ce sont deux ingénieurs de Centrale qui lisent le code d'un développeur avant de lui écrire. Un logiciel cherche ; nous décidons qui convient à votre poste.",
+  },
+} as const;
+
+export const homeTitle = (lang: Lang) => (lang === "fr" ? HOME_FR.title : HOME_TITLE);
+export const pageTitle = (lang: Lang, path: keyof typeof PAGES_FR) =>
+  (lang === "fr" ? PAGES_FR : PAGES)[path].title;
+
+export const NOT_FOUND_TITLE = {
+  en: "Page not found · Azerit",
+  fr: "Page introuvable · Azerit",
 } as const;
 
 export const BLOG_META = {

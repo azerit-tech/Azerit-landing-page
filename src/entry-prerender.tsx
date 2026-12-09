@@ -13,26 +13,28 @@ import { Blog } from "./pages/Blog";
 import { BlogPost } from "./pages/BlogPost";
 import { POSTS } from "./blog/posts";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
-import { BLOG_META, HOME_TITLE, PAGES, SITE_URL, postTitle } from "./meta";
+import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
+import { href } from "./lang";
 
-// prerender.mjs reads the post list to emit one file per article, and the
-// pages' titles and descriptions to write into each file's <head>
-export { POSTS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_TITLE, PAGES, SITE_URL, postTitle };
+// prerender.mjs reads the post list to emit one file per article, the pages'
+// titles and descriptions to write into each file's <head>, and where a
+// page's French twin lives
+export { POSTS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
 
 // Built with `vite build --ssr`, then invoked by scripts/prerender.mjs to
 // bake each route's markup into a static HTML file so crawlers that don't
 // execute JavaScript still see the content — and so GitHub Pages serves
 // these routes with HTTP 200 instead of the 404 fallback.
 //
-// Only "/" hydrates in main.tsx, so only it must match the client tree
-// exactly. Other routes are rendered directly (their components are lazy in
+// Only the home ("/" and its French twin "/fr/") hydrates in main.tsx, so
+// only it must match the client tree exactly. Other routes are rendered directly (their components are lazy in
 // App, which renderToString would output as an empty Suspense fallback);
 // the client discards that markup and renders fresh.
 export function render(path: string): string {
-  if (path === "/") {
+  if (path === "/" || path === "/fr/") {
     return renderToString(
       <React.StrictMode>
-        <StaticRouter location="/">
+        <StaticRouter location={path}>
           <App />
         </StaticRouter>
       </React.StrictMode>
@@ -59,7 +61,9 @@ export function render(path: string): string {
     "/pricing": <Pricing />,
     "/about": <About />,
     "/engineers": <Engineers />,
-  }[path];
+    // the French pages are the same components: they read their language
+    // from the URL (src/lang.ts)
+  }[path.replace(/^\/fr(?=\/)/, "")];
   if (!page) throw new Error(`No prerender component for route ${path}`);
   return renderToString(<StaticRouter location={path}>{page}</StaticRouter>);
 }
