@@ -202,6 +202,26 @@ button {
     display: none;
   }
 }
+/* the French bar is longer ("Trouver mon ingénieur"): it lets go of Accueil
+   sooner, then of À propos (the footer has it), and on the narrowest phones
+   its letters shrink a little. The page's language is the one on <html>,
+   which the prerender writes and useLang keeps (src/lang.ts) */
+@media (max-width: 480px) {
+  :lang(fr) .topbar .nav-home {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  :lang(fr) .topbar .nav-link[href$="/about"] {
+    display: none;
+  }
+}
+@media (max-width: 340px) {
+  :lang(fr) .topbar .topbar-nav {
+    gap: 10px;
+    font-size: 11.5px;
+  }
+}
 .topbar .try-link {
   font-weight: 600;
   color: var(--green);
@@ -835,6 +855,13 @@ a.bento-logo:hover {
 }
 .quote blockquote p::after {
   content: "”";
+}
+/* French quotation marks, with their no-break spaces */
+.quote blockquote p:lang(fr)::before {
+  content: "«\00a0";
+}
+.quote blockquote p:lang(fr)::after {
+  content: "\00a0»";
 }
 .quote figcaption {
   display: flex;
@@ -2217,6 +2244,8 @@ a.pp-tag.active {
 .price-amount .amount.amount-text {
   font-size: 34px;
   letter-spacing: -0.02em;
+  /* the French line runs over two: cut it in the middle, no orphan word */
+  text-wrap: balance;
 }
 .price-amount .per {
   font-family: var(--font-mono);

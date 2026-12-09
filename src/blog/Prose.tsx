@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { blogPath, type Lang } from "./lang";
+import { href as inLang } from "../lang";
 
 // Posts are written as plain text with a few markdown marks, so a post file is
 // just its words. Blocks are separated by a blank line:
@@ -49,7 +50,10 @@ function inline(raw: string, lang: Lang): ReactNode[] {
 }
 
 export function Prose({ source, lang }: { source: string; lang: Lang }) {
-  const blocks = source.trim().split(/\n\s*\n/);
+  // every internal link stays in the article's language, whatever page it
+  // leads to (/try as much as /blog/<slug>): src/lang.ts decides
+  const local = source.replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${inLang(lang, path)})`);
+  const blocks = local.trim().split(/\n\s*\n/);
   return (
     <>
       {blocks.map((block, i) => {

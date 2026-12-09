@@ -106,7 +106,7 @@ const T: Record<Lang, Words> = {
       { title: "Les trouver sur GitHub", text: "Les développeurs qui construisent déjà ce pour quoi vous recrutez." },
       { title: "Lire leur code", text: "Commits, pull requests et relectures de code." },
       { title: "Les comparer au poste", text: "Leur travail face à ce que vous cherchez, compétence par compétence." },
-      { title: "Leur écrire à propos de leur travail", text: "Le genre de message auquel un ingénieur répond." },
+      { title: "Leur parler de leur travail", text: "Le genre de message auquel un ingénieur répond." },
     ],
     hireTitle: "Un recrutement chez Auditoo",
     hire: [

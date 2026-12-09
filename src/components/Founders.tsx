@@ -11,7 +11,7 @@ const T = {
     email: "email",
   },
   fr: {
-    lumine: "Cofondatrice. Ingénieure CentraleSupélec, ex-commerciale.",
+    lumine: "Cofondatrice. Ingénieure CentraleSupélec, ancienne commerciale.",
     jacques: "Cofondateur. Ingénieur de Centrale, recherche en informatique.",
     email: "email",
   },

@@ -36,10 +36,8 @@ const T = {
 // Apple-style, so bar and picture read as one.
 export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lang }) {
   const t = T[lang];
-  // the French bar is longer: on phones it drops links the English one keeps (styles.css)
-  const bar = `${sky ? "topbar topbar-sky" : "topbar"}${lang === "fr" ? " topbar-fr" : ""}`;
   return (
-    <div className={bar}>
+    <div className={sky ? "topbar topbar-sky" : "topbar"}>
       <div className="topbar-inner">
         <Link to={href(lang, "/")} className="logo">
           <LogoMark size={18} /> azerit

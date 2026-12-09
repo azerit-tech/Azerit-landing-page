@@ -109,7 +109,7 @@ const PEOPLE: Record<Lang, Person[]> = {
     },
     {
       id: "medalist",
-      tag: "médaillé aux olympiades",
+      tag: "médaillé d'olympiades",
       alt: "Un personnage en voxels avec des lunettes rondes et une médaille d'or",
       line: "Résout vite des problèmes difficiles et connaît les algorithmes sur le bout des doigts.",
       proof: (
