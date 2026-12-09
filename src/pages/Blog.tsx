@@ -1,15 +1,18 @@
 import { usePageTitle, BLOG_META } from "../meta";
 import { Link, useSearchParams } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
+import { Hero } from "../components/Hero";
+import { PageEnd } from "../components/PageEnd";
 import { CATEGORIES, POSTS, type CategoryId } from "../blog/posts";
 import { UI, blogPath, useLang } from "../blog/lang";
 import { Story } from "../blog/Story";
-import { BlogCta } from "../blog/BlogCta";
+import { typo } from "../blog/Prose";
 
-// The blog's index, in the manner of the about page: one column, the title,
-// the row of rubriques, then every post once, newest first, and the call to
-// action. ?category=<id> keeps only one
-// rubrique's posts.
+// The blog's index, built like the home: the glass bar over the stage (Hero,
+// without the picture), the title on the left and what the blog is about on
+// the right; then the bridge panel, with the rubriques as tags where the
+// home's panel has its title, and every post once, newest first, as tiles;
+// then the home's page end. ?category=<id> keeps only one rubrique's posts.
 export function Blog() {
   const lang = useLang();
   const t = UI[lang];
@@ -22,45 +25,49 @@ export function Blog() {
 
   return (
     <>
-      <TopBar />
-      <main className="page">
-        <div className="blog-col">
-          <h1 className="blog-title">
-            {before}
-            <em>{word}</em>
-            {after}
-          </h1>
-          <div className="blog-bar">
+      <TopBar sky />
+      <main>
+        <Hero
+          title={
+            <>
+              {before}
+              <em>{word}</em>
+              {after}
+            </>
+          }
+        >
+          <p className="sub">{typo(BLOG_META[lang].desc)}</p>
+        </Hero>
+        <section className="bridge">
+          <div className="bridge-panel">
             <nav className="rubriques" aria-label={t.categories}>
-              <Link to={blogPath(lang)} className={active ? undefined : "active"}>
+              <Link to={blogPath(lang)} className={active ? "pp-tag" : "pp-tag active"}>
                 {t.all}
               </Link>
               {CATEGORIES.map((c) => (
                 <Link
                   key={c.id}
                   to={blogPath(lang, `?category=${c.id}`)}
-                  className={active === c.id ? "active" : undefined}
+                  className={active === c.id ? "pp-tag active" : "pp-tag"}
                 >
                   {c[lang]}
                 </Link>
               ))}
             </nav>
+            {posts.length === 0 ? (
+              <p className="blog-empty">{t.empty}</p>
+            ) : (
+              <ul className="post-grid">
+                {posts.map((post, i) => (
+                  <Story key={post.slug} post={post} lang={lang} lead={i === 0} />
+                ))}
+              </ul>
+            )}
           </div>
-          {posts.length === 0 ? (
-            <p className="blog-empty">{t.empty}</p>
-          ) : (
-            <ul className="entries">
-              {posts.map((post, i) => (
-                <li key={post.slug}>
-                  <Story post={post} lang={lang} lead={i === 0} />
-                </li>
-              ))}
-            </ul>
-          )}
-          <BlogCta lang={lang} />
-        </div>
+        </section>
+        <PageEnd text={t.boxTitle} />
       </main>
-      <Footer plain />
+      <Footer />
     </>
   );
 }

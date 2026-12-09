@@ -1,16 +1,19 @@
 import { Link, useParams } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
+import { Hero } from "../components/Hero";
+import { PageEnd } from "../components/PageEnd";
 import { POSTS, categoryLabel, formatDate } from "../blog/posts";
 import { UI, blogPath, useLang } from "../blog/lang";
 import { Story } from "../blog/Story";
-import { BlogCta } from "../blog/BlogCta";
 import { Prose, readingMinutes, typo } from "../blog/Prose";
 import { PostVisual } from "../blog/PostVisual";
 import { NotFound } from "./NotFound";
 import { postTitle, usePageTitle } from "../meta";
 
-// An article page, one reading column: the way back to the index, the story,
-// three more posts, the call to action.
+// An article page, in the home's family: the glass bar over the narrow stage
+// (Hero) with the way back, the rubrique, the title, the standfirst and the
+// byline; the story in one reading column on white; three more posts as
+// tiles in a rounded panel; then the home's page end.
 export function BlogPost() {
   const { slug } = useParams();
   const post = POSTS.find((p) => p.slug === slug);
@@ -30,19 +33,18 @@ export function BlogPost() {
 
   return (
     <>
-      <TopBar />
-      <main className="page">
-        <div className="blog-col blog-col-read">
-          <div className="blog-bar">
-            <Link to={blogPath(lang)} className="blog-back">
-              {t.back}
-            </Link>
-          </div>
-
-          <article className="story">
-            <span className="kicker">
-              <Link to={blogPath(lang, `?category=${post.category}`)}>{categoryLabel(post.category, lang)}</Link>
-            </span>
+      <TopBar sky />
+      <main>
+        <article>
+          <Hero narrow>
+            <p className="story-crumbs">
+              <Link to={blogPath(lang)} className="blog-back">
+                {t.back}
+              </Link>
+              <Link to={blogPath(lang, `?category=${post.category}`)} className="pp-tag">
+                {categoryLabel(post.category, lang)}
+              </Link>
+            </p>
             <h1 className="story-title">{typo(v.title)}</h1>
             <p className="story-standfirst">{typo(v.description)}</p>
             <p className="story-byline">
@@ -54,6 +56,8 @@ export function BlogPost() {
                 {readingMinutes(v.body)} {t.minRead}
               </span>
             </p>
+          </Hero>
+          <div className="story-col">
             <PostVisual post={post} lang={lang} />
             <div className="story-body">
               <Prose source={v.body} lang={lang} />
@@ -72,23 +76,23 @@ export function BlogPost() {
                 </aside>
               )}
             </div>
-          </article>
+          </div>
+        </article>
 
-          <section className="read-next">
+        <section className="read-next">
+          <div className="bridge-panel">
             <h2>{t.readNext}</h2>
-            <ul className="entries">
+            <ul className="post-grid">
               {next.map((p) => (
-                <li key={p.slug}>
-                  <Story post={p} lang={lang} />
-                </li>
+                <Story key={p.slug} post={p} lang={lang} />
               ))}
             </ul>
-          </section>
+          </div>
+        </section>
 
-          <BlogCta lang={lang} />
-        </div>
+        <PageEnd text={t.boxTitle} />
       </main>
-      <Footer plain />
+      <Footer />
     </>
   );
 }

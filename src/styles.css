@@ -450,6 +450,55 @@ button {
     padding-right: 18px;
   }
 }
+/* the same stage without the picture (components/Hero: the blog's index,
+   /about): the picture's two colours as a flat wash, its sky at the top
+   coming down to the sage floor, so the bridge that follows starts on the
+   same sage as under the home's hero. Same box, same title, same words;
+   compact, the title comes up under the bar */
+.hero-flat {
+  min-height: 0;
+  background: linear-gradient(to bottom, rgb(var(--sky-rgb)) 0%, var(--hero-tint) 100%);
+}
+.hero-flat .hero-stage-text {
+  padding-top: 160px;
+}
+/* no buttons under the words here */
+.hero-flat .sub {
+  margin-bottom: 0;
+}
+/* /about: the two of us stand where the home has its words and buttons, on
+   the sage, feet on the title's baseline */
+.hero-pic {
+  display: block;
+  width: 300px;
+  height: auto;
+  margin: -72px 0 0 auto;
+}
+@media (max-width: 900px) {
+  .hero-flat .hero-stage-text {
+    padding-top: 96px;
+  }
+  /* the picture first, smaller, then the title */
+  .hero-stage-text:has(.hero-pic) {
+    flex-direction: column-reverse;
+    gap: 28px;
+  }
+  .hero-pic {
+    width: 200px;
+    margin: 0;
+  }
+}
+/* an article's stage (Hero `narrow`): the same wash over the reading column,
+   melting into the page's white under the byline, as no panel follows */
+.hero-narrow {
+  padding: 112px 0 36px;
+  background: linear-gradient(to bottom, rgb(var(--sky-rgb)) 0%, var(--hero-tint) 52%, var(--bg) 100%);
+}
+@media (max-width: 900px) {
+  .hero-narrow {
+    padding: 84px 0 28px;
+  }
+}
 
 /* ---- hero zone : GitHub logo pattern behind the title ---- */
 .hero-zone {
@@ -991,9 +1040,11 @@ a.bento-logo:hover {
   }
   /* the first seam, under the bridge panel, is plain air: the rails would
      start glued to the rounded panel's foot. The ledger opens with the
-     first band's own top rule instead (2026-11-03) */
+     first band's own top rule instead (2026-11-03). Same under the panel
+     that ends an article (.read-next) */
   .bridge + .seam > .container,
-  .quote + .seam > .container {
+  .quote + .seam > .container,
+  .read-next + .seam > .container {
     border-color: transparent;
   }
   /* the solid part of each hairline: the container redraws the band's dashed
@@ -1350,8 +1401,15 @@ a.bento-logo:hover {
   width: 172px;
   height: auto;
   animation: pp-float 5.2s ease-in-out infinite;
-  filter: drop-shadow(0 26px 18px rgba(31, 35, 40, 0.13));
   transition: opacity 0.3s ease, scale 0.3s ease;
+}
+/* the ground shadow of every voxel cut-out: the people, the two of us (the
+   team panel, /about's stage), the blog's illustrations */
+.pp-fig img,
+.team-pic,
+.hero-pic,
+.post-tile img {
+  filter: drop-shadow(0 26px 18px rgba(31, 35, 40, 0.13));
 }
 @keyframes pp-float {
   0%,
@@ -1362,7 +1420,13 @@ a.bento-logo:hover {
     transform: translateY(-7px);
   }
 }
-.pp-one.open .pp-tag {
+/* a tag that is a link (the blog's rubriques) answers the pointer */
+a.pp-tag:hover {
+  border-color: var(--text-dim);
+}
+/* lit: the open figure, the blog's current rubrique */
+.pp-one.open .pp-tag,
+a.pp-tag.active {
   border-color: var(--green);
   color: var(--green);
 }
@@ -1643,7 +1707,6 @@ a.bento-logo:hover {
   width: 100%;
   height: auto;
   animation: pp-float 5.2s ease-in-out infinite;
-  filter: drop-shadow(0 26px 18px rgba(31, 35, 40, 0.13));
 }
 @media (prefers-reduced-motion: reduce) {
   .team-pic {
@@ -2285,43 +2348,16 @@ a.bento-logo:hover {
 }
 
 /* ---- about ---- */
-/* the about page leaves the landing's rule grid behind: no panels, no rails.
-   A letter in one serif column, like the blog's articles, under the picture
-   of the two of us; the founder cards sign it, the contact closes it. The
-   top bar's hairline above and the footer's below are the only rules. */
-.page {
-  background: var(--bg);
-}
-.about-letter {
-  max-width: 680px;
-  margin: 0 auto;
-  padding: 48px 24px 96px;
-}
-.about-head {
-  text-align: center;
-}
-/* the two of us reviewing code, on their island, floating like the
-   landing's people */
-.about-head img {
-  display: block;
-  width: 300px;
-  height: auto;
-  margin: 0 auto 28px;
-  animation: pp-float 6s ease-in-out infinite;
-}
-.about-head h1,
-.blog-title {
-  font-family: var(--font-serif);
-  font-size: clamp(34px, 4vw, 48px);
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.1;
-  margin: 0 0 40px;
-}
-.about-head h1 em,
-.blog-title em {
-  font-style: italic;
-  color: var(--green);
+/* /about speaks the home's language: the flat stage (components/Hero) with
+   the picture of the two of us, then the bridge panel. In the panel, a
+   letter in one serif reading column, like the blog's articles; the founder
+   cards sign it, a way to reach us closes it, each under a hairline. */
+.about-body,
+.about-sign,
+.about-contact {
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
 }
 .about-body {
   font-family: var(--font-serif);
@@ -2361,24 +2397,22 @@ a.bento-logo:hover {
   max-width: none;
   margin: 0;
 }
-/* also what closes the blog's pages (.blog-cta) */
-.about-contact,
-.blog-cta {
-  margin-top: 64px;
-  padding: 32px;
-  border-radius: 16px;
-  background: var(--bg-soft);
+.about-contact {
+  margin-top: 32px;
+  padding: 32px 0 16px;
+  border-top: 1px solid var(--border);
 }
-.about-contact h2,
-.blog-cta h2 {
+/* on the left like the letter (the panel's own h2 is centred) */
+.about-contact h2 {
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 600;
   letter-spacing: -0.01em;
+  text-align: left;
   margin: 0 0 8px;
+  padding: 0;
 }
-.about-contact p,
-.blog-cta p {
+.about-contact p {
   font-size: 16px;
   line-height: 1.65;
   color: var(--text-dim);
@@ -2400,197 +2434,228 @@ a.bento-logo:hover {
 }
 
 /* ---- the blog ---- */
-/* /blog/ is an index and /blog/<slug> an article, both in the manner of the
-   about page: one column on white, serif titles, small mono for the dates
-   and the rubriques, hairlines between things, the brand teal as the only
-   accent. */
-.blog-col {
-  max-width: 848px;
-  margin: 0 auto;
-  padding: 48px 24px 96px;
-}
-/* the article's reading column: 720px of text */
-.blog-col-read {
-  max-width: 768px;
-  padding-top: 20px;
-}
-/* the index's title: the about page's h1, on the left like the list */
-.blog-title {
-  margin-bottom: 28px;
-}
-/* the row over the hairline: the rubriques (on an article, the way back to
-   the index) */
-.blog-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  border-bottom: 1px solid var(--border);
-}
-/* the rubriques scroll sideways when they don't fit, with no scrollbar, so
-   the row stays on one line */
+/* /blog/ is an index and /blog/<slug> an article, both dressed like the
+   home: the glass bar over the stage (components/Hero, without the picture),
+   the bridge and its rounded panel, tiles like the bento's, the home's page
+   end (components/PageEnd). Serif titles, small mono for the dates and the
+   rubriques, the brand teal as the only accent. */
+
+/* the rubriques, where the home's panel has its title: a centred row of
+   tags (the people's .pp-tag), the current one lit */
 .rubriques {
   display: flex;
-  gap: 20px;
-  min-width: 0;
-  margin-bottom: -1px;
-  overflow-x: auto;
-  scrollbar-width: none;
-  font-family: var(--font-mono);
-  text-transform: lowercase;
-}
-.rubriques::-webkit-scrollbar {
-  display: none;
-}
-.rubriques a,
-.blog-back {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  font-weight: 500;
-  padding: 11px 0 9px;
-  border-bottom: 2px solid transparent;
-  white-space: nowrap;
-  transition: color 0.12s ease;
-}
-.blog-back {
-  color: var(--text-dim);
-}
-.rubriques a:hover,
-.blog-back:hover {
-  color: var(--green);
-}
-.rubriques a.active {
-  color: var(--green);
-  font-weight: 700;
-  border-bottom-color: var(--green);
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 0 36px;
 }
 .blog-empty {
-  padding: 48px 0;
+  padding: 40px 0 56px;
+  text-align: center;
   font-family: var(--font-serif);
   font-size: 19px;
   color: var(--text-dim);
 }
 
-/* the list (the index, "read next" under an article): one link per post,
-   parted by hairlines. Date and rubrique in small mono, the serif headline,
-   the standfirst; the post's illustration, when it has one, on the right, on
-   the page's white like the about picture. The index's first entry is the
-   only one set bigger. */
-.entries {
+/* the posts (the index, "read next" under an article): three tiles a row,
+   each one link, built on the bento's .bento-tile. The post's illustration
+   on top, standing on its shadow like the home's people; the rubrique and
+   the date in small mono, the serif title, the standfirst. A row's tiles
+   are equally tall, the pictures stay on one line. */
+.post-grid {
   list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
 }
-.entries li + li {
-  border-top: 1px solid var(--border);
-}
-.entry {
+.post-cell {
   display: flex;
-  align-items: center;
-  gap: 28px;
-  padding: 26px 0;
-}
-.entry-lead {
-  padding: 32px 0;
-}
-.entry-text {
-  display: block;
-  flex: 1;
   min-width: 0;
 }
-.entry img {
+.post-tile {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  transition: border-color 0.15s ease;
+}
+.post-tile:hover {
+  border-color: var(--text-dim);
+}
+.post-tile:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+/* the air under the picture is where its shadow falls */
+.post-tile img {
   flex: none;
-  width: 132px;
-  height: 132px;
+  align-self: center;
+  width: 168px;
+  height: 168px;
   object-fit: contain;
+  margin: 8px 0 40px;
 }
-.entry-lead img {
-  width: 200px;
-  height: 200px;
-}
-.entry-meta {
+.post-tile-text {
   display: block;
-  font-family: var(--font-mono);
+  min-width: 0;
+}
+.post-tile-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-ui);
   font-size: 12px;
   color: var(--text-dim);
-  margin-bottom: 8px;
+  margin-bottom: 10px;
 }
-.entry-cat {
-  text-transform: lowercase;
+.post-tile-meta time {
+  white-space: nowrap;
+}
+.post-tile-cat {
   color: var(--green);
 }
-.headline {
+.post-tile-title {
   display: block;
   font-family: var(--font-serif);
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 600;
   letter-spacing: -0.01em;
   line-height: 1.22;
+  text-wrap: balance;
   color: var(--text);
-  transition: color 0.12s ease;
+  transition: color 0.15s ease;
 }
-.entry-lead .headline {
-  font-size: clamp(28px, 3.4vw, 36px);
-  font-weight: 700;
-  font-variation-settings: "opsz" 36;
-  line-height: 1.12;
-}
-.entry:hover .headline {
+.post-tile:hover .post-tile-title {
   color: var(--green);
 }
-.standfirst {
+.post-tile-lede {
   display: block;
-  font-size: 15.5px;
-  line-height: 1.6;
+  margin-top: 8px;
+  font-size: 14.5px;
+  line-height: 1.55;
   color: var(--text-dim);
-  margin-top: 10px;
+}
+@media (max-width: 1000px) {
+  .post-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .post-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+/* the index's first tile, the newest post: the full width of the grid, the
+   words on the left, set bigger, the picture on the right. On a phone it is
+   a tile like the others */
+@media (min-width: 641px) {
+  .post-cell-lead {
+    grid-column: 1 / -1;
+  }
+  .post-cell-lead .post-tile {
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 28px 64px 28px 48px;
+  }
+  .post-cell-lead .post-tile img {
+    width: 260px;
+    height: 260px;
+    margin: 0 0 32px;
+  }
+  .post-cell-lead .post-tile-text {
+    max-width: 700px;
+  }
+  .post-cell-lead .post-tile-meta {
+    justify-content: flex-start;
+    gap: 16px;
+    margin-bottom: 14px;
+  }
+  .post-cell-lead .post-tile-title {
+    font-size: clamp(28px, 3vw, 38px);
+    letter-spacing: -0.015em;
+    line-height: 1.12;
+  }
+  .post-cell-lead .post-tile-lede {
+    margin-top: 14px;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+}
+@media (min-width: 641px) and (max-width: 1000px) {
+  .post-cell-lead .post-tile {
+    gap: 28px;
+    padding: 24px 32px 24px 28px;
+  }
+  .post-cell-lead .post-tile img {
+    width: 200px;
+    height: 200px;
+  }
 }
 
 /* ---- the article page ---- */
-/* the reading column: the rubrique as a kicker, serif headline, standfirst,
-   a byline between two rules, the source's picture with its credit when
-   there is one, the body in serif, the sources as a footnote */
-.story {
-  padding-top: 40px;
+/* on the narrow stage (.hero-narrow): the way back and the rubrique as a
+   tag, the serif title, the standfirst, the byline. Then on white, in the
+   same 720px column: the source's picture with its credit when there is
+   one, the body in serif, the sources as a footnote */
+.hero-narrow-col,
+.story-col {
+  max-width: 768px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
-.kicker {
-  display: block;
-  font-family: var(--font-mono);
-  font-size: 12px;
+.story-crumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin-bottom: 24px;
+}
+.blog-back {
+  font-family: var(--font-ui);
+  font-size: 12.5px;
   font-weight: 500;
-  text-transform: lowercase;
+  color: var(--text);
+  white-space: nowrap;
+  transition: color 0.12s ease;
+}
+.blog-back:hover {
   color: var(--green);
-  margin-bottom: 7px;
 }
 .story-title {
   font-family: var(--font-serif);
   font-size: clamp(30px, 4vw, 44px);
-  font-weight: 700;
+  font-weight: 600;
   font-variation-settings: "opsz" 48;
   letter-spacing: -0.015em;
   line-height: 1.12;
+  text-wrap: balance;
   margin-bottom: 16px;
 }
 .story-standfirst {
   font-family: var(--font-serif);
   font-size: 21px;
   line-height: 1.45;
-  color: var(--text-dim);
-  margin-bottom: 22px;
+  color: var(--text);
+  margin-bottom: 24px;
 }
 .story-byline {
   display: flex;
   flex-wrap: wrap;
   gap: 4px 16px;
-  padding: 11px 0;
-  border-top: 1px solid var(--text);
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-mono);
+  font-family: var(--font-ui);
   font-size: 12.5px;
   color: var(--text-dim);
-  margin-bottom: 30px;
 }
 .story-byline b {
   font-weight: 600;
   color: var(--text);
+}
+.story-col {
+  padding-top: 20px;
 }
 .story-figure {
   margin-bottom: 34px;
@@ -2688,75 +2753,28 @@ a.bento-logo:hover {
 .story-sources a:hover {
   color: var(--green);
 }
-/* three more posts under the article, set like the index's list */
+/* three more posts under the article: air, then a rounded panel like the
+   home's bridge panel (title and all), on the page's white */
 .read-next {
-  margin-top: 56px;
-  padding-top: 20px;
-  border-top: 1px solid var(--border);
-}
-.read-next h2 {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  color: var(--green);
+  padding-top: 72px;
 }
 
 @media (max-width: 800px) {
-  .about-letter {
-    padding: 32px 18px 64px;
-  }
-  .about-head img {
-    width: 240px;
-  }
-  .about-head h1 {
-    margin-bottom: 28px;
-  }
   .about-body {
     font-size: 18.5px;
   }
   .about-sign .team-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .about-contact,
-  .blog-cta {
-    margin-top: 48px;
-    padding: 24px;
-  }
-  .blog-col {
-    padding: 32px 18px 64px;
-  }
-  .blog-col-read {
-    padding-top: 12px;
-  }
-  .blog-title {
-    margin-bottom: 20px;
+  .about-body,
+  .about-sign,
+  .about-contact {
+    padding-left: 12px;
+    padding-right: 12px;
   }
   .rubriques {
-    gap: 18px;
-  }
-  .entry {
-    gap: 16px;
-    padding: 22px 0;
-  }
-  .entry img {
-    width: 84px;
-    height: 84px;
-  }
-  .entry-lead img {
-    width: 120px;
-    height: 120px;
-  }
-  .headline {
-    font-size: 21px;
-  }
-  .entry-lead .headline {
-    font-size: 25px;
-  }
-  .standfirst {
-    font-size: 15px;
-  }
-  .story {
-    padding-top: 28px;
+    margin-bottom: 24px;
+    padding: 0 8px;
   }
   .story-standfirst {
     font-size: 19px;
@@ -2765,7 +2783,14 @@ a.bento-logo:hover {
     font-size: 18px;
   }
   .read-next {
-    margin-top: 44px;
+    padding-top: 56px;
+  }
+}
+@media (max-width: 560px) {
+  .hero-narrow-col,
+  .story-col {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 }
 /* the Auditoo tile's arrow lands on its hire, clear of the sticky bar */

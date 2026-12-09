@@ -66,11 +66,8 @@ export const UI = {
     by: "By",
     sources: "Sources",
     empty: "No posts in this rubrique yet.",
+    // the final call, the link of the band that ends every blog page (PageEnd)
     boxTitle: "Find the engineers who have already built it",
-    boxText:
-      "Azerit reads GitHub for the developers who have shipped what you're hiring for, and sends you the one who fits: skills proven by their code, a verified email, and a first message written about their own work.",
-    ctaTry: "Find My Engineer",
-    ctaDemo: "book a call",
   },
   fr: {
     heading: ["Recruter des ingénieurs sur leur ", "code", "."],
@@ -83,9 +80,5 @@ export const UI = {
     sources: "Sources",
     empty: "Pas encore d'article dans cette rubrique.",
     boxTitle: "Trouvez les ingénieurs qui l'ont déjà construit",
-    boxText:
-      "Azerit lit GitHub pour trouver les développeurs qui ont déjà livré ce que vous recrutez, et vous envoie celui qui correspond : des compétences prouvées par son code, un email vérifié, et un premier message écrit sur son propre travail.",
-    ctaTry: "Trouver mon ingénieur",
-    ctaDemo: "réserver un appel",
   },
 } as const;
