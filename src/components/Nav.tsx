@@ -15,6 +15,13 @@ export function TopBar({ sky = false }: { sky?: boolean }) {
         </Link>
         <div className="topbar-nav">
           <NavLink
+            to="/"
+            end
+            className={({ isActive }) => `nav-link nav-secondary nav-home${isActive ? " active" : ""}`}
+          >
+            Home
+          </NavLink>
+          <NavLink
             to={blog}
             className={({ isActive }) => `nav-link nav-secondary${isActive ? " active" : ""}`}
           >

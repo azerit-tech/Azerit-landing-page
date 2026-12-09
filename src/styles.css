@@ -184,14 +184,22 @@ button {
   color: var(--text);
   font-weight: 600;
 }
-/* Keep both navigation links accessible on small screens. */
+/* Keep the navigation links accessible on small screens: four of them and
+   the logo on one line, so the gaps tighten (the glass bar's too) */
 @media (max-width: 620px) {
   .topbar-inner {
     padding: 14px 18px;
   }
-  .topbar-nav {
-    gap: 13px;
+  .topbar-nav,
+  .topbar-sky .topbar-nav {
+    gap: 12px;
     font-size: 12.5px;
+  }
+}
+/* on the narrowest phones the line no longer fits: the logo is the way home */
+@media (max-width: 380px) {
+  .topbar .nav-home {
+    display: none;
   }
 }
 .topbar .try-link {
