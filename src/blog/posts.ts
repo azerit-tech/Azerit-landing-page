@@ -21,6 +21,7 @@ import githubVsLinkedin from "./posts/github-vs-linkedin-for-hiring-engineers";
 import prixCabinet from "./posts/prix-cabinet-recrutement-developpeur";
 import recruterSenior from "./posts/recruter-un-developpeur-senior";
 import recruterUnCto from "./posts/recruter-un-cto-startup";
+import delaiRecrutement from "./posts/delai-recrutement-developpeur";
 
 // To publish a post: write it in a new file under posts/ named after its slug
 // (copy one next to it) and import it below. The build prerenders
@@ -72,6 +73,7 @@ export const POSTS: Post[] = [
   prixCabinet,
   recruterSenior,
   recruterUnCto,
+  delaiRecrutement,
   sourceOnGithub,
   githubVsLinkedin,
   degreesProveNothing,
