@@ -21,6 +21,7 @@ import {
   SITE_URL,
   postTitle,
   href,
+  faqText,
 } from "../dist-ssr/entry-prerender.js";
 
 // The day files were last committed: the sitemap's lastmod and the posts'
@@ -117,16 +118,25 @@ const REDIRECTS = ["/prospection", "/hiring"];
 const ORG_ID = `${SITE_URL}/#organization`;
 const personId = (name) => `${SITE_URL}/about#${name.toLowerCase().replace(/\s+/g, "-")}`;
 
+// the site's descriptions, in the page's language
+const SITE_DESC = {
+  en: "Azerit recruits engineers from their code: it finds on GitHub the developers who have already built what you are hiring for, reads their work, reaches out, and sends you the one who fits.",
+  fr: "Azerit recrute vos ingénieurs logiciels à Paris et en Île-de-France. Nous cherchons sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, lisons leur code et vous présentons celui qui correspond. Honoraires au succès.",
+};
+const OFFER_DESC = {
+  en: "One fee per engineer hired, quoted on the role. No hire, no fee.",
+  fr: "Un honoraire par ingénieur embauché, fixé au premier appel selon le poste. Sans embauche, rien à payer.",
+};
+
 // on every page: who publishes the site, and what the product is
-const SITE_GRAPH = [
+const siteGraph = (lang) => [
   {
     "@type": "Organization",
     "@id": ORG_ID,
     name: "Azerit",
     url: `${SITE_URL}/`,
     logo: { "@type": "ImageObject", url: `${SITE_URL}/favicon.png`, width: 192, height: 192 },
-    description:
-      "Azerit recruits engineers from their code: it finds on GitHub the developers who have already built what you are hiring for, reads their work, reaches out, and sends you the one who fits.",
+    description: SITE_DESC[lang],
     sameAs: [COMPANY_LINKEDIN],
     founder: FOUNDERS.map((f) => ({ "@id": personId(f.name) })),
   },
@@ -151,8 +161,7 @@ const SITE_GRAPH = [
     "@id": `${SITE_URL}/#service`,
     name: "Azerit",
     url: `${SITE_URL}/`,
-    description:
-      "Azerit recruits engineers from their code: it finds on GitHub the developers who have already built what you are hiring for, reads their work, reaches out, and sends you the one who fits.",
+    description: SITE_DESC[lang],
     serviceType: "Software engineer recruitment",
     areaServed: [
       { "@type": "City", name: "Paris" },
@@ -163,14 +172,25 @@ const SITE_GRAPH = [
       "@type": "Offer",
       priceCurrency: "EUR",
       url: `${SITE_URL}/pricing`,
-      description: "One fee per engineer hired, quoted on the role. No hire, no fee.",
+      description: OFFER_DESC[lang],
     },
     provider: { "@id": ORG_ID },
   },
 ];
 
-function pageGraph({ url, lang, title, desc, post, blog, lastmod }) {
-  const graph = [...SITE_GRAPH];
+function pageGraph({ url, path, lang, title, desc, post, blog, lastmod }) {
+  const graph = siteGraph(lang);
+  if (path === "/" || path === "/fr/") {
+    // the home's questions, word for word (src/faq.tsx)
+    graph.push({
+      "@type": "FAQPage",
+      mainEntity: faqText(lang).map(({ q, a }) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a },
+      })),
+    });
+  }
   if (blog) {
     graph.push({
       "@type": "Blog",

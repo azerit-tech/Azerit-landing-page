@@ -14,12 +14,27 @@ import { BlogPost } from "./pages/BlogPost";
 import { POSTS } from "./blog/posts";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
 import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
-import { href } from "./lang";
+import { href, type Lang } from "./lang";
+import { FAQ } from "./faq";
 
 // prerender.mjs reads the post list to emit one file per article, the pages'
 // titles and descriptions to write into each file's <head>, and where a
 // page's French twin lives
 export { POSTS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
+
+// the words of a piece of copy, without its markup
+function text(node: React.ReactNode): string {
+  if (node == null || typeof node === "boolean") return "";
+  if (typeof node === "string" || typeof node === "number") return String(node);
+  if (Array.isArray(node)) return node.map(text).join("");
+  if (React.isValidElement<{ children?: React.ReactNode }>(node)) return text(node.props.children);
+  return "";
+}
+
+// the home's questions and answers as plain text, for its FAQPage data
+export function faqText(lang: Lang) {
+  return FAQ[lang].items.map(({ q, a }) => ({ q, a: text(a).replace(/\s+/g, " ").trim() }));
+}
 
 // Built with `vite build --ssr`, then invoked by scripts/prerender.mjs to
 // bake each route's markup into a static HTML file so crawlers that don't

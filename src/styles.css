@@ -1733,6 +1733,9 @@ a.pp-tag.active {
   color: var(--text-dim);
   text-wrap: pretty;
 }
+.sell-lede a {
+  color: var(--green);
+}
 .sell-grid {
   list-style: none;
   max-width: 1000px;

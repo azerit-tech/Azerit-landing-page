@@ -11,6 +11,7 @@ import { Hero } from "../components/Hero";
 import { PageEnd } from "../components/PageEnd";
 import { href, useLang, type Lang } from "../lang";
 import { homeTitle, usePageTitle } from "../meta";
+import { FAQ } from "../faq";
 
 // The page's words, in its two languages. Under each key the notes say what
 // the piece is for; the French says the same thing, not more.
@@ -34,10 +35,9 @@ type Words = {
   // for, the roles, the fees, the questions. Nothing here that the site or
   // Jacques has not already said, and no figure: no price, no percentage,
   // no delay
-  forWhom: { title: string; text: string };
+  forWhom: { title: string; text: string; guide: string; guideLink: string };
   roles: { title: string; list: string[] };
   fees: { title: string; tiles: { lead: string; text?: string }[]; more: string };
-  faq: { title: string; items: { q: string; a: ReactNode }[] };
 };
 
 const T: Record<Lang, Words> = {
@@ -90,6 +90,9 @@ const T: Record<Lang, Words> = {
     forWhom: {
       title: "A recruiting firm for startups and tech SMEs",
       text: "We recruit software engineers for startups and small and mid-sized tech companies, in Paris and the Île-de-France region. Tech recruiting done by engineers: we read the code before we introduce anyone.",
+      // the home's link to the hiring guide (SEO audit, 2026-12-09)
+      guide: "Hiring on your own?",
+      guideLink: "Our guide: how to hire a developer",
     },
     roles: {
       title: "The engineers we recruit",
@@ -103,26 +106,6 @@ const T: Record<Lang, Words> = {
         { lead: "No subscription." },
       ],
       more: "the details on the pricing page",
-    },
-    faq: {
-      title: "Frequently asked questions",
-      items: [
-        { q: "How is the fee calculated?", a: "One fee per engineer hired, set on the first call, based on the role." },
-        { q: "What if we don't hire anyone?", a: "No hire, no fee." },
-        {
-          q: "How long until the first profile?",
-          a: (
-            <>
-              It depends on the role. <a href="#hire">The hire at Auditoo</a>, further up this page, shows one search
-              day by day.
-            </>
-          ),
-        },
-        {
-          q: "How is this different from an IT services firm?",
-          a: "We don't place consultants. We recruit engineers you hire as permanent employees, on your own team.",
-        },
-      ],
     },
   },
   fr: {
@@ -169,6 +152,8 @@ const T: Record<Lang, Words> = {
       // "IT" and "informatique": the words French buyers type
       title: "Un cabinet de recrutement IT pour startups et PME tech",
       text: "Nous recrutons des ingénieurs logiciels pour les startups et les PME tech, à Paris et en Île-de-France. Du recrutement informatique fait par des ingénieurs\u00a0: nous lisons le code avant de vous présenter quelqu'un.",
+      guide: "Vous recrutez seul\u00a0?",
+      guideLink: "Notre guide\u00a0: comment recruter un développeur",
     },
     roles: {
       title: "Les ingénieurs que nous recrutons",
@@ -182,26 +167,6 @@ const T: Record<Lang, Words> = {
         { lead: "Pas d'abonnement." },
       ],
       more: "le détail sur la page Tarifs",
-    },
-    faq: {
-      title: "Questions fréquentes",
-      items: [
-        { q: "Comment sont calculés vos honoraires\u00a0?", a: "Un honoraire par ingénieur embauché, fixé au premier appel, selon le poste." },
-        { q: "Et si nous n'embauchons personne\u00a0?", a: "Sans embauche, rien à payer." },
-        {
-          q: "En combien de temps arrive le premier profil\u00a0?",
-          a: (
-            <>
-              Cela dépend du poste. <a href="#hire">Le recrutement chez Auditoo</a>, plus haut sur cette page, montre
-              une recherche jour par jour.
-            </>
-          ),
-        },
-        {
-          q: "Quelle différence avec une ESN\u00a0?",
-          a: "Nous ne plaçons pas de consultants. Nous recrutons des ingénieurs que vous embauchez en CDI, chez vous.",
-        },
-      ],
     },
   },
 };
@@ -219,6 +184,7 @@ const CLIENTS = [
 export function Landing() {
   const lang = useLang();
   const t = T[lang];
+  const faq = FAQ[lang];
   usePageTitle(homeTitle(lang));
 
   return (
@@ -329,6 +295,10 @@ export function Landing() {
         <div className="container sell">
           <h2>{t.forWhom.title}</h2>
           <p className="sell-lede">{t.forWhom.text}</p>
+          <p className="sell-lede">
+            {t.forWhom.guide}{" "}
+            <Link to={href(lang, "/blog/comment-recruter-un-developpeur")}>{t.forWhom.guideLink}</Link>
+          </p>
         </div>
       </section>
 
@@ -445,9 +415,9 @@ export function Landing() {
       {/* the questions, all open: two columns of tiles, one on phones */}
       <section className="band">
         <div className="container sell">
-          <h2>{t.faq.title}</h2>
+          <h2>{faq.title}</h2>
           <ul className="sell-grid sell-faq">
-            {t.faq.items.map((item) => (
+            {faq.items.map((item) => (
               <li key={item.q} className="bento-tile bento-why">
                 <h3>{item.q}</h3>
                 <p>{item.a}</p>

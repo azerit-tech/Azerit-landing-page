@@ -65,7 +65,7 @@ The reading you did earlier helps here: the answer is often already written down
 
 Done properly, it takes time. Expect 15 to 30 minutes per good candidate between the project search, reading the profile and writing a message that isn't generic. For one role, that's a day or two to get a shortlist of twenty.
 
-If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a recruiting firm makes sense. Azerit does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, set on the first call, and nothing is due before the hire is signed.
+If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a recruiting firm makes sense. [Azerit](/) does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, set on the first call, and nothing is due before the hire is signed.
 
 To start on one of your roles: [Find my engineer](/try).
 `,
@@ -125,7 +125,7 @@ La lecture faite plus tôt sert ici : la réponse est souvent déjà écrite que
 
 Bien fait, c'est long. Comptez 15 à 30 minutes par bon candidat entre la recherche de projets, la lecture du profil et un message qui ne soit pas générique. Pour un poste, ça fait un à deux jours pour une shortlist de vingt personnes.
 
-Si vous avez ce temps et quelqu'un dans l'équipe qui sait lire du code, faites-le vous-même : vous saurez vite quelles recherches marchent pour votre stack. Sinon, c'est le moment de passer par un cabinet. Azerit fait exactement ce travail : on trouve sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, on lit leur code, on les contacte et on vous présente celui qui correspond. Les honoraires sont au succès, fixés au premier appel, et rien n'est dû avant la signature.
+Si vous avez ce temps et quelqu'un dans l'équipe qui sait lire du code, faites-le vous-même : vous saurez vite quelles recherches marchent pour votre stack. Sinon, c'est le moment de passer par un cabinet. [Azerit](/) fait exactement ce travail : on trouve sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, on lit leur code, on les contacte et on vous présente celui qui correspond. Les honoraires sont au succès, fixés au premier appel, et rien n'est dû avant la signature.
 
 Pour commencer sur un de vos postes : [Trouver mon ingénieur](/try).
 `,
