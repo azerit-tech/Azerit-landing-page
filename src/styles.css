@@ -2935,6 +2935,35 @@ a:hover > .headline {
   padding: 2px 0 2px 20px;
   font-style: italic;
 }
+.story-body code {
+  font-family: var(--font-mono);
+  font-size: 0.8em;
+  background: var(--bg-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.story-table {
+  overflow-x: auto;
+  margin-bottom: 22px;
+}
+.story-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.story-table th,
+.story-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.story-table th {
+  font-weight: 600;
+}
 .story-body > :last-child {
   margin-bottom: 0;
 }
