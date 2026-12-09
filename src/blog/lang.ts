@@ -78,12 +78,11 @@ export function useLang() {
 
 export const UI = {
   en: {
-    masthead: "azerit",
-    edition: "Edition of",
-    frontPage: "Front page",
+    // the index's title, in three pieces: before, the word set in teal italic, after
+    heading: ["Hiring engineers from their ", "code", "."],
+    back: "← Blog",
+    all: "All",
     categories: "Rubriques",
-    latest: "Latest",
-    mostRead: "Must read",
     readNext: "Read next",
     minRead: "min read",
     by: "By",
@@ -97,12 +96,10 @@ export const UI = {
     switchLabel: "Language",
   },
   fr: {
-    masthead: "azerit",
-    edition: "Édition du",
-    frontPage: "À la une",
+    heading: ["Recruter des ingénieurs sur leur ", "code", "."],
+    back: "← Blog",
+    all: "Tous",
     categories: "Rubriques",
-    latest: "En continu",
-    mostRead: "À lire",
     readNext: "À lire aussi",
     minRead: "min de lecture",
     by: "Par",

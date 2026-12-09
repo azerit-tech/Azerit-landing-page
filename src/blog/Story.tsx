@@ -1,54 +1,30 @@
 import { Link } from "react-router-dom";
 import type { Lang } from "./lang";
-import { UI, blogPath } from "./lang";
-import { Thumb } from "./PostCover";
+import { blogPath } from "./lang";
+import { artOf } from "./art";
 import { categoryLabel, formatDate, type Post } from "./posts";
-import { readingMinutes, typo } from "./Prose";
+import { typo } from "./Prose";
 
-// One story on the front page, in one of three cuts: the `lead` (picture
-// above, biggest headline), a `row` (words left, picture right, with the
-// standfirst) or a `card` (picture above, headline only, three to a band).
-export function Story({
-  post,
-  lang,
-  kind,
-  eager = false,
-}: {
-  post: Post;
-  lang: Lang;
-  kind: "lead" | "row" | "card";
-  eager?: boolean;
-}) {
+// One post in a list (the index, "read next" under an article): a single
+// link with the date and the rubrique, the serif headline and the standfirst,
+// and the post's illustration on the right when it has one. `lead` is the
+// first entry of the index: bigger headline, bigger picture.
+export function Story({ post, lang, lead = false }: { post: Post; lang: Lang; lead?: boolean }) {
   const v = post[lang];
-  const t = UI[lang];
+  const art = artOf(post.slug);
+  const size = lead ? 200 : 132;
   return (
-    <Link to={blogPath(lang, post.slug)} className={kind}>
-      <div className="slot">
-        <Thumb post={post} lang={lang} eager={eager} />
-      </div>
-      <div className="story-text">
-        <span className="kicker">{categoryLabel(post.category, lang)}</span>
+    <Link to={blogPath(lang, post.slug)} className={lead ? "entry entry-lead" : "entry"}>
+      <span className="entry-text">
+        <span className="entry-meta">
+          <time dateTime={post.date}>{formatDate(post.date, lang)}</time> ·{" "}
+          <span className="entry-cat">{categoryLabel(post.category, lang)}</span>
+        </span>
         <span className="headline">{typo(v.title)}</span>
-        {kind !== "card" && <span className="standfirst">{typo(v.description)}</span>}
-        {kind !== "card" && (
-          <span className="byline">
-            <time dateTime={post.date}>{formatDate(post.date, lang)}</time> · {readingMinutes(v.body)}{" "}
-            {t.minRead}
-          </span>
-        )}
-      </div>
-    </Link>
-  );
-}
-
-// A headline alone, for the wire and the lists under the rubrique bands
-export function Headline({ post, lang, date = false }: { post: Post; lang: Lang; date?: boolean }) {
-  const v = post[lang];
-  return (
-    <Link to={blogPath(lang, post.slug)}>
-      {date && <time dateTime={post.date}>{formatDate(post.date, lang)}</time>}
-      <span className="kicker">{categoryLabel(post.category, lang)}</span>
-      <span className="headline">{typo(v.title)}</span>
+        <span className="standfirst">{typo(v.description)}</span>
+      </span>
+      {/* decorative: the headline next to it says what the post is */}
+      {art && <img src={art} alt="" width={size} height={size} loading="lazy" />}
     </Link>
   );
 }

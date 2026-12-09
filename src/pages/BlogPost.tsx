@@ -1,17 +1,17 @@
 import { Link, useParams } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
-import { DemoLink } from "../components/DemoLink";
 import { POSTS, categoryLabel, formatDate } from "../blog/posts";
 import { UI, blogPath, useLang } from "../blog/lang";
-import { Masthead } from "../blog/Masthead";
+import { LangSwitch } from "../blog/LangSwitch";
 import { Story } from "../blog/Story";
+import { BlogCta } from "../blog/BlogCta";
 import { Prose, readingMinutes, typo } from "../blog/Prose";
-import { PostVisual } from "../blog/PostCover";
+import { PostVisual } from "../blog/PostVisual";
 import { NotFound } from "./NotFound";
 import { postTitle, usePageTitle } from "../meta";
 
-// An article page: the compact masthead with the article's rubrique
-// underlined, the story in a reading column, three more stories, the box.
+// An article page, one reading column: a row with the way back to the index
+// and the language switch, the story, three more posts, the call to action.
 export function BlogPost() {
   const { slug } = useParams();
   const post = POSTS.find((p) => p.slug === slug);
@@ -32,9 +32,14 @@ export function BlogPost() {
   return (
     <>
       <TopBar />
-      <main className="paper">
-        <div className="paper-wrap">
-          <Masthead lang={lang} onLang={setLang} active={post.category} compact />
+      <main className="page">
+        <div className="blog-col blog-col-read">
+          <div className="blog-bar">
+            <Link to={blogPath(lang)} className="blog-back">
+              {t.back}
+            </Link>
+            <LangSwitch lang={lang} onChange={setLang} />
+          </div>
 
           <article className="story">
             <span className="kicker">
@@ -72,24 +77,17 @@ export function BlogPost() {
           </article>
 
           <section className="read-next">
-            <h2 className="block-title">{t.readNext}</h2>
-            <div className="cards">
+            <h2>{t.readNext}</h2>
+            <ul className="entries">
               {next.map((p) => (
-                <Story key={p.slug} post={p} lang={lang} kind="card" />
+                <li key={p.slug}>
+                  <Story post={p} lang={lang} />
+                </li>
               ))}
-            </div>
+            </ul>
           </section>
 
-          <div className="story-end">
-            <section className="paper-box">
-              <h2>{t.boxTitle}</h2>
-              <p>{t.boxText}</p>
-              <Link to="/try" className="btn-try">
-                {t.ctaTry}
-              </Link>
-              <DemoLink className="demo-link">{t.ctaDemo}</DemoLink>
-            </section>
-          </div>
+          <BlogCta lang={lang} />
         </div>
       </main>
       <Footer plain />

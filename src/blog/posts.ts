@@ -44,8 +44,8 @@ export type Post = {
   date: string; // YYYY-MM-DD
   author: string;
   category: CategoryId;
-  // a picture from the original source, shown with its credit; posts
-  // without one fall back to the drawn cover below
+  // a picture from the original source, shown with its credit at the top of
+  // the article; posts without one have no figure
   image?: {
     src: string; // under public/blog/img/
     width: number;
@@ -54,7 +54,8 @@ export type Post = {
     credit: string;
     href: string; // the source page the picture comes from
   };
-  // drawn by PostCover when there is no image: the key figure and what it counts
+  // the key figure and what it counts. No longer displayed (the drawn cover
+  // tile is gone); kept so the post files stay as they are
   cover: {
     figure: { en: string; fr: string };
     caption: { en: string; fr: string };
@@ -89,16 +90,6 @@ export const POSTS: Post[] = [
 
 export function categoryLabel(id: CategoryId, lang: Lang) {
   return CATEGORIES.find((c) => c.id === id)![lang];
-}
-
-// "October 20, 2026" / "20 octobre 2026": the masthead's edition line
-export function formatLongDate(date: string, lang: Lang) {
-  return new Date(`${date}T00:00:00Z`).toLocaleDateString(lang === "fr" ? "fr-FR" : "en-US", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-    timeZone: "UTC",
-  });
 }
 
 export function formatDate(date: string, lang: Lang) {
