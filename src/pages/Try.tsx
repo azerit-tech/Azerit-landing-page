@@ -3,6 +3,18 @@ import { Link } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
 import { saveLead } from "../leads";
 import { PAGES, usePageTitle } from "../meta";
+import { Hero } from "../components/Hero";
+import { Seam } from "../components/Seam";
+
+// The request form, in the home's language: the glass bar over the flat stage
+// (Hero) with the ask as its title, then the bridge panel holding the form in
+// a white tile beside what we promise, in the home's own tiles. No final call
+// under it: it would point back here.
+const PROMISES: { lead: string; text?: string }[] = [
+  { lead: "No fee until you hire." },
+  { lead: "Not the one?", text: "We keep searching." },
+  { lead: "We reply within one business day." },
+];
 
 export function Try() {
   usePageTitle(PAGES["/try"].title);
@@ -23,63 +35,89 @@ export function Try() {
 
   return (
     <>
-      <TopBar />
-      <main className="try-wrap">
+      <TopBar sky />
+      <main>
         {done ? (
-          <div className="confirm">
-            <div className="check">✓ request received</div>
-            <h1>We're on your role.</h1>
-            <p>
-              One of us writes back to{" "}
-              <strong style={{ color: "var(--text)" }}>{email}</strong> within one business day
-              to go through the role with you.
-            </p>
-            <Link to="/" className="btn-ghost" style={{ display: "inline-block", marginTop: 20 }}>
-              Back
-            </Link>
-          </div>
+          <>
+            <Hero
+              title={
+                <>
+                  We're on your <em>role</em>.
+                </>
+              }
+            >
+              <p className="sub">
+                One of us writes back to <strong>{email}</strong> within one business day to go
+                through the role with you.
+              </p>
+            </Hero>
+            <section className="bridge">
+              <div className="bridge-panel try-done">
+                <div className="check">✓ request received</div>
+                <Link to="/" className="btn-ghost">
+                  Back
+                </Link>
+              </div>
+            </section>
+          </>
         ) : (
-          <div className="try-card">
-            <h1>Find my engineer</h1>
-            <p className="sub">
-              Tell us who you're hiring. We search GitHub, read code, and come back with the one
-              who fits.
-            </p>
-            <p className="try-benefit">No fee until you hire. Not the one? We keep searching. We reply within one business day.</p>
-            <form onSubmit={submit}>
-              <div className="field">
-                <label htmlFor="email">work email</label>
-                <input
-                  id="email"
-                  type="email"
-                  required
-                  placeholder="you@company.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                />
+          <>
+            <Hero
+              title={
+                <>
+                  Find my <em>engineer</em>.
+                </>
+              }
+            >
+              <p className="sub">
+                Tell us who you're hiring. We search GitHub, read code, and come back with the one
+                who fits.
+              </p>
+            </Hero>
+            <section className="bridge">
+              <div className="bridge-panel">
+                <div className="try-grid">
+                  <form className="bento-tile try-form" onSubmit={submit}>
+                    <div className="field">
+                      <label htmlFor="email">work email</label>
+                      <input
+                        id="email"
+                        type="email"
+                        required
+                        placeholder="you@company.com"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+                    <div className="field">
+                      <label htmlFor="role">the role you're hiring for</label>
+                      <input
+                        id="role"
+                        type="text"
+                        required
+                        placeholder="senior backend eng, real-time systems"
+                        value={role}
+                        onChange={(e) => setRole(e.target.value)}
+                      />
+                    </div>
+                    <button type="submit" className="btn-try" disabled={submitting}>
+                      {submitting ? "Sending Your Request…" : "Find My Engineer"}
+                    </button>
+                  </form>
+                  <ul className="try-promises">
+                    {PROMISES.map((promise) => (
+                      <li key={promise.lead} className="bento-tile bento-why">
+                        <b>{promise.lead}</b>
+                        {promise.text && <p>{promise.text}</p>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </div>
-              <div className="field">
-                <label htmlFor="role">the role you're hiring for</label>
-                <input
-                  id="role"
-                  type="text"
-                  required
-                  placeholder="senior backend eng, real-time systems"
-                  value={role}
-                  onChange={(e) => setRole(e.target.value)}
-                />
-              </div>
-              <button
-                type="submit"
-                className="btn-try"
-                style={{ width: "100%" }}
-                disabled={submitting}
-              >
-                {submitting ? "Sending Your Request…" : "Find My Engineer"}
-              </button>
-            </form>
-          </div>
+            </section>
+          </>
         )}
+        <Seam />
       </main>
       <Footer />
     </>
