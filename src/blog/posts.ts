@@ -19,6 +19,7 @@ import searchIsFree from "./posts/search-is-free-context-is-not";
 import sourceOnGithub from "./posts/how-to-source-engineers-on-github";
 import githubVsLinkedin from "./posts/github-vs-linkedin-for-hiring-engineers";
 import prixCabinet from "./posts/prix-cabinet-recrutement-developpeur";
+import recruterSenior from "./posts/recruter-un-developpeur-senior";
 
 // To publish a post: write it in a new file under posts/ named after its slug
 // (copy one next to it) and import it below. The build prerenders
@@ -68,6 +69,7 @@ export type Post = {
 // newest first; posts of the same day keep the order below
 export const POSTS: Post[] = [
   prixCabinet,
+  recruterSenior,
   sourceOnGithub,
   githubVsLinkedin,
   degreesProveNothing,
