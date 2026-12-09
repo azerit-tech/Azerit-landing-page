@@ -6,6 +6,8 @@ import { Seam } from "../components/Seam";
 import { Founders } from "../components/Founders";
 import { HeroLoop } from "../components/HeroLoop";
 import { People } from "../components/People";
+import { Hero } from "../components/Hero";
+import { PageEnd } from "../components/PageEnd";
 
 // Why hire through us: three columns of the bridge panel, one promise each, in plain sentences (labels and
 // "X, not Y" lines read as a template, 2026-11-04). Where we look and what we read are shown for real further down, so
@@ -57,28 +59,32 @@ export function Landing() {
           on it. The picture (2:1, Jacques generates it): a tech campus seen
           from above, the central building being finished with cubes from a
           "github" warehouse, the one teal cube on the plaza; the lower third
-          an empty plaza the words sit on. It moves: see HeroLoop. */}
-      <header className="hero-stage">
-        <HeroLoop />
-        <div className="hero-stage-shade" aria-hidden />
-        <div className="hero-stage-text">
-          <h1>
+          an empty plaza the words sit on. It moves: see HeroLoop. The stage
+          itself is Hero, shared with the blog and /about. */}
+      <Hero
+        picture={
+          <>
+            <HeroLoop />
+            <div className="hero-stage-shade" aria-hidden />
+          </>
+        }
+        title={
+          <>
             A company is the people who build it. We find <em>yours</em>.
-          </h1>
-          <div className="hero-stage-side">
-            <p className="sub">
-              Engineer recruiting for tech companies. We find them on GitHub, read their work,
-              and bring you the one who fits.
-            </p>
-            <div className="hero-cta">
-              <Link to="/try" className="btn-hero">
-                Find My Engineer
-              </Link>
-              <DemoLink className="btn-hero-outline">Talk to Us</DemoLink>
-            </div>
-          </div>
+          </>
+        }
+      >
+        <p className="sub">
+          Engineer recruiting for tech companies. We find them on GitHub, read their work,
+          and bring you the one who fits.
+        </p>
+        <div className="hero-cta">
+          <Link to="/try" className="btn-hero">
+            Find My Engineer
+          </Link>
+          <DemoLink className="btn-hero-outline">Talk to Us</DemoLink>
         </div>
-      </header>
+      </Hero>
       {/* the bridge: one rounded panel set half on the hero's sage, which
           melts into the page's white behind it. A bento, Clay-style: the
           clients and what we promise in tiles of mixed widths, the wall
@@ -217,20 +223,8 @@ export function Landing() {
         </div>
       </section>
 
-      <Seam />
-
-      {/* final CTA */}
-      <section className="band band-bleed">
-        <div className="container cta-final">
-          <div className="cta-row">
-            <span aria-hidden />
-            <Link to="/try" className="cta-link">
-              Find the engineer who'll build it with you
-            </Link>
-            <span aria-hidden />
-          </div>
-        </div>
-      </section>
+      {/* a seam, then the final call (PageEnd, shared with the blog and /about) */}
+      <PageEnd />
       </main>
 
       <Footer />
