@@ -12,7 +12,7 @@ export const HOME_TITLE = "Azerit · We Find the Engineer Your Company Needs";
 export const PAGES = {
   "/try": {
     title: "Try Azerit on Your Role · Engineer Recruiting from GitHub",
-    desc: "Tell us the role you're hiring for. We search GitHub for the engineer who has already built it, read their code, reach out, and send you the one who fits. No fee until you hire.",
+    desc: "Tell us the role you are hiring for. We find on GitHub the engineer who has already built it, read their code and send you the one who fits. No hire, no fee.",
   },
   "/legal": {
     title: "Legal Notice & Privacy Policy · Azerit",
@@ -32,7 +32,7 @@ export const PAGES = {
   },
   "/about": {
     title: "About · Azerit",
-    desc: "Azerit is two engineers from Centrale who read an engineer's code before writing to them. Software does the searching; deciding who fits your role stays with us.",
+    desc: "Azerit is two engineers from Centrale who read a developer's code before writing to them. Software searches; deciding who fits your role stays with us.",
   },
 } as const;
 
