@@ -142,8 +142,12 @@ const T: Record<Lang, Words> = {
       { lead: "Ce métier, nous l'avons fait.", text: "Produits livrés, pull requests relues, entretiens techniques menés." },
       { lead: "Vous payez quand vous recrutez.", text: "Un honoraire au succès, fixé au premier appel selon le poste.", href: "/pricing", more: "comment fonctionnent nos honoraires" },
     ],
-    // the same draft, in the language its author speaks: to be validated with the English one
-    quote: "Ils ne nous ont pas envoyé une pile de CV. Ils nous ont envoyé un seul ingénieur, et nous l'avons recruté.",
+    // HELD: no words under Gauthier Favier's name in French until he has
+    // validated them (the English sentence is a draft of ours, see T.en.quote).
+    // An empty quote leaves the whole section out. The draft, for the day he
+    // says yes: "Ils ne nous ont pas envoyé une pile de CV. Ils nous ont
+    // envoyé un seul ingénieur, et nous l'avons recruté."
+    quote: "",
     quoteRole: "CEO, Auditoo",
     people: "Le genre d'ingénieurs que nous trouvons",
     how: "Notre méthode",
@@ -296,6 +300,7 @@ export function Landing() {
       {/* a client's own words, alone on the white: the air between the
           bridge panel and How it works (inside the panel it was cramped,
           2026-11-04). DRAFT, see T.quote */}
+      {t.quote && (
       <section className="quote">
         <figure className="container quote-inner">
           <img src="/clients/auditoo.svg" alt="Auditoo" width={103} height={23} />
@@ -312,6 +317,7 @@ export function Landing() {
           </figcaption>
         </figure>
       </section>
+      )}
 
       {/* the rule grid starts here: from the first panel down the rails run
           unbroken to the footer */}
