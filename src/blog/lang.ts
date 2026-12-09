@@ -3,11 +3,10 @@ import { useLocation, useNavigate } from "react-router-dom";
 
 // The blog is bilingual: each post exists in English, under /blog/, and in
 // French, under /fr/blog/. Each version has its own URL so search engines
-// index both (they read one language per URL, and never the switch). The rest
-// of the site stays English.
+// index both (they read one language per URL). No switch on the page: the
+// reader's browser picks the version (see useLang). The rest of the site
+// stays English.
 export type Lang = "en" | "fr";
-
-const KEY = "azerit-blog-lang";
 
 export function langOf(pathname: string): Lang {
   return pathname.startsWith("/fr/") ? "fr" : "en";
@@ -24,16 +23,6 @@ export function switchPath(pathname: string, to: Lang) {
   return to === "fr" ? `/fr${bare}` : bare;
 }
 
-function savedLang(): Lang | null {
-  try {
-    const saved = localStorage.getItem(KEY);
-    if (saved === "en" || saved === "fr") return saved;
-  } catch {
-    // storage blocked: no remembered choice
-  }
-  return null;
-}
-
 function browserPrefersFr() {
   const langs = navigator.languages?.length ? navigator.languages : [navigator.language];
   // the first of the two we publish wins, so "de, fr" reads French and "en, fr" English
@@ -46,14 +35,12 @@ export function useLang() {
   const navigate = useNavigate();
   const lang = langOf(pathname);
 
-  // Readers land on the version they picked last time, and French browsers
-  // on the French one. Only a remembered choice ever leaves a French URL:
-  // crawlers have none and browse in English, so they must stay on whichever
+  // French browsers land on the French version. Nothing ever leaves a
+  // French URL: crawlers browse in English, so they must stay on whichever
   // URL they asked for, or the French pages would never be indexed.
   useEffect(() => {
-    const preferred = savedLang() ?? (lang === "en" && browserPrefersFr() ? "fr" : null);
-    if (preferred && preferred !== lang) {
-      navigate(switchPath(pathname, preferred) + search, { replace: true });
+    if (lang === "en" && browserPrefersFr()) {
+      navigate(switchPath(pathname, "fr") + search, { replace: true });
     }
   }, [pathname]);
 
@@ -64,16 +51,7 @@ export function useLang() {
     };
   }, [lang]);
 
-  const setLang = (next: Lang) => {
-    try {
-      localStorage.setItem(KEY, next);
-    } catch {
-      // not remembered, still switched for this page
-    }
-    navigate(switchPath(pathname, next) + search);
-  };
-
-  return [lang, setLang] as const;
+  return lang;
 }
 
 export const UI = {
@@ -93,7 +71,6 @@ export const UI = {
       "Azerit reads GitHub for the developers who have shipped what you're hiring for, and sends you the one who fits: skills proven by their code, a verified email, and a first message written about their own work.",
     ctaTry: "Find My Engineer",
     ctaDemo: "book a call",
-    switchLabel: "Language",
   },
   fr: {
     heading: ["Recruter des ingénieurs sur leur ", "code", "."],
@@ -110,6 +87,5 @@ export const UI = {
       "Azerit lit GitHub pour trouver les développeurs qui ont déjà livré ce que vous recrutez, et vous envoie celui qui correspond : des compétences prouvées par son code, un email vérifié, et un premier message écrit sur son propre travail.",
     ctaTry: "Trouver mon ingénieur",
     ctaDemo: "réserver un appel",
-    switchLabel: "Langue",
   },
 } as const;

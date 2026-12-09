@@ -2,7 +2,6 @@ import { Link, useParams } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
 import { POSTS, categoryLabel, formatDate } from "../blog/posts";
 import { UI, blogPath, useLang } from "../blog/lang";
-import { LangSwitch } from "../blog/LangSwitch";
 import { Story } from "../blog/Story";
 import { BlogCta } from "../blog/BlogCta";
 import { Prose, readingMinutes, typo } from "../blog/Prose";
@@ -10,12 +9,12 @@ import { PostVisual } from "../blog/PostVisual";
 import { NotFound } from "./NotFound";
 import { postTitle, usePageTitle } from "../meta";
 
-// An article page, one reading column: a row with the way back to the index
-// and the language switch, the story, three more posts, the call to action.
+// An article page, one reading column: the way back to the index, the story,
+// three more posts, the call to action.
 export function BlogPost() {
   const { slug } = useParams();
   const post = POSTS.find((p) => p.slug === slug);
-  const [lang, setLang] = useLang();
+  const lang = useLang();
   const t = UI[lang];
   const v = post?.[lang];
 
@@ -38,7 +37,6 @@ export function BlogPost() {
             <Link to={blogPath(lang)} className="blog-back">
               {t.back}
             </Link>
-            <LangSwitch lang={lang} onChange={setLang} />
           </div>
 
           <article className="story">

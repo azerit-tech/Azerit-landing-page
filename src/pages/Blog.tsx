@@ -3,16 +3,15 @@ import { Link, useSearchParams } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
 import { CATEGORIES, POSTS, type CategoryId } from "../blog/posts";
 import { UI, blogPath, useLang } from "../blog/lang";
-import { LangSwitch } from "../blog/LangSwitch";
 import { Story } from "../blog/Story";
 import { BlogCta } from "../blog/BlogCta";
 
 // The blog's index, in the manner of the about page: one column, the title,
-// a row with the rubriques and the language switch, then every post once,
-// newest first, and the call to action. ?category=<id> keeps only one
+// the row of rubriques, then every post once, newest first, and the call to
+// action. ?category=<id> keeps only one
 // rubrique's posts.
 export function Blog() {
-  const [lang, setLang] = useLang();
+  const lang = useLang();
   const t = UI[lang];
   const [params] = useSearchParams();
   const active = CATEGORIES.find((c) => c.id === params.get("category"))?.id as CategoryId | undefined;
@@ -46,7 +45,6 @@ export function Blog() {
                 </Link>
               ))}
             </nav>
-            <LangSwitch lang={lang} onChange={setLang} />
           </div>
           {posts.length === 0 ? (
             <p className="blog-empty">{t.empty}</p>

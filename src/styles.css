@@ -2399,33 +2399,6 @@ a.bento-logo:hover {
   line-height: 1;
 }
 
-/* ---- blog : EN | FR switch ---- */
-.lang-switch {
-  display: inline-flex;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  overflow: hidden;
-  background: var(--bg);
-}
-.lang-switch a {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  text-transform: uppercase;
-  color: var(--text-dim);
-  background: none;
-  border: none;
-  padding: 4px 10px;
-  text-decoration: none;
-}
-.lang-switch a + a {
-  border-left: 1px solid var(--border);
-}
-.lang-switch a[aria-current="true"] {
-  color: var(--green);
-  background: var(--green-soft);
-  font-weight: 700;
-}
-
 /* ---- the blog ---- */
 /* /blog/ is an index and /blog/<slug> an article, both in the manner of the
    about page: one column on white, serif titles, small mono for the dates
@@ -2446,7 +2419,7 @@ a.bento-logo:hover {
   margin-bottom: 28px;
 }
 /* the row over the hairline: the rubriques (on an article, the way back to
-   the index) on the left, the language switch on the right */
+   the index) */
 .blog-bar {
   display: flex;
   align-items: center;
@@ -2454,11 +2427,8 @@ a.bento-logo:hover {
   gap: 20px;
   border-bottom: 1px solid var(--border);
 }
-.blog-bar .lang-switch {
-  flex: none;
-}
 /* the rubriques scroll sideways when they don't fit, with no scrollbar, so
-   the row stays on one line and the switch in reach */
+   the row stays on one line */
 .rubriques {
   display: flex;
   gap: 20px;
