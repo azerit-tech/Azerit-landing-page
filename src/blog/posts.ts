@@ -19,6 +19,10 @@ import searchIsFree from "./posts/search-is-free-context-is-not";
 import sourceOnGithub from "./posts/how-to-source-engineers-on-github";
 import githubVsLinkedin from "./posts/github-vs-linkedin-for-hiring-engineers";
 import recruterDev from "./posts/comment-recruter-un-developpeur";
+import prixCabinet from "./posts/prix-cabinet-recrutement-developpeur";
+import recruterSenior from "./posts/recruter-un-developpeur-senior";
+import recruterUnCto from "./posts/recruter-un-cto-startup";
+import delaiRecrutement from "./posts/delai-recrutement-developpeur";
 
 // To publish a post: write it in a new file under posts/ named after its slug
 // (copy one next to it) and import it below. The build prerenders
@@ -66,29 +70,36 @@ export type Post = {
   fr: Version;
 };
 
-// newest first; posts of the same day keep the order below
+// the hiring guide first, then newest first; posts of the same day keep the
+// order below
 export const POSTS: Post[] = [
   recruterDev,
-  sourceOnGithub,
-  githubVsLinkedin,
-  degreesProveNothing,
-  cursorHiresPeople,
-  turbopufferLevels,
-  degreeFilters,
-  readTheCode,
-  firstEmail,
-  sixEngineers,
-  aiWidensGap,
-  tokenKpi,
-  exStripe,
-  vcNotRecruiter,
-  morePrs,
-  askWhatBreaks,
-  juniorsCode,
-  candidatesOutbound,
-  reviewing,
-  searchIsFree,
-].sort((a, b) => b.date.localeCompare(a.date));
+  ...[
+    prixCabinet,
+    recruterSenior,
+    recruterUnCto,
+    delaiRecrutement,
+    sourceOnGithub,
+    githubVsLinkedin,
+    degreesProveNothing,
+    cursorHiresPeople,
+    turbopufferLevels,
+    degreeFilters,
+    readTheCode,
+    firstEmail,
+    sixEngineers,
+    aiWidensGap,
+    tokenKpi,
+    exStripe,
+    vcNotRecruiter,
+    morePrs,
+    askWhatBreaks,
+    juniorsCode,
+    candidatesOutbound,
+    reviewing,
+    searchIsFree,
+  ].sort((a, b) => b.date.localeCompare(a.date)),
+];
 
 export function categoryLabel(id: CategoryId, lang: Lang) {
   return CATEGORIES.find((c) => c.id === id)![lang];

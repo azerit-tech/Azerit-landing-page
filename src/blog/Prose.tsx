@@ -5,10 +5,13 @@ import { href as inLang } from "../lang";
 
 // Posts are written as plain text with a few markdown marks, so a post file is
 // just its words. Blocks are separated by a blank line:
-//   ## Heading · - bullet lines · 1. numbered lines · > quote · anything else is a paragraph
+//   ## Heading · - bullet lines · 1. numbered lines · > quote · | table | rows |
+//   (first row = header, an optional |---| row under it is skipped) · anything
+//   else is a paragraph
 // Inside a block: [label](url) links (internal when the url starts with "/";
-// write /blog/<slug> in both versions, the French one is sent to /fr/blog/<slug>)
-// and **bold**. Single line breaks inside a paragraph are joined with a space.
+// write /blog/<slug> in both versions, the French one is sent to /fr/blog/<slug>),
+// **bold** and `code` (a search query to copy, kept as typed). Single line
+// breaks inside a paragraph are joined with a space.
 
 // French typography: keep "1 000", "68 %", "mot :" and « guillemets » from
 // breaking across lines. A no-op on English text, which has none of these.
@@ -20,32 +23,35 @@ export function typo(text: string) {
 }
 
 function inline(raw: string, lang: Lang): ReactNode[] {
-  const text = typo(raw);
   const out: ReactNode[] = [];
-  const re = /\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  // code is matched first, on the raw text, so typo() never touches a query
+  const re = /`([^`]+)`|\[([^\]]+)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*/g;
+  const text = raw;
   let last = 0;
   let m: RegExpExecArray | null;
   while ((m = re.exec(text))) {
-    if (m.index > last) out.push(text.slice(last, m.index));
+    if (m.index > last) out.push(typo(text.slice(last, m.index)));
     if (m[1] !== undefined) {
-      const href = m[2].startsWith("/blog/") ? blogPath(lang, m[2].slice("/blog/".length)) : m[2];
+      out.push(<code key={m.index}>{m[1]}</code>);
+    } else if (m[2] !== undefined) {
+      const href = m[3].startsWith("/blog/") ? blogPath(lang, m[3].slice("/blog/".length)) : m[3];
       out.push(
         href.startsWith("/") ? (
           <Link key={m.index} to={href}>
-            {m[1]}
+            {typo(m[2])}
           </Link>
         ) : (
           <a key={m.index} href={href} target="_blank" rel="noreferrer">
-            {m[1]}
+            {typo(m[2])}
           </a>
         )
       );
     } else {
-      out.push(<b key={m.index}>{m[3]}</b>);
+      out.push(<b key={m.index}>{typo(m[4])}</b>);
     }
     last = re.lastIndex;
   }
-  if (last < text.length) out.push(text.slice(last));
+  if (last < text.length) out.push(typo(text.slice(last)));
   return out;
 }
 
@@ -77,6 +83,32 @@ export function Prose({ source, lang }: { source: string; lang: Lang }) {
                 <li key={j}>{inline(l.replace(/^\d+\. /, ""), lang)}</li>
               ))}
             </ol>
+          );
+        }
+        if (lines.every((l) => l.startsWith("|"))) {
+          const cells = (l: string) => l.replace(/^\||\|$/g, "").split("|").map((c) => c.trim());
+          const [head, ...rows] = lines.filter((l) => !/^\|[\s|:-]+\|$/.test(l));
+          return (
+            <div key={i} className="story-table">
+              <table>
+                <thead>
+                  <tr>
+                    {cells(head).map((c, j) => (
+                      <th key={j}>{inline(c, lang)}</th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map((r, k) => (
+                    <tr key={k}>
+                      {cells(r).map((c, j) => (
+                        <td key={j}>{inline(c, lang)}</td>
+                      ))}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           );
         }
         if (lines.every((l) => l.startsWith(">"))) {
