@@ -585,8 +585,9 @@ button {
   gap: 12px;
   margin: 0 -96px;
   grid-template-areas:
-    "g1 a a a o o o o o i i r r g3"
-    "g2 d d d t t t t p p p p p g4";
+    "g1 x x x x o o o o o a a a g3"
+    "g2 x x x x i i r r t t t t g3"
+    "g2 d d d c c p p p p p p p g4";
   mask-image: linear-gradient(to right, transparent 40px, #000 176px, #000 calc(100% - 176px), transparent calc(100% - 40px));
 }
 .bento-tile {
@@ -624,6 +625,13 @@ button {
 a.bento-logo:hover {
   border-color: var(--text-dim);
 }
+/* the big one: four columns, two rows, its mark twice the others' size */
+.bento-logo.client-doctrine {
+  grid-area: x;
+}
+.bento-logo.client-gocanopy {
+  grid-area: c;
+}
 .bento-logo.client-aurel {
   grid-area: a;
 }
@@ -641,6 +649,14 @@ a.bento-logo:hover {
   display: block;
   height: auto;
   object-fit: contain;
+}
+.bento-logo.client-doctrine img {
+  width: 206px;
+}
+/* GoCanopy's mark is drawn off-white for its dark site: black here, like Iterate's */
+.bento-logo.client-gocanopy img {
+  width: 104px;
+  filter: brightness(0);
 }
 .bento-logo.client-aurel img {
   width: 118px;
@@ -665,7 +681,7 @@ a.bento-logo:hover {
   color: var(--text-dim);
 }
 /* laptops and tablets: twelve columns leave the small logo tiles too
-   narrow for a mark and its name, so the wall goes to three rows of eight,
+   narrow for a mark and its name, so the wall goes to four rows of eight,
    with thinner edges */
 @media (max-width: 1200px) {
   .bento {
@@ -673,9 +689,10 @@ a.bento-logo:hover {
     grid-template-columns: var(--ghost) repeat(8, minmax(0, 1fr)) var(--ghost);
     margin: 0 -64px;
     grid-template-areas:
-      "g1 a a a o o o o o g3"
-      "g1 i i r r t t t t g3"
-      "g2 d d d p p p p p g4";
+      "g1 x x x o o o o o g3"
+      "g1 x x x t t t t t g3"
+      "g2 a a a d d d c c g4"
+      "g2 i i r r p p p p g4";
     mask-image: linear-gradient(to right, transparent 24px, #000 104px, #000 calc(100% - 104px), transparent calc(100% - 24px));
   }
   .bento-logo {
@@ -816,8 +833,10 @@ a.bento-logo:hover {
     margin: 0;
     mask-image: none;
     grid-template-areas:
-      "a i"
-      "r d"
+      "x x"
+      "a c"
+      "i r"
+      "d d"
       "o o"
       "t t"
       "p p";
@@ -832,6 +851,12 @@ a.bento-logo:hover {
   .bento-logo {
     height: 72px;
     font-size: 16px;
+  }
+  .bento-logo.client-doctrine {
+    height: 104px;
+  }
+  .bento-logo.client-doctrine img {
+    width: 168px;
   }
   .bento-ghost {
     display: none;
