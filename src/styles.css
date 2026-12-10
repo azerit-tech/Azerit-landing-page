@@ -570,8 +570,8 @@ button {
   text-align: center;
   margin: 0 0 36px;
 }
-/* the bento, Clay's wall: logos and promises in tiles of mixed widths,
-   the wall running on past the panel's sides in empty tiles. The grid
+/* the bento, Clay's wall: the clients' row sliding by, then the promises
+   in three tiles, the wall running on past the panel's sides. The grid
    reaches past the panel's padding into its border (clipped there), and a
    mask fades both edges, so the outer column reads as more wall going off */
 .bridge-panel {
@@ -585,9 +585,8 @@ button {
   gap: 12px;
   margin: 0 -96px;
   grid-template-areas:
-    "g1 x x x x o o o o o a a a g3"
-    "g2 x x x x i i r r t t t t g3"
-    "g2 d d d c c p p p p p p p g4";
+    "m m m m m m m m m m m m m m"
+    "g2 o o o o t t t t p p p p g4";
   mask-image: linear-gradient(to right, transparent 40px, #000 176px, #000 calc(100% - 176px), transparent calc(100% - 40px));
 }
 .bento-tile {
@@ -597,24 +596,64 @@ button {
   border: 1px solid var(--border);
   border-radius: 20px;
 }
-.bento-ghost.ghost-1 {
-  grid-area: g1;
-}
 .bento-ghost.ghost-2 {
   grid-area: g2;
-}
-.bento-ghost.ghost-3 {
-  grid-area: g3;
 }
 .bento-ghost.ghost-4 {
   grid-area: g4;
 }
+/* the clients' row: one line of tiles sliding left for ever, slowly, and
+   stopping under the pointer. Four copies of the row in the track, moved by
+   one copy's width, so the loop has no seam (each tile carries its own gap
+   on the right for the four quarters to be equal) */
+.bento-marquee {
+  grid-area: m;
+  min-width: 0;
+  overflow: hidden;
+}
+.bento-track {
+  /* where the row stands on arrival: the first tile (the big one) clear of
+     the faded edge, the end of the copy before it showing on its left */
+  --lead: 150px;
+  display: flex;
+  width: max-content;
+  animation: bento-slide 48s linear infinite;
+}
+.bento-marquee:hover .bento-track {
+  animation-play-state: paused;
+}
+@keyframes bento-slide {
+  from {
+    transform: translateX(calc(-25% + var(--lead)));
+  }
+  to {
+    transform: translateX(calc(-50% + var(--lead)));
+  }
+}
+/* no motion asked for: the row once, still, to scroll by hand */
+@media (prefers-reduced-motion: reduce) {
+  .bento-marquee {
+    overflow-x: auto;
+  }
+  .bento-track {
+    animation: none;
+    margin: 0 auto;
+    padding: 0 var(--lead);
+  }
+  .bento-track > [aria-hidden] {
+    display: none;
+  }
+}
 .bento-logo {
   position: relative;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  width: 220px;
+  height: 104px;
+  margin-right: 12px;
   font-size: 18px;
   font-weight: 600;
   white-space: nowrap;
@@ -625,24 +664,9 @@ button {
 a.bento-logo:hover {
   border-color: var(--text-dim);
 }
-/* the big one: four columns, two rows, its mark twice the others' size */
+/* the big one: a wider tile, its mark half as large again as the others */
 .bento-logo.client-doctrine {
-  grid-area: x;
-}
-.bento-logo.client-gocanopy {
-  grid-area: c;
-}
-.bento-logo.client-aurel {
-  grid-area: a;
-}
-.bento-logo.client-iterate {
-  grid-area: i;
-}
-.bento-logo.client-raglogic {
-  grid-area: r;
-}
-.bento-logo.client-auditoo {
-  grid-area: d;
+  width: 340px;
 }
 /* the marks in their own colours, like Clay's wall */
 .bento-logo img {
@@ -651,7 +675,7 @@ a.bento-logo:hover {
   object-fit: contain;
 }
 .bento-logo.client-doctrine img {
-  width: 206px;
+  width: 176px;
 }
 /* GoCanopy's mark is drawn off-white for its dark site: black here, like Iterate's */
 .bento-logo.client-gocanopy img {
@@ -680,24 +704,25 @@ a.bento-logo:hover {
   font-weight: 400;
   color: var(--text-dim);
 }
-/* laptops and tablets: twelve columns leave the small logo tiles too
-   narrow for a mark and its name, so the wall goes to four rows of eight,
-   with thinner edges */
+/* laptops and tablets: three promises abreast get too narrow, so two then
+   one, with thinner edges */
 @media (max-width: 1200px) {
   .bento {
     --ghost: 64px;
     grid-template-columns: var(--ghost) repeat(8, minmax(0, 1fr)) var(--ghost);
     margin: 0 -64px;
     grid-template-areas:
-      "g1 x x x o o o o o g3"
-      "g1 x x x t t t t t g3"
-      "g2 a a a d d d c c g4"
-      "g2 i i r r p p p p g4";
+      "m m m m m m m m m m"
+      "g2 o o o o t t t t g4"
+      "g2 p p p p p p p p g4";
     mask-image: linear-gradient(to right, transparent 24px, #000 104px, #000 calc(100% - 104px), transparent calc(100% - 24px));
   }
   .bento-logo {
-    padding: 20px 16px;
+    width: 200px;
     font-size: 16px;
+  }
+  .bento-logo.client-doctrine {
+    width: 300px;
   }
 }
 .bento-why {
@@ -833,10 +858,7 @@ a.bento-logo:hover {
     margin: 0;
     mask-image: none;
     grid-template-areas:
-      "x x"
-      "a c"
-      "i r"
-      "d d"
+      "m m"
       "o o"
       "t t"
       "p p";
@@ -848,15 +870,26 @@ a.bento-logo:hover {
   .quote {
     padding: 88px 0 48px;
   }
+  /* the row runs to the panel's inner edges and fades there itself */
+  .bento-marquee {
+    margin: 0 -12px;
+    mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  }
+  .bento-track {
+    --lead: 36px;
+    animation-duration: 36s;
+  }
   .bento-logo {
+    width: 164px;
     height: 72px;
+    margin-right: 8px;
     font-size: 16px;
   }
   .bento-logo.client-doctrine {
-    height: 104px;
+    width: 236px;
   }
   .bento-logo.client-doctrine img {
-    width: 168px;
+    width: 146px;
   }
   .bento-ghost {
     display: none;

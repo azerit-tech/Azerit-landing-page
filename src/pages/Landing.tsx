@@ -160,7 +160,7 @@ const T: Record<Lang, Words> = {
 // Iterate, RAGLogic and Auditoo marks come from https://iterate.inc/, https://www.raglogic.com/ and https://www.auditoo.eco/.
 // Doctrine and GoCanopy marks come from https://www.doctrine.fr/ and https://www.gocanopy.tech/.
 // Auditoo's tile points down to its hire, like Clay's case-study tiles.
-// Doctrine is the wall's big tile, GoCanopy a small one (Jacques, 2026-12-10).
+// Doctrine is the row's big tile, GoCanopy a small one (Jacques, 2026-12-10).
 const CLIENTS = [
   { name: "Doctrine", logo: "/clients/doctrine.svg", id: "doctrine", width: 206, height: 44, wordmark: true },
   { name: "Aurel BGC", logo: "/clients/aurel-bgc.png", id: "aurel", width: 140, height: 50, wordmark: true },
@@ -209,35 +209,45 @@ export function Landing() {
       </Hero>
       {/* the bridge: one rounded panel set half on the hero's sage, which
           melts into the page's white behind it. A bento, Clay-style: the
-          clients and what we promise in tiles of mixed widths, the wall
-          running on past the panel's edges in empty tiles that fade out
-          (we have six clients, the edges never pretend to more) */}
+          clients in one row of tiles that slides by, slowly, under the
+          panel's faded edges, then what we promise in three tiles. The
+          clients were tiles of the grid until there were six of them: a
+          third row made the panel too tall, so they scroll (Jacques,
+          2026-12-10). The row is written four times to loop without a gap;
+          the copies are hidden from readers and from the keyboard */}
       <section className="bridge">
         <div className="bridge-panel">
           <h2>{t.bridge}</h2>
           <div className="bento">
-            {[1, 2, 3, 4].map((n) => (
+            <div className="bento-marquee">
+              <div className="bento-track">
+                {[0, 1, 2, 3].map((copy) =>
+                  CLIENTS.map((client) => {
+                    const mark = (
+                      <>
+                        <img src={client.logo} alt={client.wordmark ? client.name : ""} width={client.width} height={client.height} />
+                        {!client.wordmark && <span>{client.name}</span>}
+                      </>
+                    );
+                    const className = `bento-tile bento-logo client-${client.id}`;
+                    const key = `${copy}-${client.id}`;
+                    return client.href ? (
+                      <a key={key} href={client.href} className={className} aria-hidden={copy > 0 || undefined} tabIndex={copy > 0 ? -1 : undefined}>
+                        {mark}
+                        <span className="bento-arrow" aria-hidden>↗</span>
+                      </a>
+                    ) : (
+                      <div key={key} className={className} aria-hidden={copy > 0 || undefined}>
+                        {mark}
+                      </div>
+                    );
+                  }),
+                )}
+              </div>
+            </div>
+            {[2, 4].map((n) => (
               <div key={n} className={`bento-tile bento-ghost ghost-${n}`} aria-hidden />
             ))}
-            {CLIENTS.map((client) => {
-              const mark = (
-                <>
-                  <img src={client.logo} alt={client.wordmark ? client.name : ""} width={client.width} height={client.height} />
-                  {!client.wordmark && <span>{client.name}</span>}
-                </>
-              );
-              const className = `bento-tile bento-logo client-${client.id}`;
-              return client.href ? (
-                <a key={client.id} href={client.href} className={className}>
-                  {mark}
-                  <span className="bento-arrow" aria-hidden>↗</span>
-                </a>
-              ) : (
-                <div key={client.id} className={className}>
-                  {mark}
-                </div>
-              );
-            })}
             {t.why.map((cell, i) => (
               <div key={cell.lead} className={`bento-tile bento-why why-${i}`}>
                 <b>{cell.lead}</b>
