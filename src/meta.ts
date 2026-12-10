@@ -33,7 +33,7 @@ export const PAGES = {
   },
   "/about": {
     title: "About · Azerit",
-    desc: "Azerit is two engineers from Centrale who read a developer's code before writing to them. Software searches; deciding who fits your role stays with us.",
+    desc: "Azerit was founded by Centrale engineers. For each role, we look on GitHub for the people who have already built what you're looking for.",
   },
 } as const;
 
@@ -60,7 +60,7 @@ export const PAGES_FR = {
   },
   "/about": {
     title: "À propos · Azerit",
-    desc: "Azerit, ce sont deux ingénieurs de Centrale qui lisent le code d'un développeur avant de lui écrire. Un logiciel cherche ; nous décidons qui convient à votre poste.",
+    desc: "Azerit a été fondé par des ingénieurs Centraliens. Pour chaque poste, nous cherchons sur GitHub les personnes qui ont déjà construit ce que vous recherchez.",
   },
 } as const;
 

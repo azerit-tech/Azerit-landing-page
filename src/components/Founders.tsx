@@ -6,13 +6,13 @@ import type { Lang } from "../lang";
 
 const T = {
   en: {
-    lumine: "Co-founder. Centrale Supélec engineer, ex-sales.",
-    jacques: "Co-founder. Centrale engineer, computer science research.",
+    lumine: "Co-founder, CentraleSupélec",
+    jacques: "Co-founder, Centrale Méditerranée",
     email: "email",
   },
   fr: {
-    lumine: "Cofondatrice. Ingénieure CentraleSupélec, ancienne commerciale.",
-    jacques: "Cofondateur. Ingénieur de Centrale, recherche en informatique.",
+    lumine: "Cofondatrice, CentraleSupélec",
+    jacques: "Cofondateur, Centrale Méditerranée",
     email: "email",
   },
 } as const;
