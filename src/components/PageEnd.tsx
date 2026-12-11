@@ -10,10 +10,12 @@ const T = {
 // How a page ends, above the footer: a seam, then the final call as a bare
 // mono link in its own cell of the rule grid, to the request form in the
 // page's language. The home's words by default; the blog passes its own.
-export function PageEnd({ lang, text = T[lang] }: { lang: Lang; text?: string }) {
+// The seam is air under a rounded panel; the home ends on a framed panel
+// and drops it, so the two touch (2026-12-11).
+export function PageEnd({ lang, text = T[lang], seam = true }: { lang: Lang; text?: string; seam?: boolean }) {
   return (
     <>
-      <Seam />
+      {seam && <Seam />}
       <section className="band band-bleed">
         <div className="container cta-final">
           <div className="cta-row">

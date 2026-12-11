@@ -1146,16 +1146,25 @@ a.bento-logo:hover {
 .how-band > .container {
   position: relative;
 }
-/* no rules around this section, nor down the seams on either side of it:
-   the picture spans the screen and the section is white at both ends
-   (beats `.band > .container`, `.seam > .container` and the band's own) */
+/* no rules around this section: the picture spans the screen and the
+   section is white at both ends (beats `.band > .container` and the band's
+   own) */
 .band.how-head,
 .band.how-band,
 .band.how-head > .container,
-.band.how-band > .container,
-.seam:has(+ .how-head) > .container,
-.how-band + .seam > .container {
+.band.how-band > .container {
   border-color: transparent;
+}
+/* the panel above the section keeps its own bottom rule: the section draws
+   none, so the shared rule would vanish and the rails end in the air */
+.band:has(+ .band.how-head) {
+  border-bottom: 1px solid var(--border);
+}
+@media (min-width: 801px) {
+  .band:has(+ .band.how-head) > .container {
+    border-bottom: 1px solid var(--border);
+    margin-bottom: -1px;
+  }
 }
 /* beats the panel rule further down (`.band > .container`), which paints
    a green wash under every panel */

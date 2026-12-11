@@ -286,7 +286,9 @@ export function Landing() {
       )}
 
       {/* the rule grid starts here: from the first panel down the rails run
-          unbroken to the footer */}
+          unbroken to the footer. The only seam of the home: below it the
+          panels touch, one rule between two, no empty strip (Jacques,
+          2026-12-11) */}
       <Seam />
 
       {/* who we work for and where: the words on the left, a startup's
@@ -306,9 +308,6 @@ export function Landing() {
         </div>
       </section>
 
-      {/* no seam above: who we work for and the engineers we recruit read as
-          one panel, a single rule between them (Jacques, 2026-12-11) */}
-
       {/* the engineers we recruit: the roles in one line, then four of the
           kinds we find, as people of the hero's world (People). No lede:
           "already interested in your role" was tried and dropped, every
@@ -321,8 +320,6 @@ export function Landing() {
           <People lang={lang} />
         </div>
       </section>
-
-      <Seam />
 
       {/* how it works: a hire, from the code up. No lede: the Auditoo
           timeline below tells the days (2026-11-04) */}
@@ -339,8 +336,6 @@ export function Landing() {
           <HowLoop steps={t.steps} />
         </div>
       </section>
-
-      <Seam />
 
       {/* one hire, start to finish: words and dates only, the break
           between the two sections of figures */}
@@ -379,8 +374,6 @@ export function Landing() {
         </div>
       </section>
 
-      <Seam />
-
       {/* the fees: three points (src/fees.ts, shared with the pricing page)
           beside the handshake; how much is never written */}
       <section className="band">
@@ -400,8 +393,6 @@ export function Landing() {
         </div>
       </section>
 
-      <Seam />
-
       {/* the questions, all open: two columns of tiles, one on phones */}
       <section className="band">
         <div className="container sell">
@@ -417,8 +408,9 @@ export function Landing() {
         </div>
       </section>
 
-      {/* a seam, then the final call (PageEnd, shared with the blog and /about) */}
-      <PageEnd lang={lang} />
+      {/* the final call (PageEnd, shared with the blog and /about), glued to
+          the questions: no seam */}
+      <PageEnd lang={lang} seam={false} />
       </main>
 
       <Footer lang={lang} />
