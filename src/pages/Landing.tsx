@@ -306,7 +306,8 @@ export function Landing() {
         </div>
       </section>
 
-      <Seam />
+      {/* no seam above: who we work for and the engineers we recruit read as
+          one panel, a single rule between them (Jacques, 2026-12-11) */}
 
       {/* the engineers we recruit: the roles in one line, then four of the
           kinds we find, as people of the hero's world (People). No lede:
