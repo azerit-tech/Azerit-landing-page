@@ -1869,11 +1869,8 @@ a.pp-tag.active {
 }
 
 /* ---- team ---- */
-/* right under the islands: the clouds' pink comes down over the title as
-   one glow, a touch, not a wash (beats `.band > .container`) */
-.band > .container.team {
-  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(var(--sky-rgb), 0.42), transparent 70%);
-}
+/* no glow of its own: its pink started hard on the panel's top rule over
+   the page's patches (2026-12-11) */
 .team {
   display: grid;
   grid-template-columns: minmax(0, 360px) minmax(0, 440px);
