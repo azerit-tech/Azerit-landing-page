@@ -66,7 +66,7 @@ export function Blog() {
             )}
           </div>
         </section>
-        <PageEnd lang={lang} text={t.boxTitle} />
+        <PageEnd lang={lang} />
       </main>
       <Footer lang={lang} />
     </>

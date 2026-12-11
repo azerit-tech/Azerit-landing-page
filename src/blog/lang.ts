@@ -22,8 +22,6 @@ export const UI = {
     by: "By",
     sources: "Sources",
     empty: "No posts in this topic yet.",
-    // the final call, the link of the band that ends every blog page (PageEnd)
-    boxTitle: "Find the engineers who have already built it",
   },
   fr: {
     heading: ["Recruter des ingénieurs sur leur ", "code", "."],
@@ -35,6 +33,5 @@ export const UI = {
     by: "Par",
     sources: "Sources",
     empty: "Pas encore d'article dans cette rubrique.",
-    boxTitle: "Trouvez les ingénieurs qui l'ont déjà construit",
   },
 } as const;

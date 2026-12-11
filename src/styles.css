@@ -2023,39 +2023,108 @@ a.pp-tag.active {
   padding-top: 0; /* the band's own hairline is the link cell's top rule */
   padding-bottom: 0;
 }
-/* the link's cell in the page's rule grid: hairline above, verticals on both
-   sides, the footer band's own hairline closes it below */
-.cta-row {
-  align-self: stretch;
-  margin: 0 calc(50% - 50vw);
-  display: grid;
-  grid-template-columns: 1fr minmax(240px, 460px) 1fr;
+/* the whole cell is the link: the four engineers on their islands and the
+   empty fifth place, the serif line under them, the mono "go" in teal */
+.cta-crew {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 64px 24px 56px;
+  color: var(--text);
+  text-align: center;
 }
-.cta-row span:first-child {
-  border-right: 1px solid var(--border);
+.cta-crew-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
 }
-.cta-row span:last-child {
-  border-left: 1px solid var(--border);
+.cta-crew-row img {
+  height: 120px;
+  width: auto;
+  animation: pp-float 5.2s ease-in-out infinite;
 }
-.cta-link {
+/* out of step, so they bob one after the other */
+.cta-crew-row img:nth-child(2) {
+  animation-delay: -1.3s;
+}
+.cta-crew-row img:nth-child(3) {
+  animation-delay: -2.6s;
+}
+.cta-crew-row img:nth-child(4) {
+  animation-delay: -3.9s;
+}
+.cta-crew-slot {
+  width: 64px;
+  height: 64px;
+  margin: 0 5px 4px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 38px 0;
-  font-family: var(--font-ui);
-  font-size: 15px;
-  font-weight: 700;
-  color: var(--text);
-  transition: color 0.12s ease;
+  border: 1.5px dashed var(--green);
+  border-radius: 10px;
+  background: var(--green-soft);
+  font-family: var(--font-serif);
+  font-size: 30px;
+  color: var(--green);
+  animation: pp-float 5.2s ease-in-out infinite;
+  animation-delay: -0.6s;
+  transition: background 0.2s ease;
 }
-.cta-link:hover {
+.cta-crew:hover .cta-crew-slot {
+  background: rgba(15, 118, 110, 0.16);
+}
+.cta-crew-title {
+  margin-top: 28px;
+  font-family: var(--font-serif);
+  font-size: var(--h2-size);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+}
+.cta-crew-title em {
   color: var(--green);
 }
+/* the call itself, big: the pricing page's teal button, a size up (beats
+   `.btn-try`); the whole cell is the link, so hovering anywhere lifts it */
+.btn-try.cta-crew-go {
+  margin-top: 26px;
+  font-size: 18px;
+  padding: 17px 40px;
+  border-radius: 10px;
+}
+.cta-crew:hover .cta-crew-go {
+  background: linear-gradient(180deg, var(--green-dim), #0d4f4a);
+  transform: translateY(-1px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .cta-crew-row img,
+  .cta-crew-slot {
+    animation: none;
+  }
+}
 @media (max-width: 800px) {
-  .cta-link {
-    padding: 28px 16px;
-    text-align: center;
-    line-height: 1.5;
+  .cta-crew {
+    padding: 44px 16px 40px;
+  }
+  .cta-crew-row {
+    gap: 8px;
+  }
+  .cta-crew-row img {
+    height: 84px;
+  }
+  .cta-crew-slot {
+    width: 46px;
+    height: 46px;
+    margin: 0 2px 3px;
+    font-size: 22px;
+  }
+  .cta-crew-title {
+    margin-top: 22px;
+  }
+  .btn-try.cta-crew-go {
+    margin-top: 20px;
+    font-size: 16px;
+    padding: 15px 30px;
   }
 }
 
