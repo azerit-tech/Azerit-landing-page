@@ -1,6 +1,9 @@
 :root {
   /* light theme; teal + chartreuse accents (from the first logo, the gem) */
   --bg: #ffffff;
+  /* the page under its washes: a warm white (see body). The cards stay
+     white on it */
+  --page: #fdfcfa;
   --bg-soft: #f6f8fa;
   --border: #d0d7de;
   --text: #1f2328;
@@ -56,8 +59,19 @@ html {
   overflow-x: clip;
 }
 
+/* big soft patches of the pictures' two colours, sky and lawn, staggered
+   down the page, left and right: colour without a flat fill (Jacques,
+   2026-12-11: too much white, but one tint was too plain). The panels are
+   see-through over them. */
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(900px 700px at 8% 14%, rgba(var(--sky-rgb), 0.55), transparent 70%),
+    radial-gradient(1000px 800px at 95% 30%, rgba(var(--lawn-rgb), 0.6), transparent 70%),
+    radial-gradient(900px 800px at 5% 52%, rgba(var(--lawn-rgb), 0.5), transparent 70%),
+    radial-gradient(1000px 800px at 92% 66%, rgba(var(--sky-rgb), 0.55), transparent 70%),
+    radial-gradient(1000px 800px at 20% 88%, rgba(var(--sky-rgb), 0.45), transparent 70%),
+    radial-gradient(900px 700px at 85% 96%, rgba(var(--lawn-rgb), 0.5), transparent 70%),
+    var(--page);
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -521,7 +535,7 @@ button {
    melting into the page's white under the byline, as no panel follows */
 .hero-narrow {
   padding: 112px 0 36px;
-  background: linear-gradient(to bottom, rgba(var(--sky-rgb), 0.5) 0%, rgba(var(--hero-tint-rgb), 0.7) 45%, rgba(var(--hero-tint-rgb), 0) 100%), var(--bg);
+  background: linear-gradient(to bottom, rgba(var(--sky-rgb), 0.5) 0%, rgba(var(--hero-tint-rgb), 0.7) 45%, rgba(var(--hero-tint-rgb), 0) 100%);
 }
 @media (max-width: 900px) {
   .hero-narrow {
@@ -543,7 +557,7 @@ button {
 .bridge {
   /* the sage stops early: solid only to the panel's top edge, white by the
      panel's first third (it ran to 560px and read as a green page, 2026-11-03) */
-  background: linear-gradient(to bottom, var(--hero-tint) 0, var(--hero-tint) 72px, var(--bg) 300px);
+  background: linear-gradient(to bottom, var(--hero-tint) 0, var(--hero-tint) 72px, rgba(var(--hero-tint-rgb), 0) 300px);
   /* the panel starts low (this and the hero's floor): on a laptop only its
      top edge shows under the hero, the title waits below the fold; the
      air under it comes from the quote section */
@@ -1102,7 +1116,8 @@ a.bento-logo:hover {
    a smooth field: a small file stretched). The container drops the panel
    wash (beats `.band > .container`). */
 .band.how-head {
-  background: url("/how/isles-top.png") center / 100% 100% no-repeat;
+  /* the white the field starts from, tinted like the page */
+  background: linear-gradient(var(--page), rgba(255, 255, 255, 0) 70%), url("/how/isles-top.png") center / 100% 100% no-repeat;
 }
 .band > .container.how-title {
   background: transparent;
@@ -1169,7 +1184,7 @@ a.bento-logo:hover {
 /* beats the panel rule further down (`.band > .container`), which paints
    a green wash under every panel */
 .band.how-band > .container {
-  background: var(--bg);
+  background: var(--page);
 }
 /* the islands on their cable (public/how, components/HowLoop): Jacques's
    picture across the whole screen, over the rails, carried up into the
@@ -1227,7 +1242,8 @@ a.bento-logo:hover {
 .how-pic::after {
   bottom: 0;
   aspect-ratio: 1920 / 260;
-  background-image: url("/how/isles-veil-bottom.png");
+  /* the white it melts into, tinted like the page */
+  background-image: linear-gradient(rgba(255, 255, 255, 0) 45%, var(--page)), url("/how/isles-veil-bottom.png");
 }
 .how-pic-img {
   position: absolute;
@@ -1856,7 +1872,7 @@ a.pp-tag.active {
 /* right under the islands: the clouds' pink comes down over the title as
    one glow, a touch, not a wash (beats `.band > .container`) */
 .band > .container.team {
-  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(var(--sky-rgb), 0.42), transparent 70%), var(--bg);
+  background: radial-gradient(ellipse 70% 55% at 50% 0%, rgba(var(--sky-rgb), 0.42), transparent 70%);
 }
 .team {
   display: grid;
@@ -2448,10 +2464,9 @@ a.pp-tag.active {
    like two palettes, 2026-11-03). Panels that paint their own cells
    (how-title, team) keep theirs on top. */
 .band > .container {
-  /* plain white: Jacques asked that no whole section be coloured
-     (2026-11-03). Colour is the pictures, the hero's sage floor and small
-     touches (the bridge panel's corner), nothing else. */
-  background: var(--bg);
+  /* see-through: the page's patches of colour run under the panels
+     (Jacques, 2026-12-11; on 2026-11-03 it was plain white) */
+  background: transparent;
 }
 
 /* Leave editorial sections open; frames emphasize the product examples. */
