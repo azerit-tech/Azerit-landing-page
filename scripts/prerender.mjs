@@ -220,7 +220,7 @@ function pageGraph({ url, path, lang, title, desc, post, blog, lastmod }) {
           ? { "@id": personId(author.name), "@type": "Person", name: author.name, url: `${SITE_URL}/about` }
           : { "@type": "Person", name: post.author },
         publisher: { "@id": ORG_ID },
-        image: post.image ? `${SITE_URL}${post.image.src}` : `${SITE_URL}/og.png?v=3`,
+        image: post.image ? `${SITE_URL}${post.image.src}` : `${SITE_URL}/og.png?v=5`,
         mainEntityOfPage: url,
         isPartOf: { "@id": `${blogUrl}#blog` },
         articleSection: post.category,

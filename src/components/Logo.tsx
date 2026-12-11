@@ -1,42 +1,15 @@
-import { useId } from "react";
-
-// Azerit gem mark, rebuilt as SVG from image.png:
-// two crystal facets, chartreuse→teal and teal→steel blue.
+// The Azerit mascot, a stone screen with a turquoise glass (public/logo.png,
+// 228 × 256, cut at the drawing's edge), the app's own mark: copied from
+// app-azerit ui/public (2026-12-11). It replaced the two-facet gem.
 export function LogoMark({ size = 20 }: { size?: number }) {
-  const id = useId();
   return (
-    <svg
+    <img
+      src="/logo.png?v=3"
       width={size}
-      height={Math.round(size * 1.15)}
-      viewBox="0 0 104 120"
-      fill="none"
+      height={Math.round((size * 256) / 228)}
+      alt=""
       aria-hidden
       style={{ display: "block" }}
-    >
-      <defs>
-        <linearGradient id={`${id}-l`} x1="30" y1="4" x2="30" y2="106" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#dde27d" />
-          <stop offset="1" stopColor="#4e9a86" />
-        </linearGradient>
-        <linearGradient id={`${id}-r`} x1="70" y1="8" x2="70" y2="116" gradientUnits="userSpaceOnUse">
-          <stop offset="0" stopColor="#93dbcf" />
-          <stop offset="1" stopColor="#3a5a72" />
-        </linearGradient>
-      </defs>
-      <path
-        d="M52 8 L14 50 L37 102 Z"
-        fill={`url(#${id}-l)`}
-        stroke={`url(#${id}-l)`}
-        strokeWidth="9"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M63 10 L92 42 L85 80 L47 112 Z"
-        fill={`url(#${id}-r)`}
-        stroke={`url(#${id}-r)`}
-        strokeWidth="9"
-        strokeLinejoin="round"
-      />
-    </svg>
+    />
   );
 }
