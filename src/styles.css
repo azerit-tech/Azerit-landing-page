@@ -569,7 +569,7 @@ button {
   padding: 56px 40px 40px;
   border-radius: 40px;
   /* cream, a touch of the sky in the far corner, over the sage the panel sits on */
-  background: radial-gradient(ellipse 55% 65% at 100% 0%, rgba(var(--sky-rgb), 0.5), transparent), #f7f1e5;
+  background: radial-gradient(ellipse 55% 65% at 100% 0%, rgba(var(--sky-rgb), 0.5), transparent), #faf7f0;
   /* outlined like the page's rails (same hairline): the panel's edge stays
      readable where the sage turns to white, so it ends as a shape instead of
      fading out */
