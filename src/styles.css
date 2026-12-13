@@ -66,6 +66,7 @@ html {
 body {
   background:
     radial-gradient(900px 700px at 8% 14%, rgba(var(--sky-rgb), 0.55), transparent 70%),
+    radial-gradient(900px 700px at 6% 28%, rgba(var(--sky-rgb), 0.55), transparent 70%),
     radial-gradient(1000px 800px at 95% 30%, rgba(var(--lawn-rgb), 0.6), transparent 70%),
     radial-gradient(900px 800px at 5% 52%, rgba(var(--lawn-rgb), 0.5), transparent 70%),
     radial-gradient(1000px 800px at 92% 66%, rgba(var(--sky-rgb), 0.55), transparent 70%),
