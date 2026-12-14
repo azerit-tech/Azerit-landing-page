@@ -157,15 +157,15 @@ const T: Record<Lang, Words> = {
 };
 
 // Local brand assets. Aurel source: https://www.agilitesolutions.com/projects/a-multi-purpose-space-for-aurel-bgc/
-// Iterate, RAGLogic and Auditoo marks come from https://iterate.inc/, https://www.raglogic.com/ and https://www.auditoo.eco/.
+// Iterate and Auditoo marks come from https://iterate.inc/ and https://www.auditoo.eco/.
 // Doctrine and GoCanopy marks come from https://www.doctrine.fr/ and https://www.gocanopy.tech/.
 // Auditoo's tile points down to its hire, like Clay's case-study tiles.
-// Doctrine stands still at the row's head, seen first; the others slide by
-// beside it (Jacques, 2026-12-14: in the row it started in the faded edge).
+// Doctrine is the row's big tile, GoCanopy a small one (Jacques, 2026-12-10);
+// Doctrine arrives at the right edge, to cross the whole row (2026-12-14).
 const CLIENTS = [
+  { name: "Doctrine", logo: "/clients/doctrine.svg", id: "doctrine", width: 206, height: 44, wordmark: true },
   { name: "Aurel BGC", logo: "/clients/aurel-bgc.png", id: "aurel", width: 140, height: 50, wordmark: true },
   { name: "Iterate.inc", logo: "/clients/iterate.png", id: "iterate", width: 48, height: 21, wordmark: false },
-  { name: "RAGLogic", logo: "/clients/raglogic.svg", id: "raglogic", width: 32, height: 32, wordmark: false },
   { name: "Auditoo", logo: "/clients/auditoo.svg", id: "auditoo", width: 103, height: 23, wordmark: true, href: "#hire" },
   { name: "GoCanopy", logo: "/clients/gocanopy.svg", id: "gocanopy", width: 110, height: 20, wordmark: true },
 ];
@@ -209,20 +209,16 @@ export function Landing() {
       </Hero>
       {/* the bridge: one rounded panel set half on the hero's sage, which
           melts into the page's white behind it. A bento, Clay-style: the
-          clients in one row of tiles: Doctrine still at its head, the
-          others sliding by, slowly, beside it and under the panel's faded
-          edge, then what we promise in three tiles. The clients were tiles
-          of the grid until there were six of them: a third row made the
-          panel too tall, so they scroll (Jacques, 2026-12-10). The row is
-          written four times to loop without a gap; the copies are hidden
-          from readers and from the keyboard */}
+          clients in one row of tiles that slides by, slowly, under the
+          panel's faded edges, then what we promise in three tiles. The
+          clients were tiles of the grid until there were six of them: a
+          third row made the panel too tall, so they scroll (Jacques,
+          2026-12-10). The row is written four times to loop without a gap;
+          the copies are hidden from readers and from the keyboard */}
       <section className="bridge">
         <div className="bridge-panel">
           <h2>{t.bridge}</h2>
           <div className="bento">
-            <div className="bento-tile bento-logo bento-lead">
-              <img src="/clients/doctrine.svg" alt="Doctrine" width={206} height={44} />
-            </div>
             <div className="bento-marquee">
               <div className="bento-track">
                 {[0, 1, 2, 3].map((copy) =>
@@ -249,7 +245,7 @@ export function Landing() {
                 )}
               </div>
             </div>
-            {[1, 2, 4].map((n) => (
+            {[2, 4].map((n) => (
               <div key={n} className={`bento-tile bento-ghost ghost-${n}`} aria-hidden />
             ))}
             {t.why.map((cell, i) => (
