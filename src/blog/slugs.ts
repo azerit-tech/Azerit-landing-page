@@ -12,6 +12,7 @@ export const EN_SLUGS: Record<string, string> = {
   "recruter-un-developpeur-senior": "hiring-a-senior-developer",
   "recruter-un-cto-startup": "hiring-a-cto-for-your-startup",
   "delai-recrutement-developpeur": "how-long-to-hire-a-developer",
+  "recruter-un-data-engineer": "hiring-a-data-engineer",
 };
 
 // a post's slug in the given language, from either of its slugs
