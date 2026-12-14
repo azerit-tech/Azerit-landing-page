@@ -1,9 +1,11 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { slugIn } from "./blog/slugs";
 
 // The site is bilingual: every page exists in English at its own URL ("/",
 // "/about", "/blog/<slug>") and in French under /fr ("/fr/", "/fr/about",
-// "/fr/blog/<slug>"). Each version has its own URL so search engines index
+// "/fr/blog/<slug>"; an article may have its own slug in each language,
+// see src/blog/slugs.ts). Each version has its own URL so search engines index
 // both (they read one language per URL). No switch on the page: the
 // visitor's browser picks the version (see useLang), and every internal link
 // stays in the page's language (see href).
@@ -22,6 +24,7 @@ export function langOf(pathname: string): Lang {
 // "/fr/about", href("fr", "/") is "/fr/". Write the English path, with its
 // query or hash if it has one.
 export function href(lang: Lang, path: string) {
+  path = path.replace(/^\/blog\/([^/?#]+)/, (_, slug: string) => `/blog/${slugIn(lang, slug)}`);
   if (lang === "en" || ENGLISH_ONLY.includes(path.split(/[?#]/)[0])) return path;
   return path === "/" ? "/fr/" : `/fr${path}`;
 }

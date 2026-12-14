@@ -27,6 +27,7 @@ import delaiRecrutement from "./posts/delai-recrutement-developpeur";
 // To publish a post: write it in a new file under posts/ named after its slug
 // (copy one next to it) and import it below. The build prerenders
 // /blog/<slug> and /fr/blog/<slug> from this list and adds both to the sitemap.
+// A French slug gets its English one in slugs.ts.
 
 export const CATEGORIES = [
   { id: "hiring-signals", en: "Hiring signals", fr: "Signaux de recrutement" },

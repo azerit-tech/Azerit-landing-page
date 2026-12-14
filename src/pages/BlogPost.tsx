@@ -4,6 +4,7 @@ import { Hero } from "../components/Hero";
 import { PageEnd } from "../components/PageEnd";
 import { POSTS, categoryLabel, formatDate } from "../blog/posts";
 import { UI, blogPath } from "../blog/lang";
+import { slugIn } from "../blog/slugs";
 import { useLang } from "../lang";
 import { Story } from "../blog/Story";
 import { Prose, readingMinutes, typo } from "../blog/Prose";
@@ -17,8 +18,8 @@ import { NOT_FOUND_TITLE, postTitle, usePageTitle } from "../meta";
 // tiles in a rounded panel; then the home's page end.
 export function BlogPost() {
   const { slug } = useParams();
-  const post = POSTS.find((p) => p.slug === slug);
   const lang = useLang();
+  const post = POSTS.find((p) => slugIn(lang, p.slug) === slug);
   const t = UI[lang];
   const v = post?.[lang];
 

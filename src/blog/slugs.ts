@@ -1,0 +1,21 @@
+import type { Lang } from "../lang";
+
+// A post's file and its French URL are named after its slug. The posts written
+// for French searches have a French slug: their English version gets its own
+// slug here, so no page sits at an address in the other language. href()
+// (src/lang.ts) turns /blog/<slug> into the right one for each language, and
+// the build keeps a redirect file at each former English URL
+// (scripts/prerender.mjs).
+export const EN_SLUGS: Record<string, string> = {
+  "comment-recruter-un-developpeur": "how-to-hire-a-developer",
+  "prix-cabinet-recrutement-developpeur": "recruitment-agency-fees-for-developers",
+  "recruter-un-developpeur-senior": "hiring-a-senior-developer",
+  "recruter-un-cto-startup": "hiring-a-cto-for-your-startup",
+  "delai-recrutement-developpeur": "how-long-to-hire-a-developer",
+};
+
+// a post's slug in the given language, from either of its slugs
+export function slugIn(lang: Lang, slug: string) {
+  const id = Object.keys(EN_SLUGS).find((k) => EN_SLUGS[k] === slug) ?? slug;
+  return lang === "en" ? (EN_SLUGS[id] ?? id) : id;
+}

@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
 import {
   render,
   POSTS,
+  EN_SLUGS,
   COMPANY_LINKEDIN,
   FOUNDERS,
   BLOG_META,
@@ -36,7 +37,8 @@ function lastCommit(...paths) {
 const latest = (...dates) => dates.filter(Boolean).sort().at(-1);
 
 const LOCALE = { en: "en_US", fr: "fr_FR" };
-const blogPath = (lang, rest = "") => `${lang === "fr" ? "/fr" : ""}/blog/${rest}`;
+// "/blog/" or a post's URL in the given language, with its slug in that language (src/lang.ts)
+const blogPath = (lang, slug = "") => href(lang, `/blog/${slug}`);
 // a page and its French twin under /fr (src/lang.ts; the home's is "/fr/", a directory index)
 const twins = (path) => ({ en: path, fr: href("fr", path) });
 
@@ -105,13 +107,20 @@ const ROUTES = [
   ),
 ];
 
-// Azerit used to ship a lead-generation product alongside sourcing, on its own
-// page; both product URLs now fold into "/". GitHub Pages can't return a 301,
-// so each old path keeps a file whose only job is to send visitors and crawlers
-// home — canonical + meta-refresh is what Google reads as a redirect here.
-// No robots noindex on these: Google obeys it over the refresh and drops the
-// URL ("Excluded by noindex") instead of folding it into "/".
-const REDIRECTS = ["/prospection", "/hiring"];
+// Former URLs, each with where it now lives. Azerit used to ship a
+// lead-generation product alongside sourcing, on its own page; both product
+// URLs now fold into "/". The posts with a French slug used to serve their
+// English version at /blog/<French slug>; it now has its own (src/blog/slugs.ts).
+// GitHub Pages can't return a 301, so each old path keeps a file whose only job
+// is to send visitors and crawlers on — canonical + meta-refresh is what Google
+// reads as a redirect here. No robots noindex on these: Google obeys it over
+// the refresh and drops the URL ("Excluded by noindex") instead of folding it
+// into the new one.
+const REDIRECTS = [
+  ["/prospection", "/"],
+  ["/hiring", "/"],
+  ...Object.keys(EN_SLUGS).map((slug) => [`/blog/${slug}`, blogPath("en", slug)]),
+];
 
 // ---- structured data ----
 
@@ -227,6 +236,7 @@ function pageGraph({ url, path, lang, title, desc, post, blog, lastmod }) {
       },
       {
         "@type": "BreadcrumbList",
+        name: v.title,
         itemListElement: [
           { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}/` },
           { "@type": "ListItem", position: 2, name: "Blog", item: blogUrl },
@@ -310,25 +320,26 @@ for (const route of ROUTES) {
   console.log(`Prerendered ${path} into dist/${out}`);
 }
 
-for (const path of REDIRECTS) {
-  const out = `${path.slice(1)}.html`;
+for (const [from, to] of REDIRECTS) {
+  const out = `${from.slice(1)}.html`;
+  const url = `${SITE_URL}${to}`;
   writeFileSync(
     new URL(`../dist/${out}`, import.meta.url),
     `<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="refresh" content="0; url=${SITE_URL}/" />
-    <link rel="canonical" href="${SITE_URL}/" />
+    <meta http-equiv="refresh" content="0; url=${url}" />
+    <link rel="canonical" href="${url}" />
     <title>Azerit</title>
   </head>
   <body>
-    <p>This page has moved to <a href="${SITE_URL}/">azerit.tech</a>.</p>
+    <p>This page has moved to <a href="${url}">${url}</a>.</p>
   </body>
 </html>
 `
   );
-  console.log(`Redirect stub ${path} -> / in dist/${out}`);
+  console.log(`Redirect stub ${from} -> ${to} in dist/${out}`);
 }
 
 // ---- sitemap ----
@@ -377,7 +388,7 @@ ${llmsPage("/fr/blog/", "Blog (French)", "The same articles in French.")}
 
 ## Guides and articles
 
-${posts.map(({ post }) => llmsPage(`/blog/${post.slug}`, post.en.title, post.en.description)).join("\n")}
+${posts.map(({ post }) => llmsPage(blogPath("en", post.slug), post.en.title, post.en.description)).join("\n")}
 
 ## Optional
 
@@ -387,7 +398,7 @@ ${llmsPage("/fr/", HOME_FR.title, HOME_FR.desc)}
 ${Object.entries(PAGES_FR)
   .map(([path, { title, desc }]) => llmsPage(href("fr", path), title, desc))
   .join("\n")}
-${posts.map(({ post }) => llmsPage(`/fr/blog/${post.slug}`, post.fr.title, post.fr.description)).join("\n")}
+${posts.map(({ post }) => llmsPage(blogPath("fr", post.slug), post.fr.title, post.fr.description)).join("\n")}
 `;
 writeFileSync(new URL("../dist/llms.txt", import.meta.url), llms);
 console.log(`llms.txt with ${posts.length} posts in dist/llms.txt`);
