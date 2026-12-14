@@ -18,6 +18,8 @@ const T = {
     sub: "Tell us who you're hiring. We search GitHub, read code, and come back with the one who fits.",
     email: "work email",
     emailHint: "you@company.com",
+    phone: "phone",
+    phoneHint: "+33 6 12 34 56 78",
     role: "the role you're hiring for",
     roleHint: "senior backend eng, real-time systems",
     submit: "Find My Engineer",
@@ -38,6 +40,8 @@ const T = {
     sub: "Dites-nous qui vous cherchez. Nous fouillons GitHub, lisons le code et revenons avec celui qu'il vous faut.",
     email: "email professionnel",
     emailHint: "vous@entreprise.com",
+    phone: "téléphone",
+    phoneHint: "06 12 34 56 78",
     role: "le poste à pourvoir",
     roleHint: "ingénieur backend senior, systèmes temps réel",
     submit: "Trouver mon ingénieur",
@@ -59,6 +63,7 @@ export function Try() {
   const t = T[lang];
   usePageTitle(pageTitle(lang, "/try"));
   const [email, setEmail] = useState("");
+  const [phone, setPhone] = useState("");
   const [role, setRole] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
@@ -67,7 +72,7 @@ export function Try() {
     e.preventDefault();
     if (submitting) return;
     setSubmitting(true);
-    await saveLead({ email, role, event: "try_requested" });
+    await saveLead({ email, phone, role, event: "try_requested" });
     await new Promise((r) => setTimeout(r, 700));
     setDone(true);
     setSubmitting(false);
@@ -129,6 +134,20 @@ export function Try() {
                         placeholder={t.emailHint}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+                    <div className="field">
+                      <label htmlFor="phone">{t.phone}</label>
+                      <input
+                        id="phone"
+                        type="tel"
+                        autoComplete="tel"
+                        required
+                        // digits, spaces and the usual separators, at least eight of them
+                        pattern="[\d\s\+\.\(\)\-]{8,}"
+                        placeholder={t.phoneHint}
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
                       />
                     </div>
                     <div className="field">

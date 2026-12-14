@@ -1,7 +1,8 @@
 export type Lead = {
   id: string;
   email: string;
-  // the second form field: the role the visitor is hiring for
+  phone: string;
+  // the third form field: the role the visitor is hiring for
   role: string;
   event: "try_requested";
   createdAt: string;
@@ -10,7 +11,7 @@ export type Lead = {
 // Sign-ups captured while Azerit still sold lead generation stored that field
 // as `website` (a product URL) under two event names — keep reading them so
 // /admin doesn't blank out rows collected before the pivot to sourcing.
-type StoredLead = Omit<Lead, "role" | "event"> & { role?: string; website?: string };
+type StoredLead = Omit<Lead, "phone" | "role" | "event"> & { phone?: string; role?: string; website?: string };
 
 const STORAGE_KEY = "azerit_leads";
 
@@ -25,6 +26,7 @@ export function getLeads(): Lead[] {
     return stored.map((l): Lead => ({
       id: l.id,
       email: l.email,
+      phone: l.phone ?? "",
       createdAt: l.createdAt,
       role: l.role ?? l.website ?? "",
       event: "try_requested",
@@ -58,9 +60,9 @@ export async function saveLead(lead: Omit<Lead, "id" | "createdAt">): Promise<Le
 }
 
 export function leadsToCsv(leads: Lead[]): string {
-  const header = "date,email,role,event";
+  const header = "date,email,phone,role,event";
   const rows = leads.map((l) =>
-    [l.createdAt, l.email, l.role, l.event]
+    [l.createdAt, l.email, l.phone, l.role, l.event]
       .map((v) => `"${String(v).replaceAll('"', '""')}"`)
       .join(","),
   );

@@ -42,6 +42,7 @@ export function Admin() {
               <tr>
                 <th>date</th>
                 <th>email</th>
+                <th>phone</th>
                 <th>role</th>
                 <th>intent</th>
               </tr>
@@ -53,6 +54,7 @@ export function Admin() {
                     {new Date(l.createdAt).toLocaleString("en-GB")}
                   </td>
                   <td>{l.email}</td>
+                  <td>{l.phone}</td>
                   <td>{l.role}</td>
                   <td>
                     <span className="badge">wants the dashboard</span>
