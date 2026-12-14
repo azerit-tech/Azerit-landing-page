@@ -585,7 +585,7 @@ button {
   text-align: center;
   margin: 0 0 36px;
 }
-/* the bento, Clay's wall: the clients' row sliding by, then the promises
+/* the bento, Clay's wall: Doctrine and the clients' row sliding by, then the promises
    in three tiles, the wall running on past the panel's sides. The grid
    reaches past the panel's padding into its border (clipped there), and a
    mask fades both edges, so the outer column reads as more wall going off */
@@ -600,7 +600,7 @@ button {
   gap: 12px;
   margin: 0 -96px;
   grid-template-areas:
-    "m m m m m m m m m m m m m m"
+    "g1 d d d d m m m m m m m m m"
     "g2 o o o o t t t t p p p p g4";
   mask-image: linear-gradient(to right, transparent 40px, #000 176px, #000 calc(100% - 176px), transparent calc(100% - 40px));
 }
@@ -611,6 +611,9 @@ button {
   border: 1px solid var(--border);
   border-radius: 20px;
 }
+.bento-ghost.ghost-1 {
+  grid-area: g1;
+}
 .bento-ghost.ghost-2 {
   grid-area: g2;
 }
@@ -618,31 +621,30 @@ button {
   grid-area: g4;
 }
 /* the clients' row: one line of tiles sliding left for ever, slowly, and
-   stopping under the pointer. Four copies of the row in the track, moved by
-   one copy's width, so the loop has no seam (each tile carries its own gap
-   on the right for the four quarters to be equal) */
+   stopping under the pointer, fading out at Doctrine's side. Four copies of
+   the row in the track, moved by one copy's width, so the loop has no seam
+   (each tile carries its own gap on the right for the four quarters to be
+   equal) */
 .bento-marquee {
   grid-area: m;
   min-width: 0;
   overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 48px);
 }
 .bento-track {
-  /* where the row stands on arrival: the first tile (the big one) clear of
-     the faded edge, the end of the copy before it showing on its left */
-  --lead: 150px;
   display: flex;
   width: max-content;
-  animation: bento-slide 48s linear infinite;
+  animation: bento-slide 37s linear infinite;
 }
 .bento-marquee:hover .bento-track {
   animation-play-state: paused;
 }
 @keyframes bento-slide {
   from {
-    transform: translateX(calc(-25% + var(--lead)));
+    transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-50% + var(--lead)));
+    transform: translateX(-25%);
   }
 }
 /* no motion asked for: the row once, still, to scroll by hand */
@@ -653,7 +655,6 @@ button {
   .bento-track {
     animation: none;
     margin: 0 auto;
-    padding: 0 var(--lead);
   }
   .bento-track > [aria-hidden] {
     display: none;
@@ -679,9 +680,12 @@ button {
 a.bento-logo:hover {
   border-color: var(--text-dim);
 }
-/* the big one: a wider tile, its mark half as large again as the others */
-.bento-logo.client-doctrine {
-  width: 340px;
+/* Doctrine, still, the first thing seen: a tile of the grid, its mark half
+   as large again as the others' */
+.bento-logo.bento-lead {
+  grid-area: d;
+  width: auto;
+  margin: 0;
 }
 /* the marks in their own colours, like Clay's wall */
 .bento-logo img {
@@ -689,7 +693,7 @@ a.bento-logo:hover {
   height: auto;
   object-fit: contain;
 }
-.bento-logo.client-doctrine img {
+.bento-lead img {
   width: 176px;
 }
 /* GoCanopy's mark is drawn off-white for its dark site: black here, like Iterate's */
@@ -727,7 +731,7 @@ a.bento-logo:hover {
     grid-template-columns: var(--ghost) repeat(8, minmax(0, 1fr)) var(--ghost);
     margin: 0 -64px;
     grid-template-areas:
-      "m m m m m m m m m m"
+      "g1 d d d d m m m m m"
       "g2 o o o o t t t t g4"
       "g2 p p p p p p p p g4";
     mask-image: linear-gradient(to right, transparent 24px, #000 104px, #000 calc(100% - 104px), transparent calc(100% - 24px));
@@ -735,9 +739,6 @@ a.bento-logo:hover {
   .bento-logo {
     width: 200px;
     font-size: 16px;
-  }
-  .bento-logo.client-doctrine {
-    width: 300px;
   }
 }
 .bento-why {
@@ -873,6 +874,7 @@ a.bento-logo:hover {
     margin: 0;
     mask-image: none;
     grid-template-areas:
+      "d d"
       "m m"
       "o o"
       "t t"
@@ -891,8 +893,7 @@ a.bento-logo:hover {
     mask-image: linear-gradient(to right, transparent, #000 28px, #000 calc(100% - 28px), transparent);
   }
   .bento-track {
-    --lead: 36px;
-    animation-duration: 36s;
+    animation-duration: 28s;
   }
   .bento-logo {
     width: 164px;
@@ -900,10 +901,7 @@ a.bento-logo:hover {
     margin-right: 8px;
     font-size: 16px;
   }
-  .bento-logo.client-doctrine {
-    width: 236px;
-  }
-  .bento-logo.client-doctrine img {
+  .bento-lead img {
     width: 146px;
   }
   .bento-ghost {
