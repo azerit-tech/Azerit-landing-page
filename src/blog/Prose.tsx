@@ -6,8 +6,9 @@ import { href as inLang } from "../lang";
 // Posts are written as plain text with a few markdown marks, so a post file is
 // just its words. Blocks are separated by a blank line:
 //   ## Heading · - bullet lines · 1. numbered lines · > quote · | table | rows |
-//   (first row = header, an optional |---| row under it is skipped) · anything
-//   else is a paragraph
+//   (first row = header, an optional |---| row under it is skipped) ·
+//   :: bars, in percent (first line = caption | a name per series when there
+//   are two, then label | value | value) · anything else is a paragraph
 // Inside a block: [label](url) links (internal when the url starts with "/";
 // write /blog/<slug> in both versions, the French one is sent to /fr/blog/<slug>),
 // **bold** and `code` (a search query to copy, kept as typed). Single line
@@ -109,6 +110,35 @@ export function Prose({ source, lang }: { source: string; lang: Lang }) {
                 </tbody>
               </table>
             </div>
+          );
+        }
+        if (lines.every((l) => l.startsWith(":: "))) {
+          const [[caption, ...series], ...rows] = lines.map((l) => l.slice(3).split("|").map((c) => c.trim()));
+          const max = Math.max(...rows.flatMap((r) => r.slice(1).map(Number)));
+          return (
+            <figure key={i} className="story-bars">
+              <figcaption>{typo(caption)}</figcaption>
+              {series.length > 0 && (
+                <p>
+                  {series.map((s) => (
+                    <span key={s}>{s}</span>
+                  ))}
+                </p>
+              )}
+              <dl>
+                {rows.map(([label, ...values]) => (
+                  <div key={label}>
+                    <dt>{typo(label)}</dt>
+                    {values.map((v, j) => (
+                      <dd key={j}>
+                        <i style={{ width: `${(Number(v) / max) * 82}%` }} />
+                        {lang === "fr" ? typo(`${v} %`) : `${v}%`}
+                      </dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
+            </figure>
           );
         }
         if (lines.every((l) => l.startsWith(">"))) {

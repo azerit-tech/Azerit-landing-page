@@ -2883,6 +2883,60 @@ a.pp-tag.active {
 .story-table th {
   font-weight: 600;
 }
+/* bars in an article: a label, then one bar per series, its value at its end */
+.story-bars {
+  margin: 28px 0;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.35;
+}
+.story-bars figcaption {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.story-body .story-bars p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-bottom: 8px;
+}
+.story-bars p span::before {
+  content: "";
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  margin-right: 7px;
+  border-radius: 2px;
+  background: var(--green);
+}
+.story-bars p span + span::before,
+.story-bars dd + dd i {
+  background: #c2571a;
+}
+.story-bars dl > div {
+  display: grid;
+  grid-template-columns: 130px minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+  padding: 5px 0;
+}
+.story-bars dt {
+  grid-row: 1 / span 2;
+}
+.story-bars dd {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.story-bars dd i {
+  height: 15px;
+  border-radius: 0 4px 4px 0;
+  background: var(--green);
+}
 .story-body > :last-child {
   margin-bottom: 0;
 }

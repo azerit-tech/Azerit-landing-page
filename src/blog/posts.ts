@@ -24,6 +24,7 @@ import recruterSenior from "./posts/recruter-un-developpeur-senior";
 import recruterUnCto from "./posts/recruter-un-cto-startup";
 import delaiRecrutement from "./posts/delai-recrutement-developpeur";
 import recruterDataEngineer from "./posts/recruter-un-data-engineer";
+import offresTechIdf from "./posts/offres-emploi-tech-ile-de-france";
 
 // To publish a post: write it in a new file under posts/ named after its slug
 // (copy one next to it) and import it below. The build prerenders
@@ -77,6 +78,7 @@ export type Post = {
 export const POSTS: Post[] = [
   recruterDev,
   ...[
+    offresTechIdf,
     prixCabinet,
     recruterSenior,
     recruterUnCto,
