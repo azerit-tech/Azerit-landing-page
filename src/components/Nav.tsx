@@ -3,7 +3,7 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { LogoMark } from "./Logo";
 import { Email } from "./Email";
 import { href, type Lang } from "../lang";
-import { ROLE_LINKS } from "../roleLinks";
+import { ROLE_GROUPS } from "../roleLinks";
 
 // The bar's and the footer's words. A page passes its language (useLang);
 // the pages with one URL, in English (legal, terms, admin), leave it out.
@@ -35,33 +35,57 @@ const T = {
 } as const;
 
 // The pages by role, in French only: a <details>, so the links are in the
-// page's HTML, for search engines, while the menu is closed. Any click but on
-// its own name closes it, and so does Escape.
+// page's HTML, for search engines, while the menu is closed. A mouse opens it
+// by passing over it, and has a moment to come back before it closes; a finger
+// or the keyboard opens it by its name. Any other click closes it, and Escape.
 function RolesMenu() {
   const { pathname } = useLocation();
   const menu = useRef<HTMLDetailsElement>(null);
+  const hovered = useRef(false);
+  const closing = useRef(0);
+  const toggle = (open: boolean) => menu.current?.toggleAttribute("open", open);
+  const onHover = (over: boolean) => (e: React.PointerEvent) => {
+    if (e.pointerType !== "mouse") return;
+    hovered.current = over;
+    clearTimeout(closing.current);
+    if (over) toggle(true);
+    else closing.current = window.setTimeout(toggle, 180, false);
+  };
   useEffect(() => {
-    const close = (e: Event) => {
-      if (!menu.current?.firstElementChild?.contains(e.target as Node)) menu.current?.removeAttribute("open");
+    const onClick = (e: Event) => {
+      if (!menu.current?.firstElementChild?.contains(e.target as Node)) toggle(false);
     };
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") menu.current?.removeAttribute("open");
+      if (e.key === "Escape") toggle(false);
     };
-    document.addEventListener("click", close);
+    document.addEventListener("click", onClick);
     document.addEventListener("keydown", onKey);
     return () => {
-      document.removeEventListener("click", close);
+      clearTimeout(closing.current);
+      document.removeEventListener("click", onClick);
       document.removeEventListener("keydown", onKey);
     };
   }, []);
   return (
-    <details className="nav-roles" ref={menu}>
-      <summary className={`nav-link${pathname.includes("/cabinet-recrutement-") ? " active" : ""}`}>Métiers</summary>
-      <div className="nav-roles-list">
-        {ROLE_LINKS.map(([name, path]) => (
-          <NavLink key={path} to={href("fr", path)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
-            {name}
-          </NavLink>
+    <details className="nav-roles" ref={menu} onPointerEnter={onHover(true)} onPointerLeave={onHover(false)}>
+      <summary
+        className={`nav-link${pathname.includes("/cabinet-recrutement-") ? " active" : ""}`}
+        // already open under the mouse: its click must not close it (detail is 0 from the keyboard)
+        onClick={(e) => hovered.current && e.detail > 0 && e.preventDefault()}
+      >
+        Métiers
+      </summary>
+      <div className="nav-roles-panel">
+        {ROLE_GROUPS.map(([family, roles]) => (
+          <div key={family}>
+            <p>{family}</p>
+            {roles.map(([name, path, hint]) => (
+              <NavLink key={path} to={href("fr", path)}>
+                {name}
+                <span>{hint}</span>
+              </NavLink>
+            ))}
+          </div>
         ))}
       </div>
     </details>

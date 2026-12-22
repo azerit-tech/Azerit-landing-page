@@ -183,6 +183,7 @@ button {
   gap: 9px;
 }
 .topbar-nav {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 20px;
@@ -199,32 +200,123 @@ button {
   color: var(--text);
   font-weight: 600;
 }
-/* the roles' menu, in the French bar: a plain word, its pages listed under it */
-.nav-roles {
-  position: relative;
-}
+/* the roles' menu, in the French bar: one panel under the bar, flush with its
+   right end, a column per family (after Linear's and Attio's menus); two
+   columns on tablets and phones */
 .nav-roles summary {
+  margin: -5px -12px;
+  padding: 5px 12px;
+  border-radius: 8px;
   cursor: pointer;
   list-style: none;
+  transition: background 0.12s ease, color 0.12s ease;
 }
 .nav-roles summary::-webkit-details-marker {
   display: none;
 }
-.nav-roles-list {
-  position: absolute;
-  top: calc(100% + 12px);
-  left: -18px;
-  display: flex;
-  flex-direction: column;
-  padding: 8px 0;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(31, 35, 40, 0.12);
-  white-space: nowrap;
+.nav-roles[open] summary {
+  color: var(--text);
+  background: rgba(31, 35, 40, 0.06);
 }
-.nav-roles-list .nav-link {
-  padding: 8px 18px;
+.nav-roles-panel {
+  position: absolute;
+  top: calc(100% + 22px);
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  padding: 20px 8px 12px;
+  background: #fff;
+  border: 1px solid rgba(31, 35, 40, 0.08);
+  border-radius: 14px;
+  box-shadow: 0 2px 6px rgba(31, 35, 40, 0.05), 0 24px 56px -12px rgba(31, 35, 40, 0.25);
+  font-family: var(--font-sans);
+  line-height: 1.4;
+  white-space: nowrap;
+  animation: nav-roles-in 0.16s ease-out;
+}
+@keyframes nav-roles-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+/* the way from the word down to the panel, so the mouse never leaves the menu */
+.nav-roles-panel::before {
+  content: "";
+  position: absolute;
+  inset: -22px 0 100%;
+}
+.nav-roles-panel > div {
+  padding: 0 8px;
+}
+.nav-roles-panel > div + div {
+  border-left: 1px solid rgba(31, 35, 40, 0.07);
+}
+.nav-roles-panel p {
+  padding: 0 12px 8px;
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
+.nav-roles-panel a {
+  display: block;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 500;
+  color: var(--text);
+  transition: background 0.12s ease;
+}
+.nav-roles-panel a span {
+  display: block;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+.nav-roles-panel a:hover {
+  background: var(--green-soft);
+}
+.nav-roles-panel a.active {
+  color: var(--green);
+}
+@media (max-width: 960px) {
+  .nav-roles-panel {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 14px;
+    width: min(calc(100vw - 36px), 500px);
+  }
+  .nav-roles-panel > div:nth-child(odd) {
+    border-left: 0;
+  }
+}
+@media (max-width: 560px) {
+  .nav-roles[open] summary {
+    background: none;
+  }
+  .nav-roles-panel {
+    grid-template-columns: auto auto;
+    padding: 18px 4px 8px;
+    white-space: normal;
+    text-wrap: balance;
+  }
+  .nav-roles-panel > div {
+    padding: 0 2px;
+  }
+  .nav-roles-panel p,
+  .nav-roles-panel a {
+    padding-left: 10px;
+    padding-right: 4px;
+  }
+  .nav-roles-panel a {
+    font-size: 13.5px;
+  }
+  .nav-roles-panel a span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav-roles-panel {
+    animation: none;
+  }
 }
 /* Keep the navigation links accessible on small screens: four of them and
    the logo on one line, so the gaps tighten (the glass bar's too) */
