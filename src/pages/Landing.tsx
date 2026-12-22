@@ -10,6 +10,7 @@ import { People } from "../components/People";
 import { Hero } from "../components/Hero";
 import { PageEnd } from "../components/PageEnd";
 import { href, useLang, type Lang } from "../lang";
+import { ROLE_LINKS } from "../roleLinks";
 import { homeTitle, usePageTitle } from "../meta";
 import { FAQ } from "../faq";
 import { FEES } from "../fees";
@@ -108,7 +109,9 @@ const T: Record<Lang, Words> = {
         ["Embedded"],
         ["Founding engineer"],
         ["CTO"],
-        ["ERP and cybersecurity"],
+        ["Cybersecurity"],
+        ["Microsoft 365"],
+        ["ERP project manager"],
       ],
     },
     feesAlt: "Voxel figures: a recruiter and a founder shake hands beside an engineer at a laptop",
@@ -162,18 +165,7 @@ const T: Record<Lang, Words> = {
     },
     roles: {
       title: "Les ingénieurs que nous recrutons",
-      list: [
-        ["Backend", "/cabinet-recrutement-developpeur-backend"],
-        ["Full-stack", "/cabinet-recrutement-developpeur-full-stack"],
-        ["Lead dev", "/cabinet-recrutement-developpeur"],
-        ["DevOps et SRE", "/cabinet-recrutement-devops-sre"],
-        ["Data", "/cabinet-recrutement-data-engineer"],
-        ["IA", "/cabinet-recrutement-ingenieur-ia"],
-        ["Embarqué", "/cabinet-recrutement-ingenieur-embarque"],
-        ["Founding engineer", "/cabinet-recrutement-founding-engineer"],
-        ["CTO", "/cabinet-recrutement-cto"],
-        ["ERP et cybersécurité", "/cabinet-recrutement-erp-cybersecurite"],
-      ],
+      list: ROLE_LINKS,
     },
     feesAlt: "Personnages voxels\u00a0: une recruteuse et un fondateur se serrent la main, à côté d'un ingénieur devant son ordinateur",
   },

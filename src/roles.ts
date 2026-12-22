@@ -86,13 +86,13 @@ Presque tous penchent d'un côté, l'écran ou le serveur. Dites-nous lequel com
 ## Ce que demandent les employeurs
 
 :: Part des offres full-stack qui citent chaque techno, en Île-de-France
-:: React | 55
 :: TypeScript | 53
+:: React | 52
 :: Node.js | 36
 :: Python | 31
 :: Java | 19
-:: Vue | 16
 :: Angular | 16
+:: Vue | 13
 
 Quand un salaire est affiché, la fourchette médiane va de 55 à 70 k€ brut par an. Ces chiffres portent sur 322 offres de 235 employeurs, dont 63 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
@@ -152,7 +152,6 @@ Un excellent profil pour le premier peut s'ennuyer dans le deuxième. Nous tranc
 :: Kubernetes | 25
 :: Kafka | 16
 :: Java | 15
-:: Go | 13
 
 Aucun langage ne domine. La base de données, elle, revient presque une fois sur deux. Quand un salaire est affiché, la fourchette médiane va de 65 à 75 k€ brut par an. Ces chiffres portent sur 212 offres de 141 employeurs, dont 32 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
@@ -218,7 +217,7 @@ Dans une petite équipe, une seule personne fait souvent les trois premiers. Il 
 
 Quand un salaire est affiché, la fourchette médiane va de 65 à 75 k€ brut par an. Ces chiffres portent sur 392 offres de 238 employeurs, dont 45 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
-Une chose manque souvent : l'astreinte. 23 % seulement des offres en parlent. Dites-la dès l'annonce, avec sa fréquence et sa prime. Sinon, le candidat la découvre en entretien.
+Une chose manque souvent : l'astreinte. 22 % seulement des offres en parlent. Dites-la dès l'annonce, avec sa fréquence et sa prime. Sinon, le candidat la découvre en entretien.
 
 ## Un métier qui laisse peu de traces publiques
 
@@ -408,7 +407,6 @@ Une seule annonce demande souvent les trois. Très peu de gens les font bien, et
 :: Part des offres de logiciel embarqué qui citent chaque sujet, en Île-de-France
 :: C++ | 53
 :: Linux | 53
-:: C | 47
 :: Python | 38
 :: Temps réel (RTOS) | 25
 :: Yocto | 13
@@ -497,49 +495,157 @@ Vous payez un honoraire quand vous embauchez, rien avant. Il est fixé au premie
 `,
   },
   {
-    slug: "cabinet-recrutement-erp-cybersecurite",
-    title: "Cabinet de recrutement ERP et cybersécurité · Azerit",
-    desc: "Cabinet de recrutement pour DSI : chef de projet ERP, analyste cybersécurité, administrateur Microsoft 365. En CDI, partout en France. Honoraires au succès.",
-    h1: ["Cabinet de recrutement ", "ERP, cybersécurité", " et systèmes."],
-    lede: "Chef de projet ERP, analyste cybersécurité, administrateur Microsoft 365 : des métiers où il n'y a pas de code à lire. Nous lisons les projets menés.",
+    slug: "cabinet-recrutement-cybersecurite",
+    title: "Cabinet de recrutement cybersécurité · Azerit",
+    desc: "Cabinet de recrutement en cybersécurité : analystes et ingénieurs sécurité, en CDI, à Paris et en région. Nous vérifions les incidents qu'ils ont gérés.",
+    h1: ["Cabinet de recrutement en ", "cybersécurité", "."],
+    lede: "Un bon analyste sait dire quelle alerte compte, et pourquoi. Nous cherchons ceux qui ont déjà géré de vrais incidents.",
     body: `
-## Les postes de DSI que nous recrutons
+## Quel profil vous faut-il ?
 
-- **Chef de projet ERP :** il déploie le même système sur plusieurs sites, et fait travailler ensemble les métiers, la DSI et l'intégrateur.
-- **Analyste cybersécurité :** il qualifie les alertes, suit les incidents et fait corriger les vulnérabilités.
-- **Administrateur Microsoft 365 :** messagerie, Teams, identités, droits d'accès, et la préparation de Copilot.
+- **L'analyste** qualifie les alertes, suit les incidents jusqu'à leur clôture et fait corriger les vulnérabilités. Il travaille souvent avec un SOC externe.
+- **L'ingénieur sécurité** construit les protections : réseau, identités, cloud, durcissement des serveurs.
+- **Le profil conformité** tient la politique de sécurité, les audits et les preuves : ISO 27001, NIS2.
 
-En CDI, chez vous, à Paris comme en région.
+Le premier poste sécurité d'une entreprise demande souvent les trois. Dites lequel occupera la plus grande partie de la semaine : c'est lui qu'il faut recruter.
 
-## Ici, GitHub ne sert presque à rien
+## Ce que demandent les employeurs
 
-Notre réflexe est de partir du code. Pour ces métiers, ce serait une erreur : sur nos recherches en cours, 5 profils sur 102 ont un compte GitHub.
+:: Part des offres de cybersécurité qui citent chaque sujet, en Île-de-France
+:: Cloud | 52
+:: Vulnérabilités | 50
+:: Gestion d'incidents | 48
+:: Python | 33
+:: SOC | 26
+:: ISO 27001 | 23
+:: SIEM | 23
+:: Tests d'intrusion | 20
 
-Nous partons donc du parcours : quels projets, de quelle taille, menés jusqu'où. Puis nous le vérifions en appel, avec des questions auxquelles on ne répond pas sans l'avoir fait.
+La directive NIS2, elle, n'apparaît que dans 5 % des offres. Si elle fait partie du poste, écrivez-le : les candidats qui la connaissent vous repéreront. Ces chiffres portent sur 133 offres de 99 employeurs, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
-## Ce que nous vérifions avant de vous les présenter
+## Un travail dont on ne parle pas en public
 
-| Poste | La question qui départage |
-|---|---|
-| Chef de projet ERP | Sur quel site le déploiement s'est-il mal passé, et qu'avez-vous changé pour le suivant ? |
-| Analyste cybersécurité | Votre dernière alerte sérieuse : comment avez-vous su que c'en était une ? |
-| Administrateur Microsoft 365 | Qui avait trop de droits à votre arrivée, et comment les avez-vous retirés ? |
+Personne ne publie les incidents de son employeur. Sur notre recherche d'analyste en cours, 2 profils sur 22 ont un compte GitHub. Nous partons donc du parcours, puis nous posons les questions auxquelles on ne répond pas sans l'avoir vécu :
 
-Et trois points que l'annonce oublie souvent : les déplacements entre sites, la part de présentiel, et ce qui reste chez le prestataire.
+- **Votre dernière alerte sérieuse.** Comment avez-vous su que c'en était une ?
+- **Une fausse alerte.** Combien de temps vous a-t-elle pris, et qu'avez-vous changé ensuite ?
+- **Une vulnérabilité que personne ne voulait corriger.** Comment avez-vous convaincu l'équipe ?
 
 ## Comment ça se passe
 
-1. **Un premier appel.** Vos systèmes, votre équipe, et le projet que la personne devra mener.
-2. **La recherche.** Ceux qui ont mené ce projet dans une entreprise comparable, près de chez vous.
+1. **Un premier appel.** Vos outils, votre SOC s'il y en a un, et ce que la personne portera seule.
+2. **La recherche.** Ceux qui ont tenu ce poste dans une entreprise comparable, près de chez vous.
 3. **Le contact.** Un message personnel à chacun, au sujet de son parcours.
-4. **La présentation.** Vous rencontrez quelqu'un qui connaît votre poste, son lieu et ses contraintes.
+4. **La présentation.** Vous rencontrez quelqu'un qui connaît votre poste et ses contraintes, astreinte comprise.
 
-Vous payez un honoraire quand vous embauchez, rien avant. Il est fixé au premier appel : [nos honoraires](/pricing).
+En CDI, chez vous, à Paris comme en région. Vous payez un honoraire quand vous embauchez, rien avant : [nos honoraires](/pricing).
 
 ## Pour aller plus loin
 
-- [Cabinet de recrutement DevOps et SRE](/cabinet-recrutement-devops-sre), pour l'infrastructure cloud.
-- [Cabinet de recrutement développeur](/cabinet-recrutement-developpeur), pour les applications de votre DSI.
+- [Demandez ce qui casse](/blog/ask-what-breaks), la question d'entretien à poser.
+- [Cabinet de recrutement DevOps et SRE](/cabinet-recrutement-devops-sre), pour l'infrastructure.
+`,
+  },
+  {
+    slug: "cabinet-recrutement-administrateur-microsoft-365",
+    title: "Cabinet de recrutement administrateur Microsoft 365 · Azerit",
+    desc: "Cabinet de recrutement d'administrateurs Microsoft 365 : messagerie, Teams, identités, sécurité. En CDI, à Paris et en région. Honoraires au succès.",
+    h1: ["Cabinet de recrutement d'", "administrateurs Microsoft 365", "."],
+    lede: "Messagerie, Teams, droits d'accès : quand ça marche, personne n'en parle. Nous cherchons ceux qui l'ont déjà tenu pour toute une entreprise.",
+    body: `
+## Ce que couvre vraiment le poste
+
+- **Les services :** Exchange Online, Teams, SharePoint, OneDrive, et les licences.
+- **Les identités :** Entra ID, Active Directory, double authentification, arrivées et départs.
+- **La protection des données :** qui partage quoi, avec qui, et pendant combien de temps.
+- **Les nouveaux usages :** Copilot, qui montre à chacun tout ce à quoi il a déjà accès. Les droits doivent être propres avant.
+
+Le quotidien de l'un peut être le support, celui de l'autre la sécurité. Nous tranchons avec vous avant de chercher.
+
+## Un métier caché dans un autre
+
+:: Part des offres d'administrateur systèmes et réseaux qui citent chaque sujet, en Île-de-France
+:: Windows | 56
+:: Linux | 56
+:: Pare-feu | 44
+:: Active Directory | 36
+:: Microsoft 365 | 33
+:: PowerShell | 32
+:: VMware | 30
+:: Entra ID | 26
+
+Une offre d'administrateur sur trois cite Microsoft 365, au milieu des serveurs et du réseau. Si vous cherchez quelqu'un qui s'y consacre, mettez-le dans l'intitulé : sinon vous recevrez des profils réseau. Ces chiffres portent sur 73 offres de 59 employeurs, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
+
+## Ce que nous vérifions avant de vous les présenter
+
+Il n'y a pas de code public à lire : aucun des 15 premiers profils de notre recherche en cours n'a de compte GitHub. Nous partons du parcours, puis nous demandons :
+
+- **La taille.** Combien de comptes, combien de sites, et seul ou à plusieurs ?
+- **Le ménage.** Qui avait trop de droits à votre arrivée, et comment les avez-vous retirés ?
+- **L'automatisation.** Qu'est-ce que vous ne faites plus à la main grâce à PowerShell ?
+- **La panne.** Le jour où la messagerie ne marchait plus, qu'avez-vous dit aux équipes ?
+
+## Comment ça se passe
+
+1. **Un premier appel.** Votre environnement, votre équipe, et ce qui reste chez le prestataire.
+2. **La recherche.** Ceux qui ont tenu un environnement de la même taille, près de chez vous.
+3. **Le contact.** Un message personnel à chacun, au sujet de son parcours.
+4. **La présentation.** Vous rencontrez quelqu'un qui connaît votre poste, son lieu et la part de présentiel.
+
+En CDI, chez vous, à Paris comme en région. Vous payez un honoraire quand vous embauchez, rien avant : [nos honoraires](/pricing).
+
+## Pour aller plus loin
+
+- [Cabinet de recrutement cybersécurité](/cabinet-recrutement-cybersecurite), si la sécurité est le cœur du poste.
+- [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : ce que facture le marché.
+`,
+  },
+  {
+    slug: "cabinet-recrutement-chef-de-projet-erp",
+    title: "Cabinet de recrutement chef de projet ERP · Azerit",
+    desc: "Cabinet de recrutement de chefs de projet ERP : SAP, Oracle, Dynamics, Infor. En CDI, à Paris et en région. Nous vérifions les déploiements qu'ils ont menés.",
+    h1: ["Cabinet de recrutement de ", "chefs de projet ERP", "."],
+    lede: "Un déploiement d'ERP se joue sur les sites, pas dans les réunions. Nous cherchons ceux qui en ont déjà mené un jusqu'au bout.",
+    body: `
+## Quel chef de projet ERP vous faut-il ?
+
+- **Pour un premier ERP :** quelqu'un qui sait choisir, cadrer un intégrateur et faire décider les métiers.
+- **Pour un déploiement sur plusieurs sites :** quelqu'un qui a déjà construit un modèle commun, et qui sait quand accepter une exception.
+- **Pour un projet qui a mal tourné :** quelqu'un qui remet à plat, dit ce qu'on arrête, et tient le reste.
+
+Ce ne sont pas les mêmes personnes. Nous choisissons avec vous au premier appel.
+
+## Le même ERP, ou le même métier ?
+
+SAP, Oracle, Dynamics, Infor : exiger votre logiciel exact réduit vite la liste. C'est justifié si la personne doit le paramétrer elle-même. Si elle pilote un intégrateur, avoir déployé dans un secteur proche du vôtre compte souvent plus.
+
+L'industrie en est le meilleur exemple : la production, les stocks et la qualité ne s'apprennent pas en trois semaines.
+
+## Nous lisons les projets, pas le code
+
+Sur les 65 profils de notre recherche en cours, 3 ont un compte GitHub. Pour ce métier, notre méthode habituelle ne sert à rien, et nous partons du parcours : quels sites, quel budget, mené jusqu'où. Puis nous demandons :
+
+- **Le site difficile.** Où le déploiement s'est-il mal passé, et qu'avez-vous changé pour le suivant ?
+- **L'exception.** Racontez-nous une demande d'un métier que vous avez refusée.
+- **La bascule.** Le premier matin, qu'est-ce qui ne marchait pas, et qui l'a réparé ?
+- **L'intégrateur.** Qu'avez-vous gardé chez vous, et pourquoi ?
+
+## Ce que l'annonce oublie souvent
+
+Les déplacements entre les sites, la part de présentiel, et la date de la prochaine bascule. Un bon candidat les demande dès le premier échange. Nous les réglons avec vous avant d'écrire à qui que ce soit.
+
+## Comment ça se passe
+
+1. **Un premier appel.** Votre ERP, vos sites, votre intégrateur, et où en est le projet.
+2. **La recherche.** Ceux qui ont mené ce type de projet dans une entreprise comparable.
+3. **Le contact.** Un message personnel à chacun, au sujet de son parcours.
+4. **La présentation.** Vous rencontrez quelqu'un qui connaît votre poste, son lieu et ses déplacements.
+
+En CDI, chez vous, à Paris comme en région. Vous payez un honoraire quand vous embauchez, rien avant : [nos honoraires](/pricing).
+
+## Pour aller plus loin
+
+- [Combien de temps pour recruter](/blog/delai-recrutement-developpeur) : les délais d'un recrutement de cadre, préavis compris.
 - [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : ce que facture le marché.
 `,
   },

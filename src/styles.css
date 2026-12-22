@@ -199,6 +199,33 @@ button {
   color: var(--text);
   font-weight: 600;
 }
+/* the roles' menu, in the French bar: a plain word, its pages listed under it */
+.nav-roles {
+  position: relative;
+}
+.nav-roles summary {
+  cursor: pointer;
+  list-style: none;
+}
+.nav-roles summary::-webkit-details-marker {
+  display: none;
+}
+.nav-roles-list {
+  position: absolute;
+  top: calc(100% + 12px);
+  left: -18px;
+  display: flex;
+  flex-direction: column;
+  padding: 8px 0;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(31, 35, 40, 0.12);
+  white-space: nowrap;
+}
+.nav-roles-list .nav-link {
+  padding: 8px 18px;
+}
 /* Keep the navigation links accessible on small screens: four of them and
    the logo on one line, so the gaps tighten (the glass bar's too) */
 @media (max-width: 620px) {
@@ -217,24 +244,29 @@ button {
     display: none;
   }
 }
-/* the French bar is longer ("Trouver mon ingénieur"): it lets go of Accueil
-   sooner, then of À propos (the footer has it), and on the narrowest phones
-   its letters shrink a little. The page's language is the one on <html>,
+/* the French bar is longer ("Métiers", "Trouver mon ingénieur"): it lets go
+   of Accueil sooner, then of À propos and of Blog (the footer has them), and
+   on the narrowest phones its letters shrink a little. The page's language is the one on <html>,
    which the prerender writes and useLang keeps (src/lang.ts) */
-@media (max-width: 480px) {
+@media (max-width: 560px) {
   :lang(fr) .topbar .nav-home {
     display: none;
   }
 }
-@media (max-width: 410px) {
+@media (max-width: 490px) {
   :lang(fr) .topbar .nav-link[href$="/about"] {
+    display: none;
+  }
+}
+@media (max-width: 410px) {
+  :lang(fr) .topbar .nav-link[href$="/blog/"] {
     display: none;
   }
 }
 @media (max-width: 340px) {
   :lang(fr) .topbar .topbar-nav {
-    gap: 10px;
-    font-size: 11.5px;
+    gap: 8px;
+    font-size: 10.5px;
   }
 }
 .topbar .try-link {

@@ -1,7 +1,9 @@
-import { Link, NavLink } from "react-router-dom";
+import { useEffect, useRef } from "react";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import { LogoMark } from "./Logo";
 import { Email } from "./Email";
 import { href, type Lang } from "../lang";
+import { ROLE_LINKS } from "../roleLinks";
 
 // The bar's and the footer's words. A page passes its language (useLang);
 // the pages with one URL, in English (legal, terms, admin), leave it out.
@@ -32,6 +34,40 @@ const T = {
   },
 } as const;
 
+// The pages by role, in French only: a <details>, so the links are in the
+// page's HTML, for search engines, while the menu is closed. Any click but on
+// its own name closes it, and so does Escape.
+function RolesMenu() {
+  const { pathname } = useLocation();
+  const menu = useRef<HTMLDetailsElement>(null);
+  useEffect(() => {
+    const close = (e: Event) => {
+      if (!menu.current?.firstElementChild?.contains(e.target as Node)) menu.current?.removeAttribute("open");
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") menu.current?.removeAttribute("open");
+    };
+    document.addEventListener("click", close);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("click", close);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, []);
+  return (
+    <details className="nav-roles" ref={menu}>
+      <summary className={`nav-link${pathname.includes("/cabinet-recrutement-") ? " active" : ""}`}>Métiers</summary>
+      <div className="nav-roles-list">
+        {ROLE_LINKS.map(([name, path]) => (
+          <NavLink key={path} to={href("fr", path)} className={({ isActive }) => `nav-link${isActive ? " active" : ""}`}>
+            {name}
+          </NavLink>
+        ))}
+      </div>
+    </details>
+  );
+}
+
 // `sky` (the landing): a thin frosted-glass bar laid over the hero picture,
 // Apple-style, so bar and picture read as one.
 export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lang }) {
@@ -50,6 +86,7 @@ export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lan
           >
             {t.home}
           </NavLink>
+          {lang === "fr" && <RolesMenu />}
           <NavLink
             to={href(lang, "/blog/")}
             className={({ isActive }) => `nav-link nav-secondary${isActive ? " active" : ""}`}
