@@ -62,6 +62,7 @@ Vous payez un honoraire quand vous embauchez, rien avant. Il est fixé au premie
 
 - [Comment recruter un développeur](/blog/comment-recruter-un-developpeur), si vous voulez le faire vous-même.
 - [Recruter un développeur senior](/blog/recruter-un-developpeur-senior) : salaire à Paris, délais, chiffres.
+- [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), par métier, par niveau et par techno.
 - [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : ce que facture le marché, et ce qui se négocie.
 `,
   },
@@ -94,7 +95,7 @@ Presque tous penchent d'un côté, l'écran ou le serveur. Dites-nous lequel com
 :: Angular | 16
 :: Vue | 13
 
-Quand un salaire est affiché, la fourchette médiane va de 55 à 70 k€ brut par an. Ces chiffres portent sur 322 offres de 235 employeurs, dont 63 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
+Quand un salaire est affiché, la fourchette médiane va de 55 à 70 k€ brut par an ([le détail par niveau](/blog/salaire-informatique-paris)). Ces chiffres portent sur 322 offres de 235 employeurs, dont 82 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
 Exiger votre stack exacte réduit surtout le vivier. Un bon développeur Vue peut écrire du React. Ce qui se rattrape moins bien, c'est de n'avoir jamais livré.
 
@@ -153,7 +154,7 @@ Un excellent profil pour le premier peut s'ennuyer dans le deuxième. Nous tranc
 :: Kafka | 16
 :: Java | 15
 
-Aucun langage ne domine. La base de données, elle, revient presque une fois sur deux. Quand un salaire est affiché, la fourchette médiane va de 65 à 75 k€ brut par an. Ces chiffres portent sur 212 offres de 141 employeurs, dont 32 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
+Aucun langage ne domine. La base de données, elle, revient presque une fois sur deux. Quand un salaire est affiché, la fourchette médiane va de 62 à 73 k€ brut par an ([le détail par niveau](/blog/salaire-informatique-paris)). Ces chiffres portent sur 212 offres de 141 employeurs, dont 38 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
 ## Ce que demande une recherche
 
@@ -215,7 +216,7 @@ Dans une petite équipe, une seule personne fait souvent les trois premiers. Il 
 :: Azure | 21
 :: ArgoCD | 20
 
-Quand un salaire est affiché, la fourchette médiane va de 65 à 75 k€ brut par an. Ces chiffres portent sur 392 offres de 238 employeurs, dont 45 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
+Quand un salaire est affiché, la fourchette médiane va de 65 à 76 k€ brut par an ([le détail par niveau](/blog/salaire-informatique-paris)). Ces chiffres portent sur 392 offres de 238 employeurs, dont 56 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
 Une chose manque souvent : l'astreinte. 22 % seulement des offres en parlent. Dites-la dès l'annonce, avec sa fréquence et sa prime. Sinon, le candidat la découvre en entretien.
 
@@ -329,6 +330,7 @@ En CDI, chez vous, à Paris et en Île-de-France. Vous payez un honoraire quand 
 ## Pour aller plus loin
 
 - [Recruter un data engineer](/blog/recruter-un-data-engineer) : salaire à Paris, délais, erreurs fréquentes.
+- [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), par métier et par niveau.
 - [Sourcer des développeurs sur GitHub](/blog/how-to-source-engineers-on-github), la méthode complète.
 `,
   },
@@ -358,7 +360,7 @@ Une annonce décrit souvent le troisième pour un travail qui demande le premier
 :: MLOps | 15
 :: GPU | 14
 
-Les modèles de langage et les agents passent loin devant PyTorch, l'outil de ceux qui entraînent les modèles. Quand un salaire est affiché, la fourchette médiane va de 60 à 80 k€ brut par an. Ces chiffres portent sur 596 offres de 311 employeurs, dont 64 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
+Les modèles de langage et les agents passent loin devant PyTorch, l'outil de ceux qui entraînent les modèles. Quand un salaire est affiché, la fourchette médiane va de 60 à 80 k€ brut par an ([le détail par niveau](/blog/salaire-informatique-paris)). Ces chiffres portent sur 596 offres de 311 employeurs, dont 79 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
 Vous n'êtes pas seul à chercher : nous avons relevé 1 556 postes en IA et machine learning en Île-de-France, chez 670 employeurs.
 
@@ -412,7 +414,7 @@ Une seule annonce demande souvent les trois. Très peu de gens les font bien, et
 :: Yocto | 13
 :: Rust | 10
 
-Ces chiffres portent sur 68 offres de 51 employeurs, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france). Sept offres seulement affichent un salaire : trop peu pour en tirer une fourchette.
+Ces chiffres portent sur 68 offres de 51 employeurs, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france). Huit offres seulement affichent un salaire : trop peu pour en tirer une fourchette.
 
 ## Peu de code public, mais il compte
 
@@ -543,6 +545,7 @@ En CDI, chez vous, à Paris comme en région. Vous payez un honoraire quand vous
 ## Pour aller plus loin
 
 - [Demandez ce qui casse](/blog/ask-what-breaks), la question d'entretien à poser.
+- [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), cybersécurité comprise.
 - [Cabinet de recrutement DevOps et SRE](/cabinet-recrutement-devops-sre), pour l'infrastructure.
 `,
   },
@@ -596,6 +599,7 @@ En CDI, chez vous, à Paris comme en région. Vous payez un honoraire quand vous
 
 ## Pour aller plus loin
 
+- [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), administrateurs compris.
 - [Cabinet de recrutement cybersécurité](/cabinet-recrutement-cybersecurite), si la sécurité est le cœur du poste.
 - [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : ce que facture le marché.
 `,

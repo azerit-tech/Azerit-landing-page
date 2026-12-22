@@ -14,6 +14,7 @@ export const EN_SLUGS: Record<string, string> = {
   "delai-recrutement-developpeur": "how-long-to-hire-a-developer",
   "recruter-un-data-engineer": "hiring-a-data-engineer",
   "offres-emploi-tech-ile-de-france": "tech-job-postings-paris-region",
+  "salaire-informatique-paris": "tech-salaries-paris",
 };
 
 // a post's slug in the given language, from either of its slugs

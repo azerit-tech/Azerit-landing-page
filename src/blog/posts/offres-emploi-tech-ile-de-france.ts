@@ -56,7 +56,7 @@ When the salary is shown, here is what a developer is offered, in fixed gross an
 | Senior | €61k to €75k | 84 |
 | Lead, staff, manager | €70k to €85k | 99 |
 
-These are the medians of the low and high ends of the ranges. They describe the employers who show a salary, not the whole market. Junior postings with a salary are too few (6) to give a figure.
+These are the medians of the low and high ends of the ranges. They describe the employers who show a salary, not the whole market. Junior postings with a salary are too few (6) to give a figure. The other roles and net monthly pay are in [tech salaries in Paris](/blog/salaire-informatique-paris).
 
 ## Python and TypeScript at employers, Java at IT services firms
 
@@ -141,7 +141,7 @@ Quand le salaire est affiché, voici ce qu'on propose à un développeur, en fix
 | Senior | 61 à 75 k€ | 84 |
 | Lead, staff, manager | 70 à 85 k€ | 99 |
 
-Ce sont les médianes des bas et des hauts de fourchette. Elles décrivent les employeurs qui affichent un salaire, pas tout le marché. Les offres junior avec salaire sont trop rares (6) pour en tirer un chiffre.
+Ce sont les médianes des bas et des hauts de fourchette. Elles décrivent les employeurs qui affichent un salaire, pas tout le marché. Les offres junior avec salaire sont trop rares (6) pour en tirer un chiffre. Les autres métiers et le net par mois sont dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
 
 ## Python et TypeScript chez les employeurs, Java chez les ESN
 
