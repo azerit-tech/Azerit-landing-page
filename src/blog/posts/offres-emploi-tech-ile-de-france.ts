@@ -46,7 +46,7 @@ Of the jobs employers post themselves, 19% give a salary. Across all occupations
 
 Large companies say the least: 7% above 1,000 employees, against 30% below 250. Yet they publish four in ten of the direct postings in our count.
 
-That could become illegal. A [bill](https://www.senat.fr/leg/pjl25-944.html) tabled in the French Senate on September 10, 2026 would forbid publishing a job posting without a pay range. It transposes a European directive and has not been voted yet.
+That could become illegal. A [bill](https://www.senat.fr/leg/pjl25-944.html) tabled in the French Senate on September 10, 2026 would forbid publishing a job posting without a pay range. It transposes a European directive and has not been voted yet. What it means when you hire: [pay transparency in job postings](/blog/transparence-salariale-offre-emploi).
 
 When the salary is shown, here is what a developer is offered, in fixed gross annual pay:
 
@@ -131,7 +131,7 @@ Parmi les offres que les employeurs publient eux-mêmes, 19 % donnent un salaire
 
 Les grands groupes se taisent le plus : 7 % au-dessus de 1 000 salariés, contre 30 % en dessous de 250. Or ils publient quatre offres directes sur dix dans notre relevé.
 
-Cela pourrait devenir interdit. Un [projet de loi](https://www.senat.fr/leg/pjl25-944.html) déposé au Sénat le 10 septembre 2026 prévoit qu'une offre d'emploi ne puisse plus être publiée sans fourchette de rémunération. Il transpose une directive européenne et n'est pas encore voté.
+Cela pourrait devenir interdit. Un [projet de loi](https://www.senat.fr/leg/pjl25-944.html) déposé au Sénat le 10 septembre 2026 prévoit qu'une offre d'emploi ne puisse plus être publiée sans fourchette de rémunération. Il transpose une directive européenne et n'est pas encore voté. Le détail pour ceux qui recrutent : [la transparence salariale dans l'offre d'emploi](/blog/transparence-salariale-offre-emploi).
 
 Quand le salaire est affiché, voici ce qu'on propose à un développeur, en fixe brut annuel :
 

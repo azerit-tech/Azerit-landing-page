@@ -52,7 +52,7 @@ Gross base salary, per year:
 
 The last three rows come from [our count of tech job postings in the Paris region](/blog/offres-emploi-tech-ile-de-france): the median of the low and high ends, among employers who show a salary. The detail by role and technology is in [tech salaries in Paris](/blog/salaire-informatique-paris). Two cases of their own: [what a data engineer earns](/blog/recruter-un-data-engineer) and [what a CTO earns](/blog/recruter-un-cto-startup).
 
-Set your range before you start looking, and give it in the first exchange. Someone happy in their job won't take a call to find out it is €15k short.
+Set your range before you start looking, and give it in the first exchange. A bill would even [require it in the posting](/blog/transparence-salariale-offre-emploi). Someone happy in their job won't take a call to find out it is €15k short.
 
 ## Where to look
 
@@ -163,7 +163,7 @@ En fixe brut annuel :
 
 Les trois dernières lignes viennent de [notre relevé des offres tech en Île-de-France](/blog/offres-emploi-tech-ile-de-france) : la médiane des bas et des hauts de fourchette, chez les employeurs qui affichent un salaire. Le détail par métier et par techno est dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris). Pour deux cas à part, voir [le salaire d'un data engineer](/blog/recruter-un-data-engineer) et [celui d'un CTO](/blog/recruter-un-cto-startup).
 
-Fixez votre fourchette avant de chercher, et donnez-la dès le premier échange. Quelqu'un qui est bien dans son poste ne prendra pas un appel pour découvrir qu'il manque 15 k€.
+Fixez votre fourchette avant de chercher, et donnez-la dès le premier échange. Un projet de loi veut même [l'imposer dans l'offre](/blog/transparence-salariale-offre-emploi). Quelqu'un qui est bien dans son poste ne prendra pas un appel pour découvrir qu'il manque 15 k€.
 
 ## Où chercher
 

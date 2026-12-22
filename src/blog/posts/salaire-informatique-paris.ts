@@ -120,7 +120,7 @@ Handle this one with care. Only 7% of large companies' tech postings show a sala
 
 - **Place yourself in the table before you search.** Half of the senior full-stack postings start at €61k or more. At €55k, you are looking for someone else.
 - **Below the range? Change the level first.** Someone with less experience whose code is already good exists: [juniors only have their code](/blog/juniors-only-have-their-code) to show for it.
-- **Write the range in the posting and in the first message.** Four employers in five don't.
+- **Write the range in the posting and in the first message.** Four postings in five leave it out, and [the law may soon require it](/blog/transparence-salariale-offre-emploi).
 
 The next steps are in [how to hire a developer](/blog/comment-recruter-un-developpeur). To start on one of your roles: [Find my engineer](/try).
 
@@ -219,7 +219,7 @@ Au-dessus de 1 000 salariés, une offre sans niveau précisé affiche 45 à 55 k
 
 - **Placez-vous dans la grille avant de chercher.** La moitié des offres de full-stack senior commencent à 61 k€ ou plus. À 55 k€, vous cherchez quelqu'un d'autre.
 - **En dessous de la fourchette ? Changez d'abord le niveau.** Quelqu'un de moins expérimenté dont le code est déjà bon, ça existe : [un junior n'a que son code](/blog/juniors-only-have-their-code) pour le montrer.
-- **Écrivez la fourchette dans l'offre et dans le premier message.** Quatre employeurs sur cinq ne le font pas.
+- **Écrivez la fourchette dans l'offre et dans le premier message.** Quatre offres sur cinq ne la donnent pas, et [la loi pourrait bientôt l'imposer](/blog/transparence-salariale-offre-emploi).
 
 La suite est dans [comment recruter un développeur](/blog/comment-recruter-un-developpeur). Pour commencer sur un de vos postes : [Trouver mon ingénieur](/try).
 
