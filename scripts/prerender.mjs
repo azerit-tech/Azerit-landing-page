@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
 import {
   render,
   POSTS,
+  ROLES,
   EN_SLUGS,
   COMPANY_LINKEDIN,
   FOUNDERS,
@@ -80,6 +81,15 @@ const ROUTES = [
     lang: "fr",
     alternates: twins(path),
     lastmod: lastCommit(...SOURCES[path]),
+  })),
+  // the pages by role, in French only (src/roles.ts)
+  ...ROLES.map(({ slug, title, desc }) => ({
+    path: href("fr", `/${slug}`),
+    out: `fr/${slug}.html`,
+    title,
+    desc,
+    lang: "fr",
+    lastmod: lastCommit("src/roles.ts"),
   })),
   // the blog, once per language. The front pages are directory indexes, not
   // blog.html: the posts live under blog/, and a blog.html next to a blog/
@@ -398,6 +408,7 @@ ${llmsPage("/fr/", HOME_FR.title, HOME_FR.desc)}
 ${Object.entries(PAGES_FR)
   .map(([path, { title, desc }]) => llmsPage(href("fr", path), title, desc))
   .join("\n")}
+${ROLES.map(({ slug, title, desc }) => llmsPage(href("fr", `/${slug}`), title, desc)).join("\n")}
 ${posts.map(({ post }) => llmsPage(blogPath("fr", post.slug), post.fr.title, post.fr.description)).join("\n")}
 `;
 writeFileSync(new URL("../dist/llms.txt", import.meta.url), llms);

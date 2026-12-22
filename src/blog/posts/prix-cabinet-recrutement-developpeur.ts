@@ -195,7 +195,7 @@ Dernier conseil : quand un cabinet écrit aux candidats, ses messages portent le
 
 ## Et Azerit ?
 
-Nous sommes aussi un cabinet, pour les ingénieurs. Nous facturons au recrutement : rien pour lancer une recherche, ni acompte ni abonnement, et des honoraires par ingénieur recruté, fixés lors de notre premier appel selon le poste, facturés quand l'ingénieur signe. Tout est sur [notre page tarifs](/pricing).
+Nous sommes aussi un cabinet, [pour les développeurs](/cabinet-recrutement-developpeur). Nous facturons au recrutement : rien pour lancer une recherche, ni acompte ni abonnement, et des honoraires par ingénieur recruté, fixés lors de notre premier appel selon le poste, facturés quand l'ingénieur signe. Tout est sur [notre page tarifs](/pricing).
 `,
   },
 };

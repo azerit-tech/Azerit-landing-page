@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
 import { DemoLink } from "../components/DemoLink";
@@ -36,8 +36,9 @@ type Words = {
   // here that the site or Jacques has not already said, and no figure: no
   // price, no percentage, no delay
   forWhom: { title: string; text: string; guide: string; guideLink: string; alt: string };
-  // the title of the people's section, and the roles in one line under it
-  roles: { title: string; list: string[] };
+  // the title of the people's section, and the roles in one line under it,
+  // each with its page when it has one (src/roles.ts, in French only)
+  roles: { title: string; list: [name: string, path?: string][] };
   feesAlt: string;
 };
 
@@ -97,7 +98,7 @@ const T: Record<Lang, Words> = {
     },
     roles: {
       title: "The engineers we recruit",
-      list: ["Backend engineer", "Full-stack engineer", "Data engineer", "Lead developer", "CTO"],
+      list: [["Backend engineer"], ["Full-stack engineer"], ["Data engineer"], ["Lead developer"], ["CTO"]],
     },
     feesAlt: "Voxel figures: a recruiter and a founder shake hands beside an engineer at a laptop",
   },
@@ -150,7 +151,13 @@ const T: Record<Lang, Words> = {
     },
     roles: {
       title: "Les ingénieurs que nous recrutons",
-      list: ["Ingénieur backend", "Ingénieur full-stack", "Ingénieur data", "Lead dev", "CTO"],
+      list: [
+        ["Ingénieur backend", "/cabinet-recrutement-developpeur"],
+        ["Ingénieur full-stack", "/cabinet-recrutement-developpeur"],
+        ["Ingénieur data", "/cabinet-recrutement-data-engineer"],
+        ["Lead dev", "/cabinet-recrutement-developpeur"],
+        ["CTO", "/cabinet-recrutement-cto"],
+      ],
     },
     feesAlt: "Personnages voxels\u00a0: une recruteuse et un fondateur se serrent la main, à côté d'un ingénieur devant son ordinateur",
   },
@@ -316,7 +323,14 @@ export function Landing() {
       <section className="band">
         <div className="container people">
           <h2>{t.roles.title}</h2>
-          <p className="people-roles">{t.roles.list.join(" · ")}</p>
+          <p className="people-roles">
+            {t.roles.list.map(([name, path], i) => (
+              <Fragment key={name}>
+                {i > 0 && " · "}
+                {path ? <Link to={href(lang, path)}>{name}</Link> : name}
+              </Fragment>
+            ))}
+          </p>
           <People lang={lang} />
         </div>
       </section>

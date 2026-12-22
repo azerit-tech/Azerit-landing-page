@@ -161,7 +161,7 @@ Ordre de grandeur : pour un poste senior, comptez une centaine de personnes bien
 
 Et avant de leur écrire, il faut trouver ces cent personnes. Sur une recherche récente de développeur senior full-stack à Paris, on est partis de 24 154 comptes GitHub autour des bons projets. 1 033 avaient un CV lisible, 455 restaient après les critères du poste, on a lu le code de 18 en détail, et 3 ont passé la barre. C'est le vrai rapport entre « les gens qui ont les bons mots-clés » et « les gens que vous voudriez recruter ».
 
-Pour la méthode, lisez [comment sourcer des développeurs sur GitHub](/blog/how-to-source-engineers-on-github) et [GitHub ou LinkedIn](/blog/github-vs-linkedin-for-hiring-engineers).
+Pour la méthode, lisez [comment recruter un développeur](/blog/comment-recruter-un-developpeur), [comment sourcer des développeurs sur GitHub](/blog/how-to-source-engineers-on-github) et [GitHub ou LinkedIn](/blog/github-vs-linkedin-for-hiring-engineers).
 
 ## Comment faire répondre un senior ?
 
@@ -199,7 +199,7 @@ Quand on trie des profils à la main, on écarte rarement quelqu'un parce qu'il 
 
 ## Si vous préférez ne pas le faire vous-même
 
-C'est le travail qu'on fait chez Azerit : trouver les ingénieurs qui ont déjà construit ce que vous recrutez, lire leur travail, leur écrire à ce sujet, et ne vous présenter que des gens intéressés. Vous payez à l'embauche, rien avant. [Essayez sur votre poste](/try).
+C'est le travail qu'on fait chez Azerit, [cabinet de recrutement de développeurs](/cabinet-recrutement-developpeur) : trouver les ingénieurs qui ont déjà construit ce que vous recrutez, lire leur travail, leur écrire à ce sujet, et ne vous présenter que des gens intéressés. Vous payez à l'embauche, rien avant. [Essayez sur votre poste](/try).
 `,
   },
 };

@@ -11,17 +11,19 @@ import { About } from "./pages/About";
 import { Engineers } from "./pages/Engineers";
 import { Blog } from "./pages/Blog";
 import { BlogPost } from "./pages/BlogPost";
+import { Role } from "./pages/Role";
 import { POSTS } from "./blog/posts";
 import { EN_SLUGS } from "./blog/slugs";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
 import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
 import { href, type Lang } from "./lang";
 import { FAQ } from "./faq";
+import { ROLES } from "./roles";
 
 // prerender.mjs reads the post list to emit one file per article, the pages'
 // titles and descriptions to write into each file's <head>, and where a
 // page's French twin lives
-export { POSTS, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
+export { POSTS, ROLES, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
 
 // the words of a piece of copy, without its markup
 function text(node: React.ReactNode): string {
@@ -66,6 +68,16 @@ export function render(path: string): string {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/fr/blog" element={<Blog />} />
           <Route path="/fr/blog/:slug" element={<BlogPost />} />
+        </Routes>
+      </StaticRouter>
+    );
+  }
+  // the pages by role read their slug from the route too
+  if (ROLES.some((r) => path === href("fr", `/${r.slug}`))) {
+    return renderToString(
+      <StaticRouter location={path}>
+        <Routes>
+          <Route path="/fr/:slug" element={<Role />} />
         </Routes>
       </StaticRouter>
     );

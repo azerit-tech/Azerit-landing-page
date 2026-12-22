@@ -5,7 +5,8 @@ import { slugIn } from "./blog/slugs";
 // The site is bilingual: every page exists in English at its own URL ("/",
 // "/about", "/blog/<slug>") and in French under /fr ("/fr/", "/fr/about",
 // "/fr/blog/<slug>"; an article may have its own slug in each language,
-// see src/blog/slugs.ts). Each version has its own URL so search engines index
+// see src/blog/slugs.ts), but for the pages by role, in French only
+// (src/roles.ts). Each version has its own URL so search engines index
 // both (they read one language per URL). No switch on the page: the
 // visitor's browser picks the version (see useLang), and every internal link
 // stays in the page's language (see href).

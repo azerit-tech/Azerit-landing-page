@@ -235,7 +235,7 @@ Ce qui ne prouve rien : les étoiles, le nombre de commits, un « projet data en
 
 ## Azerit, un cabinet de recrutement data qui lit le code
 
-C'est le travail qu'on fait chez Azerit, cabinet de recrutement d'ingénieurs, data compris : trouver sur GitHub les data engineers qui ont déjà construit ce que vous recrutez, lire leur code, leur écrire au sujet de leur travail, et ne vous présenter que des gens intéressés. Vous payez à l'embauche, rien avant. [Essayez sur votre poste](/try).
+C'est le travail qu'on fait chez Azerit, [cabinet de recrutement de data engineers](/cabinet-recrutement-data-engineer) : trouver sur GitHub les data engineers qui ont déjà construit ce que vous recrutez, lire leur code, leur écrire au sujet de leur travail, et ne vous présenter que des gens intéressés. Vous payez à l'embauche, rien avant. [Essayez sur votre poste](/try).
 `,
   },
 };

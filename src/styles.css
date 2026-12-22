@@ -506,8 +506,8 @@ button {
 .hero-flat .hero-stage-text {
   padding-top: 160px;
 }
-/* no buttons under the words here */
-.hero-flat .sub {
+/* no buttons under the words here (but on a role's page) */
+.hero-flat .sub:last-child {
   margin-bottom: 0;
 }
 /* /about: the two of us stand where the home has its words and buttons, on
@@ -1378,6 +1378,9 @@ a.bento-logo:hover {
   font-size: 13px;
   color: var(--text-dim);
   text-wrap: balance;
+}
+.people-roles a {
+  color: var(--green);
 }
 .people-lede {
   margin-top: 12px;

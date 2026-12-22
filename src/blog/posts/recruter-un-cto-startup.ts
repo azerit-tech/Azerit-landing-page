@@ -217,7 +217,7 @@ En France, les parts d'un CTO salarié passent presque toujours par des [BSPCE](
 
 ## Ce qu'on fait chez Azerit
 
-Azerit recrute des ingénieurs pour des startups. On cherche sur GitHub les gens qui ont déjà construit ce dont vous avez besoin, on lit leur code avant de leur parler, et on vous présente la personne avec les projets qui le prouvent. Vous payez quand vous recrutez, rien avant. [Comment ça marche](/pricing).
+Azerit est un [cabinet de recrutement de CTO](/cabinet-recrutement-cto) et d'ingénieurs pour les startups. On cherche sur GitHub les gens qui ont déjà construit ce dont vous avez besoin, on lit leur code avant de leur parler, et on vous présente la personne avec les projets qui le prouvent. Vous payez quand vous recrutez, rien avant. [Comment ça marche](/pricing).
 `,
   },
 };
