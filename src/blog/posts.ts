@@ -27,6 +27,7 @@ import recruterDataEngineer from "./posts/recruter-un-data-engineer";
 import offresTechIdf from "./posts/offres-emploi-tech-ile-de-france";
 import salaireInfo from "./posts/salaire-informatique-paris";
 import transparence from "./posts/transparence-salariale-offre-emploi";
+import forwardDeployed from "./posts/forward-deployed-engineer";
 
 // To publish a post: write it in a new file under posts/ named after its slug
 // (copy one next to it) and import it below. The build prerenders
@@ -81,6 +82,7 @@ export const POSTS: Post[] = [
   recruterDev,
   ...[
     salaireInfo,
+    forwardDeployed,
     transparence,
     offresTechIdf,
     prixCabinet,

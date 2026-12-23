@@ -346,6 +346,7 @@ En CDI, chez vous, à Paris et en Île-de-France. Vous payez un honoraire quand 
 - **L'ingénieur IA appliquée** construit votre produit sur des modèles existants : agents, recherche dans vos documents, extraction, mesure de la qualité.
 - **L'ingénieur machine learning** entraîne ou ajuste des modèles : données, boucle d'entraînement, déploiement.
 - **Le profil recherche** fait avancer la méthode : post-training, apprentissage par renforcement, publications.
+- **Le forward deployed engineer** installe votre produit d'IA chez vos clients et écrit le code qui manque : [le métier et les salaires](/blog/forward-deployed-engineer).
 
 Une annonce décrit souvent le troisième pour un travail qui demande le premier. Elle écarte alors ceux qui le feraient très bien. Nous le vérifions avec vous au premier appel.
 

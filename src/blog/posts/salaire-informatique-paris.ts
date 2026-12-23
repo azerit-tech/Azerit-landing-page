@@ -58,6 +58,8 @@ Each range runs from the median of the low ends to the median of the high ends: 
 
 No cell rests on fewer than 10 postings, but some come close: with 21 senior and 11 lead DevOps postings, the gap between those two means little.
 
+For forward deployed engineers, who install an AI product at the customer's, too few postings give an amount to fill a row: [here is what we found](/blog/forward-deployed-engineer).
+
 CTO pay depends mostly on how much the company has raised: see [hiring a CTO](/blog/recruter-un-cto-startup).
 
 ## What is that in net pay per month?
@@ -156,6 +158,8 @@ En fixe brut annuel, en milliers d'euros :
 Chaque fourchette va de la médiane des bas à la médiane des hauts : la moitié des offres commencent plus bas, l'autre moitié plus haut. Le niveau est celui de l'intitulé : « senior » comprend « confirmé », et « lead » comprend « staff » et « manager ». La grille compte 82 offres de full-stack, 38 de backend, 56 de DevOps, 79 en IA et 35 de data engineer.
 
 Aucune case ne repose sur moins de 10 offres, mais certaines en sont proches : avec 21 offres de DevOps senior et 11 de lead, l'écart entre les deux ne veut pas dire grand-chose.
+
+Pour le forward deployed engineer, qui installe un produit d'IA chez le client, trop peu d'offres donnent un montant pour remplir une ligne : [voici ce que nous avons relevé](/blog/forward-deployed-engineer).
 
 Le salaire d'un CTO dépend surtout de ce que l'entreprise a levé : voir [recruter un CTO](/blog/recruter-un-cto-startup).
 
