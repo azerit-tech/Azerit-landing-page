@@ -20,7 +20,7 @@ Vous hésitez entre deux lignes ? Regardez ce qui bloque votre équipe ce trimes
 
 Nous recrutons en CDI, chez vous, à Paris et en Île-de-France. Nous ne plaçons pas de consultants.
 
-## Quel salaire prévoir ?
+## Quel salaire pour un développeur à Paris ?
 
 Voici ce que les employeurs affichent en Île-de-France, en fixe brut annuel, selon le niveau écrit dans le titre de l'offre :
 
@@ -116,6 +116,7 @@ Vous payez un honoraire quand vous embauchez, rien avant. C'est 20 % du salaire 
 - [Recruter un développeur senior](/blog/recruter-un-developpeur-senior) : où le trouver, comment le faire répondre.
 - [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), par métier, par niveau et par techno.
 - [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : ce que facture le marché, et ce qui se négocie.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

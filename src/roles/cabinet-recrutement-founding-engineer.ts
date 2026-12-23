@@ -86,6 +86,7 @@ Rien à payer pour lancer la recherche. L'honoraire est de 20 % du salaire annue
 - [Recruter un CTO en startup](/blog/recruter-un-cto-startup) : à quel moment, quel profil, combien de parts.
 - [Cabinet de recrutement full-stack](/cabinet-recrutement-developpeur-full-stack).
 - [Cabinet de recrutement ingénieur IA](/cabinet-recrutement-ingenieur-ia).
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

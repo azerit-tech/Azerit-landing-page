@@ -86,6 +86,7 @@ Vous signez un CDI avec l'ingénieur, à Paris ou autour. Un honoraire à l'emba
 - [Recruter un data engineer](/blog/recruter-un-data-engineer) : salaire à Paris, délais, erreurs fréquentes.
 - [Sourcer des développeurs sur GitHub](/blog/how-to-source-engineers-on-github), la méthode complète.
 - [Cabinet de recrutement ingénieur IA](/cabinet-recrutement-ingenieur-ia), si le sujet est la prédiction ou les modèles de langage.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

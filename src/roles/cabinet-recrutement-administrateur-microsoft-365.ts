@@ -38,7 +38,7 @@ Une offre d'administrateur sur trois cite Microsoft 365, au milieu des serveurs 
 - **L'anglais.** 4 % seulement des annonces sont rédigées en anglais. Ne l'exigez que si vos équipes le parlent.
 - **L'astreinte.** 14 % des offres la citent. Elle se compense en argent ou en repos. Sans délai fixé par un accord, le salarié doit être prévenu 15 jours à l'avance, rappelle le site du ministère de la Justice.
 
-## Quel salaire prévoir ?
+## Quel salaire pour un administrateur Microsoft 365 ?
 
 Microsoft 365 n'a pas sa ligne dans les grilles de salaires. Les métiers voisins en ont une chez [Michael Page](https://www.michaelpage.fr/grilles-de-salaires/technology) pour 2027, en région parisienne. Montants fixes, en k€ brut par an :
 
@@ -90,6 +90,7 @@ Le contrat est un CDI chez vous, à Paris comme en région. Nous facturons une f
 - [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), avec le net par mois.
 - [Recruter en cybersécurité](/cabinet-recrutement-cybersecurite), si la protection est le cœur du poste.
 - [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : les pratiques du marché, et ce qui se négocie.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

@@ -56,7 +56,7 @@ Près d'une sur deux accepte donc moins de cinq ans, contre moins d'une sur troi
 - **Télétravail :** deux jours par semaine dans 27 des 44 offres qui donnent un nombre. 13 offres sont entièrement à distance, sur 110 dont le rythme est lisible.
 - **Anglais :** 28 % des annonces sont rédigées en anglais.
 
-## Quel salaire afficher ?
+## Quel salaire afficher pour un développeur full-stack ?
 
 | Niveau dans le titre de l'offre | Fourchette médiane, brut par an |
 |---|---|
@@ -105,6 +105,7 @@ L'honoraire est de 20 % du salaire annuel et se paie à l'embauche, jamais avant
 - [Comment recruter un développeur](/blog/comment-recruter-un-developpeur), le guide complet.
 - [Cabinet de recrutement backend](/cabinet-recrutement-developpeur-backend), si le serveur compte plus que l'écran.
 - [Cabinet de recrutement founding engineer](/cabinet-recrutement-founding-engineer), si c'est votre première embauche technique.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

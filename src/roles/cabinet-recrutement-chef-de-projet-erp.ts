@@ -32,7 +32,7 @@ SAP, Oracle, Dynamics, Infor : exiger votre logiciel exact réduit vite la liste
 
 L'industrie en est le meilleur exemple : la production, les stocks et la qualité ne s'apprennent pas en trois semaines.
 
-## Quel salaire prévoir ?
+## Quel salaire pour un chef de projet ERP ?
 
 Notre relevé de fin 2026 ne compte que 14 offres d'ERP, chez 11 employeurs. C'est trop peu pour en tirer un salaire ou une tendance. Deux cabinets publient des repères pour 2027, en k€ brut par an :
 
@@ -89,6 +89,7 @@ Le poste est en CDI, dans votre entreprise, à Paris ou en région. Tant que vou
 
 - [Combien de temps pour recruter](/blog/delai-recrutement-developpeur) : les délais d'un recrutement de cadre, préavis compris.
 - [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : au succès, au forfait, avec ou sans acompte.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

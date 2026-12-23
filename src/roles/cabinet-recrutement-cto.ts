@@ -83,6 +83,7 @@ Notre honoraire est de 20 % du salaire annuel, et vous ne le payez que si vous e
 
 - [Recruter un CTO en startup](/blog/recruter-un-cto-startup) : à quel moment, où chercher, comment le juger.
 - [Lisez le code, pas le CV](/blog/read-the-code-not-the-cv), pour juger un profil technique.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [
@@ -100,6 +101,10 @@ Notre honoraire est de 20 % du salaire annuel, et vous ne le payez que si vous e
     [
       "Quel délai prévoir pour un CTO ?",
       "Nous n'avons pas de moyenne propre aux CTO. Pour un cadre, l'Apec compte 12 semaines en 2026. Ajoutez le préavis, trois mois sous convention Syntec. Prévoyez donc au moins six mois, et décidez qui tient la technique pendant ce temps.",
+    ],
+    [
+      "Quel est le salaire d'un CTO de startup ?",
+      "À Paris, de 60 à 90 k€ de fixe brut par an en seed, de 90 à 150 k€ en série A et de 130 à 190 k€ en série B, selon le baromètre du cabinet mad de juin 2026. S'y ajoute une part du capital : de 1 à 3 % en seed, moins ensuite. Ces chiffres valent pour un CTO que vous recrutez, pas pour un cofondateur.",
     ],
     [
       "Peut-on lui donner des BSPCE ?",

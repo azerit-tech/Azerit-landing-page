@@ -92,6 +92,7 @@ Le contrat est un CDI, dans votre équipe, à Paris et en Île-de-France. L'hono
 - [Demandez ce qui casse](/blog/ask-what-breaks), la question qui départage deux candidats.
 - [Combien de temps pour recruter](/blog/delai-recrutement-developpeur) : les délais étape par étape.
 - [Cabinet de recrutement backend](/cabinet-recrutement-developpeur-backend).
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

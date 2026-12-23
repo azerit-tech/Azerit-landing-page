@@ -40,7 +40,7 @@ Un SIEM est l'outil qui rassemble les journaux (l'historique de ce qui se passe 
 - **Le télétravail.** Sur les 14 offres qui donnent un nombre de jours, 10 en donnent deux par semaine.
 - **L'astreinte.** 5 % des offres en parlent. Si votre poste en a une, dites sa fréquence dès l'annonce.
 
-## Quel salaire prévoir ?
+## Quel salaire en cybersécurité ?
 
 Trop peu d'offres en affichent un pour que nous donnions nos chiffres. Voici ceux des [grilles 2027 de Michael Page](https://www.michaelpage.fr/grilles-de-salaires/technology), en k€ brut par an, fixe, en région parisienne :
 
@@ -96,6 +96,7 @@ L'embauche se fait en CDI, à Paris comme en région. Rien à payer avant l'emba
 - [Demandez ce qui casse](/blog/ask-what-breaks) : pourquoi les questions de procédure ne testent plus rien.
 - [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), métier par métier.
 - [Recruter un DevOps ou un SRE](/cabinet-recrutement-devops-sre), si le besoin est d'abord l'infrastructure.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

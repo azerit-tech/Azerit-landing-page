@@ -38,7 +38,7 @@ Nous avons lu 68 offres de 51 employeurs pour [notre relevé de fin 2026](/blog/
 - **L'anglais.** 37 % des annonces sont rédigées en anglais.
 - **L'astreinte.** Aucune n'en parle.
 
-## Quel salaire prévoir ?
+## Quel salaire pour un ingénieur embarqué ?
 
 Huit de ces offres seulement affichent un salaire : trop peu pour en tirer une fourchette, et nous préférons vous le dire.
 
@@ -87,6 +87,7 @@ La personne est embauchée en CDI, chez vous. Notre honoraire n'est dû qu'à ce
 
 - [Comment recruter un développeur](/blog/comment-recruter-un-developpeur) : définir le poste, chercher, mener l'entretien.
 - [Combien de temps pour recruter](/blog/delai-recrutement-developpeur) : ce qui prend du temps, et ce qu'on peut raccourcir.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

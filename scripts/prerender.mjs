@@ -159,6 +159,10 @@ const SITE_DESC = {
   en: "Azerit recruits engineers from their code: it finds on GitHub the developers who have already built what you are hiring for, reads their work, reaches out, and sends you the one who fits.",
   fr: "Azerit recrute vos ingénieurs logiciels à Paris et en Île-de-France. Nous cherchons sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, lisons leur code et vous présentons celui qui correspond. Honoraires au succès.",
 };
+const SERVICE_TYPE = {
+  en: "Software engineer recruitment",
+  fr: "Recrutement d'ingénieurs logiciels",
+};
 const OFFER_DESC = {
   en: "20% of the gross annual salary, half of it at the end of the trial period. No hire, no fee.",
   fr: "20 % du salaire brut annuel, dont la moitié à la fin de la période d'essai. Sans embauche, rien à payer.",
@@ -198,7 +202,7 @@ const siteGraph = (lang) => [
     name: "Azerit",
     url: `${SITE_URL}/`,
     description: SITE_DESC[lang],
-    serviceType: "Software engineer recruitment",
+    serviceType: SERVICE_TYPE[lang],
     areaServed: [
       { "@type": "City", name: "Paris" },
       { "@type": "AdministrativeArea", name: "Île-de-France" },
@@ -234,7 +238,7 @@ function pageGraph({ url, path, lang, title, desc, post, blog, role, offer, last
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}/fr/` },
-        { "@type": "ListItem", position: 2, name: role.h1.join(""), item: url },
+        { "@type": "ListItem", position: 2, name: role.h1.join("").replace(/\.$/, ""), item: url },
       ],
     });
   }

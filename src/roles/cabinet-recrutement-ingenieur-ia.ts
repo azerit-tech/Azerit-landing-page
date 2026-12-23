@@ -92,6 +92,7 @@ En CDI, chez vous. Vous payez un honoraire quand vous embauchez, rien avant : [n
 - [Forward deployed engineer](/blog/forward-deployed-engineer) : le métier, les salaires, comment en recruter un.
 - [Lisez le code, pas le CV](/blog/read-the-code-not-the-cv) : ce que le code dit d'un ingénieur, et ce qu'il ne dit pas.
 - [Cabinet de recrutement data engineer](/cabinet-recrutement-data-engineer) : sans données propres, l'IA attendra.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [

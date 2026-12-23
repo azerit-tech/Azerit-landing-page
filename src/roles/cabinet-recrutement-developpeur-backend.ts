@@ -43,7 +43,7 @@ Aucun langage ne domine. La base de données, elle, revient presque une fois sur
 - **L'anglais est fréquent.** 46 % des annonces sont rédigées en anglais. Vous travaillez en français ? Écrivez-le : vous parlerez à ceux que les autres écartent.
 - **Le télétravail complet reste rare.** 11 offres sur les 84 dont le rythme est lisible. Parmi les 37 qui donnent un nombre de jours, 27 en proposent deux par semaine.
 
-## Quel budget prévoir ?
+## Quel salaire pour un développeur backend à Paris ?
 
 | Niveau écrit dans le titre | Salaire affiché, brut par an |
 |---|---|
@@ -95,6 +95,7 @@ En CDI, chez vous, à Paris ou à distance. Nous sommes payés quand vous embauc
 - [Recruter un développeur senior](/blog/recruter-un-developpeur-senior) : délais, réponses, erreurs.
 - [Cabinet de recrutement DevOps et SRE](/cabinet-recrutement-devops-sre), si le sujet est l'infrastructure.
 - [Cabinet de recrutement full-stack](/cabinet-recrutement-developpeur-full-stack), s'il faut aussi l'écran.
+- [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [
