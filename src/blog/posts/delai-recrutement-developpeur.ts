@@ -14,7 +14,7 @@ const post: Post = {
   },
   sources: [
     {
-      url: "https://www.banquedesterritoires.fr/sites/default/files/2026-05/210526%20-%20Etude%20Apec%20-%20Pratiques%20de%20recrutement%202026.pdf",
+      url: "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/pratiques-de-recrutement-de-cadres-2026.html",
       en: "Apec, Pratiques de recrutement de cadres 2026 (survey of 1,150 French companies, May 2026)",
       fr: "Apec, Pratiques de recrutement de cadres 2026 (enquête auprès de 1 150 entreprises, mai 2026)",
     },

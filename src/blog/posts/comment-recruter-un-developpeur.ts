@@ -16,7 +16,7 @@ const post: Post = {
       fr: "Blog du Modérateur, les salaires dans l'IT à Paris et en régions en 2025 (étude Fed IT)",
     },
     {
-      url: "https://www.banquedesterritoires.fr/sites/default/files/2026-05/210526%20-%20Etude%20Apec%20-%20Pratiques%20de%20recrutement%202026.pdf",
+      url: "https://corporate.apec.fr/home/nos-etudes/toutes-nos-etudes/pratiques-de-recrutement-de-cadres-2026.html",
       en: "Apec, Pratiques de recrutement de cadres 2026 (May 2026): hiring time, tests",
       fr: "Apec, Pratiques de recrutement de cadres 2026 (mai 2026) : délais, tests",
     },

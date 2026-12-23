@@ -28,6 +28,8 @@ import offresTechIdf from "./posts/offres-emploi-tech-ile-de-france";
 import salaireInfo from "./posts/salaire-informatique-paris";
 import transparence from "./posts/transparence-salariale-offre-emploi";
 import forwardDeployed from "./posts/forward-deployed-engineer";
+import recruterIngenieurIa from "./posts/recruter-un-ingenieur-ia";
+import recruterDevops from "./posts/recruter-un-devops";
 
 // To publish a post: write it in a new file under posts/ named after its slug
 // (copy one next to it) and import it below. The build prerenders
@@ -82,6 +84,8 @@ export const POSTS: Post[] = [
   recruterDev,
   ...[
     salaireInfo,
+    recruterIngenieurIa,
+    recruterDevops,
     forwardDeployed,
     transparence,
     offresTechIdf,
