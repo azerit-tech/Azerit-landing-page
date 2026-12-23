@@ -131,7 +131,7 @@ export function Prose({ source, lang }: { source: string; lang: Lang }) {
                     <dt>{typo(label)}</dt>
                     {values.map((v, j) => (
                       <dd key={j}>
-                        <i style={{ width: `${(Number(v) / max) * 82}%` }} />
+                        <i style={{ width: `${(Number(v) / max) * 74}%` }} />
                         {lang === "fr" ? typo(`${v} %`) : `${v}%`}
                       </dd>
                     ))}
