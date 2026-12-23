@@ -46,7 +46,7 @@ export const FAQ: Record<Lang, { title: string; items: { q: string; a: ReactNode
           </>
         ),
       },
-      { q: "Where do you recruit?", a: "In Paris and the Île-de-France region." },
+      { q: "Where do you recruit?", a: "Mostly in Paris and the Île-de-France region, and elsewhere in France for some roles." },
       {
         q: "How is this different from an IT services firm?",
         a: "We don't place consultants. We recruit engineers you hire as permanent employees, on your own team.",
@@ -92,7 +92,7 @@ export const FAQ: Record<Lang, { title: string; items: { q: string; a: ReactNode
           </>
         ),
       },
-      { q: "Où recrutez-vous ?", a: "À Paris et en Île-de-France." },
+      { q: "Où recrutez-vous ?", a: "Surtout à Paris et en Île-de-France, et en région pour certains postes." },
       {
         q: "Quelle différence avec une ESN ?",
         a: "Nous ne plaçons pas de consultants. Nous recrutons des ingénieurs que vous embauchez en CDI, chez vous.",

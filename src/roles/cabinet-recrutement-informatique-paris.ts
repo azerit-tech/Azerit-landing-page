@@ -101,7 +101,7 @@ Nous sommes sur la première ligne, et nous n'y sommes pas seuls : [treize cabin
     ],
     [
       "Recrutez-vous seulement à Paris ?",
-      "Nous recrutons dans toute l'Île-de-France. Dites-nous dès le départ combien de jours se passent sur place, et où. Une annonce sur deux ne dit rien du télétravail : la vôtre se remarquera.",
+      "Nous recrutons dans toute l'Île-de-France, et en région pour certains postes. Dites-nous dès le départ combien de jours se passent sur place, et où. Une annonce sur deux ne dit rien du télétravail : la vôtre se remarquera.",
     ],
     [
       "Nous sommes une PME sans service informatique. Pouvez-vous nous aider ?",
