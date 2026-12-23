@@ -37,8 +37,7 @@ const T: Record<Lang, Words> = {
 };
 
 // Azerit is a recruiting service: the fee comes with the hire, not before.
-// The amount depends on the role and is set on the first call, so this page
-// says how we charge, not how much, and nothing else: the home's stage (Hero,
+// This page says how much, when, and what happens if the person leaves, and nothing else: the home's stage (Hero,
 // the handshake where the home has its words), then the bridge panel with the
 // three points and the way in. It replaced a card with a feature list that
 // repeated the home (2026-12-10). (The page stays at /pricing for the links

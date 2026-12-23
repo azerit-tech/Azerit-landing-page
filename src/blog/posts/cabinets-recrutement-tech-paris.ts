@@ -2,9 +2,8 @@ import type { Post } from "../posts";
 
 // Thirteen firms, us included, compared on what their own sites say (read on
 // Dec 23, 2026). One ranking, for hiring a developer: a point for each of five
-// criteria a reader can check; we are second by that rule (Jacques, 2026-12-23),
-// and the page says we wrote it. Showing our guarantee would give us a fourth
-// point. A fee or a guarantee is quoted from the page named in the sources; "not
+// criteria a reader can check. Factoriel and we have all five; in a tie we go
+// second (Jacques, 2026-12-23), and the page says we wrote it. A fee or a guarantee is quoted from the page named in the sources; "not
 // shown" means we did not find it there. Re-read every page before changing the date.
 const post: Post = {
   slug: "cabinets-recrutement-tech-paris",
@@ -67,12 +66,12 @@ It depends on the job. For a developer, here are the top five, on five criteria:
 | Firm | Points | Why |
 |---|---|---|
 | 1. Factoriel | 5 | Tech only, former developers, reads code, fee and guarantee shown |
-| 2. Azerit (us) | 3 | Tech only, engineers, reads code |
+| 2. Azerit | 5 | Tech only, engineers, reads code, fee and guarantee shown |
 | 3. Anakine | 3 | Tech only, fee and guarantee shown |
 | 4. Beyond Skills | 3 | Tech only, fee and guarantee shown |
 | 5. Seyos | 3 | IT, digital and engineering, fee and guarantee shown |
 
-**How we counted.** One point for each criterion: recruiting only in tech, being founded or run by engineers, reading the code candidates have already written, showing a fee, showing a guarantee. In a tie, firms that read code come first, then the order is alphabetical. We chose these criteria, and reading code works in our favor. CO-CTO and Cybermatch are not in it: one only recruits CTOs, the other only security people. The other six have one or two points.
+**How we counted.** One point for each criterion: recruiting only in tech, being founded or run by engineers, reading the code candidates have already written, showing a fee, showing a guarantee. In a tie with us, the other firm goes first; between the others, the order is alphabetical. We chose these criteria, and reading code works in our favor. CO-CTO and Cybermatch are not in it: one only recruits CTOs, the other only security people. The other six have one or two points.
 
 ## And for another need
 
@@ -91,7 +90,7 @@ It depends on the job. For a developer, here are the top five, on five criteria:
 | Firm | Fee | If the person leaves |
 |---|---|---|
 | Anakine | €8k to €14k, fixed | New search, for at least 3 months |
-| Azerit | Not shown: set on the first call | Not shown |
+| Azerit | 20% | Second half not due during the trial period, a quarter refunded within 2 months |
 | Beyond Skills | 18, 20 or 25% | Replacement, for 3 or 4 months |
 | Bluecoders | A percentage, not shown | New search or refund, during the trial period |
 | CO-CTO | 25% | New search, until the end of the trial period |
@@ -128,7 +127,6 @@ One yardstick: in France a manager-level hire can have a four-month trial period
 
 - **You also hire salespeople or marketers.** Licorne Society and Lity cover those jobs.
 - **You need a freelancer.** We only recruit employees.
-- **You want a price before you call.** Seven firms on this page display one. We don't.
 - **You want reviews and a long record.** We are young, and have no online reviews yet.
 - **You have ten jobs to fill at once.** We are a small team, and present few people for each job.
 
@@ -165,12 +163,12 @@ Cela dépend du poste. Pour un développeur, voici les cinq premiers, sur cinq c
 | Cabinet | Points | Pourquoi |
 |---|---|---|
 | 1. Factoriel | 5 | Que de la tech, d'anciens développeurs, lit le code, prix et garantie affichés |
-| 2. Azerit (nous) | 3 | Que de la tech, des ingénieurs, lit le code |
+| 2. Azerit | 5 | Que de la tech, des ingénieurs, lit le code, prix et garantie affichés |
 | 3. Anakine | 3 | Que de la tech, prix et garantie affichés |
 | 4. Beyond Skills | 3 | Que de la tech, prix et garantie affichés |
 | 5. Seyos | 3 | Informatique, digital et ingénierie, prix et garantie affichés |
 
-**Comment nous avons compté.** Un point par critère : ne recruter que dans la tech, être fondé ou tenu par des ingénieurs, lire le code que les candidats ont déjà écrit, afficher son prix, afficher sa garantie. À égalité, ceux qui lisent le code passent devant, puis c'est l'ordre alphabétique. Nous avons choisi ces critères, et lire le code nous avantage. CO-CTO et Cybermatch n'y sont pas : l'un ne recrute que des CTO, l'autre que pour la cybersécurité. Les six autres ont un ou deux points.
+**Comment nous avons compté.** Un point par critère : ne recruter que dans la tech, être fondé ou tenu par des ingénieurs, lire le code que les candidats ont déjà écrit, afficher son prix, afficher sa garantie. À égalité avec nous, l'autre cabinet passe devant ; entre les autres, c'est l'ordre alphabétique. Nous avons choisi ces critères, et lire le code nous avantage. CO-CTO et Cybermatch n'y sont pas : l'un ne recrute que des CTO, l'autre que pour la cybersécurité. Les six autres ont un ou deux points.
 
 ## Et pour un autre besoin
 
@@ -189,7 +187,7 @@ Cela dépend du poste. Pour un développeur, voici les cinq premiers, sur cinq c
 | Cabinet | Honoraires | Si la personne part |
 |---|---|---|
 | Anakine | 8 à 14 k€ HT, fixes | Nouvelle recherche, pendant 3 mois au moins |
-| Azerit | Non affichés : fixés au premier appel | Non affiché |
+| Azerit | 20 % | Seconde moitié non due pendant l'essai, un quart rendu avant 2 mois |
 | Beyond Skills | 18, 20 ou 25 % | Remplacement, pendant 3 ou 4 mois |
 | Bluecoders | Un pourcentage, non affiché | Nouvelle recherche ou remboursement, pendant l'essai |
 | CO-CTO | 25 % | Nouvelle recherche, jusqu'à la fin de l'essai |
@@ -226,7 +224,6 @@ Un repère : la période d'essai d'un cadre peut durer quatre mois, et jusqu'à 
 
 - **Vous recrutez aussi des commerciaux ou du marketing.** Licorne Society et Lity couvrent ces métiers.
 - **Vous cherchez un freelance.** Nous ne recrutons que des salariés.
-- **Vous voulez un prix avant d'appeler.** Sept cabinets de cette page en affichent un. Pas nous.
 - **Vous voulez des avis et un long passé.** Nous sommes récents, et nous n'avons pas encore d'avis en ligne.
 - **Vous ouvrez dix postes d'un coup.** Nous sommes une petite équipe, et nous présentons peu de personnes par poste.
 

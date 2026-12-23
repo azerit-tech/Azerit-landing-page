@@ -61,7 +61,7 @@ const T: Record<Lang, Words> = {
     why: [
       { lead: "We send you one engineer.", text: "If it isn't them, we keep looking." },
       { lead: "We've done the job.", text: "Shipped products, reviewed pull requests, run technical interviews." },
-      { lead: "You pay when you hire.", text: "One fee, set on the first call from the role.", href: "/pricing", more: "how the fee works" },
+      { lead: "You pay when you hire.", text: "20% of the annual salary, with a guarantee during the trial period.", href: "/pricing", more: "how the fee works" },
     ],
     // DRAFT: the sentence is our suggestion, to be validated or rewritten by
     // Gauthier Favier (CEO, Auditoo) before it ships
@@ -131,7 +131,7 @@ const T: Record<Lang, Words> = {
     why: [
       { lead: "Nous vous présentons un seul ingénieur.", text: "Si ce n'est pas le bon, nous continuons à chercher." },
       { lead: "Ce métier, nous l'avons fait.", text: "Produits livrés, pull requests relues, entretiens techniques menés." },
-      { lead: "Vous payez quand vous recrutez.", text: "Un honoraire au succès, fixé au premier appel selon le poste.", href: "/pricing", more: "comment fonctionnent nos honoraires" },
+      { lead: "Vous payez quand vous recrutez.", text: "20 % du salaire annuel, avec une garantie pendant la période d'essai.", href: "/pricing", more: "comment fonctionnent nos honoraires" },
     ],
     // HELD: no words under Gauthier Favier's name in French until he has
     // validated them (the English sentence is a draft of ours, see T.en.quote).

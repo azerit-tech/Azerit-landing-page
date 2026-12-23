@@ -10,18 +10,22 @@ export const FAQ: Record<Lang, { title: string; items: { q: string; a: ReactNode
   en: {
     title: "Frequently asked questions",
     items: [
-      { q: "How is the fee calculated?", a: "One fee per engineer hired, set on the first call, based on the role." },
+      { q: "How is the fee calculated?", a: "20% of the gross annual salary of the person you hire, fixed pay only." },
       {
         q: "When is the fee due?",
         a: (
           <>
-            When you hire a candidate we presented to you, within six months of that presentation. It is invoiced on
-            hiring. What recruitment agencies charge in general:{" "}
+            When you hire a candidate we presented to you, within six months of that presentation. You pay half
+            when they start, and half at the end of their trial period. What recruitment agencies charge in general:{" "}
             <Link to={href("en", "/blog/prix-cabinet-recrutement-developpeur")}>our guide to agency fees</Link>.
           </>
         ),
       },
       { q: "What if we don't hire anyone?", a: "No hire, no fee." },
+      {
+        q: "What if the person leaves during the trial period?",
+        a: "You don't pay the second half. If they leave in the first two months, we also refund half of the first.",
+      },
       {
         q: "How long until the first profile?",
         a: (
@@ -56,18 +60,22 @@ export const FAQ: Record<Lang, { title: string; items: { q: string; a: ReactNode
   fr: {
     title: "Questions fréquentes",
     items: [
-      { q: "Comment sont calculés vos honoraires ?", a: "Un honoraire par ingénieur embauché, fixé au premier appel, selon le poste." },
+      { q: "Comment sont calculés vos honoraires ?", a: "20 % du salaire brut annuel de la personne embauchée, sur le fixe seulement." },
       {
         q: "Quand l'honoraire est-il dû ?",
         a: (
           <>
             Quand vous embauchez un candidat que nous vous avons présenté, dans les six mois qui suivent sa
-            présentation. Il est facturé à l'embauche. Ce que coûte un cabinet en général :{" "}
+            présentation. Vous payez la moitié à son arrivée, et l'autre à la fin de sa période d'essai. Ce que coûte un cabinet en général :{" "}
             <Link to={href("fr", "/blog/prix-cabinet-recrutement-developpeur")}>notre guide des prix</Link>.
           </>
         ),
       },
       { q: "Et si nous n'embauchons personne ?", a: "Sans embauche, rien à payer." },
+      {
+        q: "Et si la personne part pendant la période d'essai ?",
+        a: "Vous ne payez pas la seconde moitié. Si elle part dans les deux premiers mois, nous vous remboursons aussi la moitié de la première.",
+      },
       {
         q: "En combien de temps arrive le premier profil ?",
         a: (

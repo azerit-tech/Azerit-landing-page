@@ -62,7 +62,7 @@ We are Azerit, one of the eight. We counted ourselves by the same rule as the ot
 | Firm | What the AI does | What stays human |
 |---|---|---|
 | 1. Factoriel | Studies the job, targets, sorts CVs, checks code, prepares interviews | First contact and the decision |
-| 2. Azerit (us) | Searches, compares careers, reads code, drafts first messages | Approval before sending, calls, choice |
+| 2. Azerit | Searches, compares careers, reads code, drafts first messages | Approval before sending, calls, choice |
 | 3. OpenSourcing | Searches, sorts, writes first messages, prequalifies | Steering and the final choice |
 | 4. Licorne Society | Searches, scores profiles, drafts messages | Approval before anything is sent |
 | 5. Abbeal | Spots the people who fit | Contact, meeting, choice |
@@ -126,7 +126,7 @@ Nous sommes Azerit, l'un des huit. Nous nous sommes comptés avec la même règl
 | Cabinet | Ce que fait l'IA | Ce qui reste humain |
 |---|---|---|
 | 1. Factoriel | Étudie le poste, cible, trie les CV, contrôle le code, prépare les entretiens | Le premier contact et la décision |
-| 2. Azerit (nous) | Cherche, compare les parcours, lit le code, rédige les premiers messages | L'accord avant l'envoi, les appels, le choix |
+| 2. Azerit | Cherche, compare les parcours, lit le code, rédige les premiers messages | L'accord avant l'envoi, les appels, le choix |
 | 3. OpenSourcing | Cherche, trie, écrit les premiers messages, préqualifie | Le pilotage et le choix final |
 | 4. Licorne Society | Cherche, note les profils, rédige les messages | L'accord avant chaque envoi |
 | 5. Abbeal | Repère les personnes qui correspondent | Le contact, la rencontre, le choix |

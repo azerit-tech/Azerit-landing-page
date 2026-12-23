@@ -77,7 +77,7 @@ Si vous n'êtes pas technique, c'est la partie la plus difficile à faire seul. 
 3. **L'approche.** Nous écrivons à chacun, en partant de ce qu'il a bâti.
 4. **La rencontre.** Votre projet l'intéresse déjà, et vous savez ce qu'il a vraiment fait.
 
-Notre honoraire est fixé au premier appel, et vous ne le payez que si vous embauchez : [nos honoraires](/pricing).
+Notre honoraire est de 20 % du salaire annuel, et vous ne le payez que si vous embauchez : [nos honoraires](/pricing).
 
 ## Pour aller plus loin
 

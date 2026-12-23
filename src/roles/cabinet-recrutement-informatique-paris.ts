@@ -93,7 +93,7 @@ Nous sommes sur la première ligne, et nous n'y sommes pas seuls : [treize cabin
     ],
     [
       "Combien coûte un cabinet de recrutement informatique à Paris ?",
-      "Le plus souvent, entre 20 et 25 % du salaire brut annuel de la personne recrutée. Certains cabinets affichent un montant fixe. Chez nous, l'honoraire dépend du poste : il est fixé au premier appel et facturé quand vous embauchez.",
+      "Le plus souvent, entre 20 et 25 % du salaire brut annuel de la personne recrutée. Certains cabinets affichent un montant fixe. Chez nous, c'est 20 % du fixe : la moitié à l'arrivée de la personne, l'autre à la fin de sa période d'essai si elle est encore là.",
     ],
     [
       "Combien de temps prend un recrutement en informatique ?",

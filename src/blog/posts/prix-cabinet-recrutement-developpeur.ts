@@ -118,7 +118,7 @@ Last tip: when an agency writes to candidates, its messages carry your company's
 
 ## And Azerit?
 
-We're a recruiting firm too, for engineers. We charge per hire: nothing to start a search, no retainer, no subscription, and one fee per engineer hired, set on our first call based on the role, invoiced when the engineer signs. Everything is on [our pricing page](/pricing).
+We're a recruiting firm too, for engineers. We charge per hire: nothing to start a search, no retainer, no subscription, and 20% of the fixed annual salary per engineer hired: half when they start, half at the end of the trial period if they are still there. Everything is on [our pricing page](/pricing).
 `,
   },
   fr: {
@@ -195,7 +195,7 @@ Dernier conseil : quand un cabinet écrit aux candidats, ses messages portent le
 
 ## Et Azerit ?
 
-Nous sommes aussi un cabinet, [pour les développeurs](/cabinet-recrutement-developpeur). Nous facturons au recrutement : rien pour lancer une recherche, ni acompte ni abonnement, et des honoraires par ingénieur recruté, fixés lors de notre premier appel selon le poste, facturés quand l'ingénieur signe. Tout est sur [notre page tarifs](/pricing).
+Nous sommes aussi un cabinet, [pour les développeurs](/cabinet-recrutement-developpeur). Nous facturons au recrutement : rien pour lancer une recherche, ni acompte ni abonnement, et 20 % du salaire fixe annuel par ingénieur recruté : la moitié à son arrivée, l'autre à la fin de sa période d'essai s'il est encore là. Tout est sur [notre page tarifs](/pricing).
 `,
   },
 };

@@ -25,7 +25,7 @@ export const PAGES = {
   },
   "/pricing": {
     title: "Pricing · Azerit · A Fee per Hire, Nothing Before",
-    desc: "Azerit charges one fee per engineer hired, set on the first call from the role. No retainer, no subscription, nothing to start a search: no hire, no fee.",
+    desc: "Azerit charges 20% of the gross annual salary of the engineer you hire, half of it at the end of the trial period. No hire, no fee.",
   },
   "/engineers": {
     title: "Got a Message from Azerit? · For Engineers",
@@ -52,7 +52,7 @@ export const PAGES_FR = {
   "/pricing": {
     // "honoraires", "cabinet de recrutement": the words French buyers type (SEO audit, 2026-12-09)
     title: "Honoraires · Cabinet de recrutement tech au succès · Azerit",
-    desc: "Les honoraires d'Azerit, cabinet de recrutement tech : un honoraire par ingénieur embauché, fixé au premier appel selon le poste. Ni acompte, ni abonnement : sans embauche, rien à payer.",
+    desc: "Les honoraires d'Azerit, cabinet de recrutement tech : 20 % du salaire brut annuel, dont la moitié à la fin de la période d'essai. Sans embauche, rien à payer.",
   },
   "/engineers": {
     title: "Vous avez reçu un message d'Azerit ? · Pour les ingénieurs",

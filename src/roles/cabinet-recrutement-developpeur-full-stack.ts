@@ -98,7 +98,7 @@ Beaucoup n'ont rien de public. Nous lisons alors leur parcours, et ce n'est pas 
 3. **Un message par personne.** Il parle de ce qu'elle a fait, puis de ce que vous construisez.
 4. **La présentation.** Vous échangez avec quelqu'un qui a déjà compris le poste et qui veut en savoir plus.
 
-L'honoraire se décide au premier appel et se paie à l'embauche, jamais avant : [nos honoraires](/pricing).
+L'honoraire est de 20 % du salaire annuel et se paie à l'embauche, jamais avant : [nos honoraires](/pricing).
 
 ## Pour aller plus loin
 

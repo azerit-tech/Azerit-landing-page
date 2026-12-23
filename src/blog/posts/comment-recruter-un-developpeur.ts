@@ -120,7 +120,7 @@ Done properly, it takes time. Expect 15 to 30 minutes per good candidate between
 
 Twenty won't always be enough. This autumn, on six roles for experienced engineers, we wrote to 1,141 people: 215 replied and 53 took a call, one call for every 22 people contacted.
 
-If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a recruiting firm makes sense. [Azerit](/) does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, set on the first call, and nothing is due before the hire is signed.
+If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a recruiting firm makes sense. [Azerit](/) does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, 20% of the annual salary, and nothing is due before the hire is signed.
 
 ## Frequently asked questions
 
@@ -231,7 +231,7 @@ Bien fait, c'est long. Comptez 15 à 30 minutes par bon candidat entre la recher
 
 Vingt ne suffiront pas toujours. Cet automne, sur six postes d'ingénieurs expérimentés, nous avons écrit à 1 141 personnes : 215 ont répondu et 53 ont pris un appel, soit un appel pour 22 personnes contactées.
 
-Si vous avez ce temps et quelqu'un dans l'équipe qui sait lire du code, faites-le vous-même : vous saurez vite quelles recherches marchent pour votre stack. Sinon, c'est le moment de passer par un [cabinet de recrutement de développeurs](/cabinet-recrutement-developpeur). [Azerit](/) fait exactement ce travail : on trouve sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, on lit leur code, on les contacte et on vous présente celui qui correspond. Les honoraires sont au succès, fixés au premier appel, et rien n'est dû avant la signature.
+Si vous avez ce temps et quelqu'un dans l'équipe qui sait lire du code, faites-le vous-même : vous saurez vite quelles recherches marchent pour votre stack. Sinon, c'est le moment de passer par un [cabinet de recrutement de développeurs](/cabinet-recrutement-developpeur). [Azerit](/) fait exactement ce travail : on trouve sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, on lit leur code, on les contacte et on vous présente celui qui correspond. Les honoraires sont au succès, 20 % du salaire annuel, et rien n'est dû avant la signature.
 
 ## Questions fréquentes
 

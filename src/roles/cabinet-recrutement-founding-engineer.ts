@@ -79,7 +79,7 @@ Combien de mois de trésorerie, combien de parts et sous quelle forme, qui déci
 3. **Une conversation.** Nous leur parlons de leur produit, puis du vôtre, risques compris.
 4. **Votre rencontre.** Il sait où vous en êtes, et il a envie d'essayer.
 
-Rien à payer pour lancer la recherche. L'honoraire est fixé au premier appel et dû à l'embauche : [nos honoraires](/pricing).
+Rien à payer pour lancer la recherche. L'honoraire est de 20 % du salaire annuel, dû à l'embauche : [nos honoraires](/pricing).
 
 ## Pour aller plus loin
 

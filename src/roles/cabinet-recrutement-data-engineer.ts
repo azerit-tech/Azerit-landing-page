@@ -110,7 +110,7 @@ Vous signez un CDI avec l'ingénieur, à Paris ou autour. Un honoraire à l'emba
     ],
     [
       "Que payons-nous si la recherche n'aboutit pas ?",
-      "Rien. L'honoraire est fixé avec vous au premier appel, selon le poste, et facturé seulement à l'embauche. Il n'y a ni acompte pour démarrer, ni abonnement. Vous pouvez aussi continuer à chercher de votre côté pendant ce temps : nous ne demandons pas d'exclusivité.",
+      "Rien. L'honoraire, 20 % du salaire annuel, est facturé seulement à l'embauche. Il n'y a ni acompte pour démarrer, ni abonnement. Vous pouvez aussi continuer à chercher de votre côté pendant ce temps : nous ne demandons pas d'exclusivité.",
     ],
   ],
 };

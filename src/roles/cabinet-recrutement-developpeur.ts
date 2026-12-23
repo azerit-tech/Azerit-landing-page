@@ -108,7 +108,7 @@ Il faut donc écrire à environ 46 personnes bien choisies pour en présenter un
 3. **Les messages.** Chacun reçoit le sien, écrit à partir de ce qu'il a construit.
 4. **La rencontre.** Nous parlons d'abord à la personne. Vous la voyez quand elle connaît le poste et qu'elle a envie d'en discuter.
 
-Vous payez un honoraire quand vous embauchez, rien avant. Il est fixé au premier appel : [nos honoraires](/pricing).
+Vous payez un honoraire quand vous embauchez, rien avant. C'est 20 % du salaire annuel : [nos honoraires](/pricing).
 
 ## Pour aller plus loin
 
@@ -124,7 +124,7 @@ Vous payez un honoraire quand vous embauchez, rien avant. Il est fixé au premie
     ],
     [
       "Combien coûte un cabinet spécialisé en développeurs ?",
-      "Sur le marché, c'est le plus souvent un pourcentage du brut annuel de la personne, dû à l'embauche. Chez nous, l'honoraire est fixé au premier appel, selon le poste, et facturé quand vous embauchez. Il n'y a ni acompte ni abonnement. Si vous n'embauchez personne, vous ne payez rien.",
+      "Sur le marché, c'est le plus souvent un pourcentage du brut annuel de la personne, dû à l'embauche. Chez nous, c'est 20 % du fixe, dont la moitié à la fin de la période d'essai, si la personne est encore là. Il n'y a ni acompte ni abonnement. Si vous n'embauchez personne, vous ne payez rien.",
     ],
     [
       "Combien de temps faut-il prévoir ?",
