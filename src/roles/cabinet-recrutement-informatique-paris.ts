@@ -35,13 +35,13 @@ Vous hésitez entre deux lignes ? Racontez-nous le problème. Le métier se choi
 
 | Métier | Niveau non précisé | Senior |
 |---|---|---|
-| Full-stack | 50 à 60 k€ | 61 à 75 k€ |
-| Backend | 52 à 60 k€ | 62 à 75 k€ |
-| DevOps, SRE, cloud | 51 à 66 k€ | 70 à 95 k€ |
-| Ingénieur IA | 50 à 70 k€ | 70 à 80 k€ |
-| Data engineer | 50 à 59 k€ | 65 à 75 k€ |
+| Full-stack | 50 à 60 k€ | 60 à 75 k€ |
+| Backend | trop peu d'offres | 64 à 75 k€ |
+| DevOps, SRE, cloud | 51 à 66 k€ | 70 à 97 k€ |
+| Ingénieur IA | 50 à 73 k€ | 70 à 83 k€ |
+| Data engineer | 50 à 60 k€ | 63 à 83 k€ |
 
-C'est le fixe brut annuel que les employeurs affichent : des fourchettes médianes, tirées de 501 offres lues fin 2026. Les leads, les technos et le net par mois sont dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
+C'est le fixe brut annuel que les employeurs affichent : des fourchettes médianes, tirées de 449 offres lues fin 2026. Les leads, les technos et le net par mois sont dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
 
 Pour la sécurité et les systèmes, trop peu d'offres montrent un montant. Michael Page donne, en région parisienne, 45 à 75 k€ pour un ingénieur cybersécurité et 36 à 55 k€ pour un administrateur systèmes et réseaux.
 

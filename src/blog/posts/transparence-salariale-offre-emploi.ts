@@ -86,9 +86,9 @@ When there is a range, its two ends are €15k apart, at the median. Half of the
 :: Width of the ranges shown, share of postings
 :: €10k or less | 43
 :: €10k to €20k | 30
-:: Over €20k | 27
+:: Over €20k | 28
 
-That is 456 postings from 224 employers. The bill sets no maximum width. But a range from €50k to €90k tells the reader nothing, except that you haven't decided on the level.
+That is 425 postings from 211 employers. The bill sets no maximum width. But a range from €50k to €90k tells the reader nothing, except that you haven't decided on the level.
 
 ## Preparing your next posting
 
@@ -108,7 +108,7 @@ The rest of the method is in [how to hire a developer](/blog/comment-recruter-un
 - **The law.** Read in the bill as tabled, on December 23, 2026. We are recruiters, not lawyers: for your own case, ask your counsel.
 - **The figures.** 3,486 tech postings published by 1,132 employers in the Paris region, seen online between October 4 and December 22, 2026. Internships, fixed-term contracts, freelance work, recruitment agencies and IT services firms are left out.
 - **The 19%.** Our automatic reading finds a salary in 15% of postings. We opened 376 pages at random to measure what it misses, hence 19%.
-- **Range width.** Of the 501 postings whose salary we recorded, 45 give a single amount and are not counted here. With each employer capped at two postings, the median width is €12k.
+- **Range width.** Of the 449 postings whose salary we recorded, 24 give a single amount and are not counted here. With each employer capped at two postings, the median width is €12k.
 `,
   },
   fr: {
@@ -163,9 +163,9 @@ Quand il y a une fourchette, 15 k€ séparent le bas du haut, en médiane. La m
 :: Largeur des fourchettes affichées, en part des offres
 :: 10 k€ ou moins | 43
 :: De 10 à 20 k€ | 30
-:: Plus de 20 k€ | 27
+:: Plus de 20 k€ | 28
 
-Cela fait 456 offres de 224 employeurs. Le projet de loi ne fixe pas de largeur maximale. Mais une fourchette de 50 à 90 k€ n'apprend rien à celui qui la lit, sinon que vous n'avez pas choisi le niveau.
+Cela fait 425 offres de 211 employeurs. Le projet de loi ne fixe pas de largeur maximale. Mais une fourchette de 50 à 90 k€ n'apprend rien à celui qui la lit, sinon que vous n'avez pas choisi le niveau.
 
 ## Préparer votre prochaine offre
 
@@ -185,7 +185,7 @@ La suite de la méthode est dans [comment recruter un développeur](/blog/commen
 - **La loi.** Lue dans le projet de loi tel que déposé, le 23 décembre 2026. Nous sommes recruteurs, pas avocats : pour votre cas, voyez votre conseil.
 - **Les chiffres.** 3 486 offres tech publiées par 1 132 employeurs en Île-de-France, vues en ligne entre le 4 octobre et le 22 décembre 2026. Stages, CDD, freelance, cabinets de recrutement et ESN sont exclus.
 - **Les 19 %.** Notre lecture automatique trouve un salaire dans 15 % des offres. Nous avons ouvert 376 pages au hasard pour mesurer ce qu'elle rate, d'où 19 %.
-- **Largeur des fourchettes.** Sur les 501 offres dont nous avons relevé le salaire, 45 donnent un montant unique et ne comptent pas ici. En limitant chaque employeur à deux offres, la largeur médiane est de 12 k€.
+- **Largeur des fourchettes.** Sur les 449 offres dont nous avons relevé le salaire, 24 donnent un montant unique et ne comptent pas ici. En limitant chaque employeur à deux offres, la largeur médiane est de 12 k€.
 `,
   },
 };

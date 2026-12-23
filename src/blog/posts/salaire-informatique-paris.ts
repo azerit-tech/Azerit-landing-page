@@ -2,8 +2,10 @@ import type { Post } from "../posts";
 
 // Our own reading of the salaries shown in the tech postings of direct
 // employers in Île-de-France, Oct 4 to Dec 22, 2026 (company_jobs, app-azerit;
-// same postings as offres-emploi-tech-ile-de-france): 501 postings, 248
-// employers. Medians of the low and high ends; no cell under 10 postings. No
+// same postings as offres-emploi-tech-ile-de-france): 449 postings, 225
+// employers, each one reread by hand (501 before: 20 duplicates, 7 amounts
+// taken from a neighbouring posting, 25 fixed-term, non-tech or abroad left
+// out, 16 amounts corrected). Medians of the low and high ends; no cell under 10 postings. No
 // employer is named. Net pay: the Urssaf simulator, private-sector "cadre".
 const post: Post = {
   slug: "salaire-informatique-paris",
@@ -11,10 +13,10 @@ const post: Post = {
   author: "Jacques Mougeot",
   category: "hiring-signals",
   cover: {
-    figure: { en: "€63k to €75k", fr: "63 à 75 k€" },
+    figure: { en: "€63k to €80k", fr: "63 à 80 k€" },
     caption: {
-      en: "median range shown for a senior tech job in the Paris region (Azerit, 501 postings, late 2026)",
-      fr: "fourchette médiane affichée pour un poste tech senior en Île-de-France (Azerit, 501 offres, fin 2026)",
+      en: "median range shown for a senior tech job in the Paris region (Azerit, 449 postings, late 2026)",
+      fr: "fourchette médiane affichée pour un poste tech senior en Île-de-France (Azerit, 449 offres, fin 2026)",
     },
   },
   sources: [
@@ -37,9 +39,9 @@ const post: Post = {
   en: {
     title: "Tech salaries in Paris in 2027: the pay table by role",
     description:
-      "Developer, DevOps, data, AI, security: the salaries employers show in the Paris region, from 501 job postings, by role and level, gross and net.",
+      "Developer, DevOps, data, AI, security: the salaries employers show in the Paris region, from 449 job postings, by role and level, gross and net.",
     body: `
-In the Paris region, a tech job posting usually shows €50k to €60k gross a year when it states no level, €63k to €75k for a senior and €70k to €86k for a lead. These figures come from 501 postings by 248 employers, seen online between October and December 2026: the salaries that 2027 starts with.
+In the Paris region, a tech job posting usually shows €50k to €60k gross a year when it states no level, €63k to €80k for a senior and €70k to €88k for a lead. These figures come from 449 postings by 225 employers, seen online between October and December 2026: the salaries that 2027 starts with.
 
 ## The pay table by role
 
@@ -47,16 +49,16 @@ Fixed gross annual pay, in thousands of euros:
 
 | Role | No level | Senior | Lead |
 |---|---|---|---|
-| Full-stack developer | 50 to 60 | 61 to 75 | 75 to 90 |
-| Backend developer | 52 to 60 | 62 to 75 | 70 to 93 |
-| DevOps, SRE, cloud | 51 to 66 | 70 to 95 | 75 to 90 |
-| AI engineer | 50 to 70 | 70 to 80 | 75 to 88 |
-| Data engineer | 50 to 59 | 65 to 75 | too few |
-| All | 50 to 60 | 63 to 75 | 70 to 86 |
+| Full-stack developer | 50 to 60 | 60 to 75 | 73 to 88 |
+| Backend developer | too few | 64 to 75 | 70 to 93 |
+| DevOps, SRE, cloud | 51 to 66 | 70 to 97 | 78 to 90 |
+| AI engineer | 50 to 73 | 70 to 83 | 75 to 88 |
+| Data engineer | 50 to 60 | 63 to 83 | too few |
+| All | 50 to 60 | 63 to 80 | 70 to 88 |
 
-Each range runs from the median of the low ends to the median of the high ends: half of the postings start lower, half start higher. The level is the one in the job title: "senior" includes "experienced", and "lead" includes "staff" and "manager". The table counts 82 full-stack postings, 38 backend, 56 DevOps, 79 in AI and 35 for data engineers.
+Each range runs from the median of the low ends to the median of the high ends: half of the postings start lower, half start higher. The level is the one in the job title: "senior" includes "experienced", and "lead" includes "staff" and "manager". The table counts 77 full-stack postings, 35 backend, 53 DevOps, 70 in AI and 29 for data engineers.
 
-No cell rests on fewer than 10 postings, but some come close: with 21 senior and 11 lead DevOps postings, the gap between those two means little.
+The bottom row is the reliable one: other postings would move most of its figures by €5k at most. No cell rests on fewer than 10 postings, but some come close, such as lead DevOps (10) and lead backend (10): those can move by €10k or more. Read them as orders of magnitude.
 
 For forward deployed engineers, who install an AI product at the customer's, too few postings give an amount to fill a row: [here is what we found](/blog/forward-deployed-engineer).
 
@@ -102,25 +104,25 @@ Developer postings only, all levels together:
 
 | Technology in the posting | Median range | Postings |
 |---|---|---|
-| Rust | €70k to €95k | 25 |
-| TypeScript | €62k to €78k | 122 |
-| Python | €60k to €80k | 78 |
-| React | €60k to €75k | 107 |
-| Angular | €55k to €70k | 25 |
-| Java | €54k to €70k | 41 |
-| C++ | €54k to €68k | 20 |
+| Rust | €70k to €95k | 23 |
+| TypeScript | €62k to €75k | 113 |
+| Python | €60k to €80k | 67 |
+| React | €60k to €80k | 98 |
+| C++ | €55k to €71k | 17 |
+| Java | €55k to €70k | 40 |
+| Angular | €55k to €65k | 23 |
 
-The language doesn't explain everything. The Rust postings come from 16 employers, and more than half of them ask for a senior or a lead.
+The language doesn't explain everything. The Rust postings come from 15 employers, and more than half of them ask for a senior or a lead.
 
 ## Large companies show lower pay
 
-Above 1,000 employees, a posting with no stated level shows €45k to €55k (39 postings), against €50k to €63k below (166 postings).
+Above 1,000 employees, a posting with no stated level shows €47k to €55k (26 postings), against €50k to €63k below (153 postings).
 
 Handle this one with care. Only 7% of large companies' tech postings show a salary, and fixed pay says nothing about bonuses or profit sharing.
 
 ## If you are hiring
 
-- **Place yourself in the table before you search.** Half of the senior full-stack postings start at €61k or more. At €55k, you are looking for someone else.
+- **Place yourself in the table before you search.** Half of the senior full-stack postings start at €60k or more. At €55k, you are looking for someone else.
 - **Below the range? Change the level first.** Someone with less experience whose code is already good exists: [juniors only have their code](/blog/juniors-only-have-their-code) to show for it.
 - **Write the range in the posting and in the first message.** Four postings in five leave it out, and [the law may soon require it](/blog/transparence-salariale-offre-emploi).
 
@@ -129,18 +131,18 @@ The next steps are in [how to hire a developer](/blog/comment-recruter-un-develo
 ## Method and limits
 
 - **Source.** The postings published by employers themselves in the Paris region, seen online between October 4 and December 22, 2026. Internships, apprenticeships, fixed-term contracts, freelance work, recruitment agencies and IT services firms are left out. The same job at the same employer counts once.
-- **Salary.** Read in the posting's salary field or in its text, in euros, fixed gross annual pay when the posting says so.
+- **Salary.** Read in the posting's salary field or in its text, in euros, fixed gross annual pay when the posting says so. We then reread the postings one by one to remove duplicates and correct misread amounts.
 - **Who shows a salary.** Mostly companies under 1,000 employees. These figures describe what is shown, not the whole market.
-- **Weight of large recruiters.** With each employer capped at two postings, the overall ranges by level move by about €3k at most.
+- **Weight of large recruiters.** With each employer capped at two postings, the overall ranges by level move by €5k at most.
 - **Overlaps.** A posting for a full-stack developer working on AI counts in both rows.
 `,
   },
   fr: {
     title: "Salaire informatique à Paris en 2027 : la grille par métier",
     description:
-      "Développeur, DevOps, data, IA, cybersécurité : les salaires affichés en Île-de-France dans 501 offres d'employeurs, par métier et par niveau, en brut et en net.",
+      "Développeur, DevOps, data, IA, cybersécurité : les salaires affichés en Île-de-France dans 449 offres d'employeurs, par métier et par niveau, en brut et en net.",
     body: `
-À Paris et en Île-de-France, une offre d'emploi tech affiche en général 50 à 60 k€ brut par an quand elle ne précise pas de niveau, 63 à 75 k€ pour un senior et 70 à 86 k€ pour un lead. Ces chiffres viennent de 501 offres de 248 employeurs, vues en ligne entre octobre et décembre 2026 : les salaires avec lesquels commence 2027.
+À Paris et en Île-de-France, une offre d'emploi tech affiche en général 50 à 60 k€ brut par an quand elle ne précise pas de niveau, 63 à 80 k€ pour un senior et 70 à 88 k€ pour un lead. Ces chiffres viennent de 449 offres de 225 employeurs, vues en ligne entre octobre et décembre 2026 : les salaires avec lesquels commence 2027.
 
 ## La grille des salaires par métier
 
@@ -148,16 +150,16 @@ En fixe brut annuel, en milliers d'euros :
 
 | Métier | Sans niveau | Senior | Lead |
 |---|---|---|---|
-| Développeur full-stack | 50 à 60 | 61 à 75 | 75 à 90 |
-| Développeur backend | 52 à 60 | 62 à 75 | 70 à 93 |
-| DevOps, SRE, cloud | 51 à 66 | 70 à 95 | 75 à 90 |
-| Ingénieur IA | 50 à 70 | 70 à 80 | 75 à 88 |
-| Data engineer | 50 à 59 | 65 à 75 | trop peu |
-| Ensemble | 50 à 60 | 63 à 75 | 70 à 86 |
+| Développeur full-stack | 50 à 60 | 60 à 75 | 73 à 88 |
+| Développeur backend | trop peu | 64 à 75 | 70 à 93 |
+| DevOps, SRE, cloud | 51 à 66 | 70 à 97 | 78 à 90 |
+| Ingénieur IA | 50 à 73 | 70 à 83 | 75 à 88 |
+| Data engineer | 50 à 60 | 63 à 83 | trop peu |
+| Ensemble | 50 à 60 | 63 à 80 | 70 à 88 |
 
-Chaque fourchette va de la médiane des bas à la médiane des hauts : la moitié des offres commencent plus bas, l'autre moitié plus haut. Le niveau est celui de l'intitulé : « senior » comprend « confirmé », et « lead » comprend « staff » et « manager ». La grille compte 82 offres de full-stack, 38 de backend, 56 de DevOps, 79 en IA et 35 de data engineer.
+Chaque fourchette va de la médiane des bas à la médiane des hauts : la moitié des offres commencent plus bas, l'autre moitié plus haut. Le niveau est celui de l'intitulé : « senior » comprend « confirmé », et « lead » comprend « staff » et « manager ». La grille compte 77 offres de full-stack, 35 de backend, 53 de DevOps, 70 en IA et 29 de data engineer.
 
-Aucune case ne repose sur moins de 10 offres, mais certaines en sont proches : avec 21 offres de DevOps senior et 11 de lead, l'écart entre les deux ne veut pas dire grand-chose.
+La ligne « Ensemble » est la plus fiable : avec d'autres offres, la plupart de ses chiffres bougeraient de 5 k€ au plus. Aucune case ne repose sur moins de 10 offres, mais certaines en sont proches, comme le DevOps lead (10) ou le backend lead (10) : celles-là peuvent bouger de 10 k€ ou plus. Prenez-les comme des ordres de grandeur.
 
 Pour le forward deployed engineer, qui installe un produit d'IA chez le client, trop peu d'offres donnent un montant pour remplir une ligne : [voici ce que nous avons relevé](/blog/forward-deployed-engineer).
 
@@ -203,25 +205,25 @@ Offres de développeurs seulement, tous niveaux confondus :
 
 | Techno citée dans l'offre | Fourchette médiane | Offres |
 |---|---|---|
-| Rust | 70 à 95 k€ | 25 |
-| TypeScript | 62 à 78 k€ | 122 |
-| Python | 60 à 80 k€ | 78 |
-| React | 60 à 75 k€ | 107 |
-| Angular | 55 à 70 k€ | 25 |
-| Java | 54 à 70 k€ | 41 |
-| C++ | 54 à 68 k€ | 20 |
+| Rust | 70 à 95 k€ | 23 |
+| TypeScript | 62 à 75 k€ | 113 |
+| Python | 60 à 80 k€ | 67 |
+| React | 60 à 80 k€ | 98 |
+| C++ | 55 à 71 k€ | 17 |
+| Java | 55 à 70 k€ | 40 |
+| Angular | 55 à 65 k€ | 23 |
 
-Le langage n'explique pas tout. Les offres Rust viennent de 16 employeurs, et plus de la moitié demandent un senior ou un lead.
+Le langage n'explique pas tout. Les offres Rust viennent de 15 employeurs, et plus de la moitié demandent un senior ou un lead.
 
 ## Les grands groupes affichent moins
 
-Au-dessus de 1 000 salariés, une offre sans niveau précisé affiche 45 à 55 k€ (39 offres), contre 50 à 63 k€ en dessous (166 offres).
+Au-dessus de 1 000 salariés, une offre sans niveau précisé affiche 47 à 55 k€ (26 offres), contre 50 à 63 k€ en dessous (153 offres).
 
 À prendre avec prudence : seules 7 % des offres tech de ces groupes montrent un salaire, et le fixe ne dit rien des primes ni de l'intéressement.
 
 ## Si vous recrutez
 
-- **Placez-vous dans la grille avant de chercher.** La moitié des offres de full-stack senior commencent à 61 k€ ou plus. À 55 k€, vous cherchez quelqu'un d'autre.
+- **Placez-vous dans la grille avant de chercher.** La moitié des offres de full-stack senior commencent à 60 k€ ou plus. À 55 k€, vous cherchez quelqu'un d'autre.
 - **En dessous de la fourchette ? Changez d'abord le niveau.** Quelqu'un de moins expérimenté dont le code est déjà bon, ça existe : [un junior n'a que son code](/blog/juniors-only-have-their-code) pour le montrer.
 - **Écrivez la fourchette dans l'offre et dans le premier message.** Quatre offres sur cinq ne la donnent pas, et [la loi pourrait bientôt l'imposer](/blog/transparence-salariale-offre-emploi).
 
@@ -230,9 +232,9 @@ La suite est dans [comment recruter un développeur](/blog/comment-recruter-un-d
 ## Méthode et limites
 
 - **Source.** Les offres publiées par les employeurs eux-mêmes en Île-de-France, vues en ligne entre le 4 octobre et le 22 décembre 2026. Stages, alternances, CDD, freelance, cabinets de recrutement et ESN sont exclus. Le même poste chez le même employeur compte une fois.
-- **Salaire.** Lu dans le champ salaire de l'offre ou dans son texte, en euros, en fixe brut annuel quand l'offre le précise.
+- **Salaire.** Lu dans le champ salaire de l'offre ou dans son texte, en euros, en fixe brut annuel quand l'offre le précise. Nous avons ensuite relu les offres une par une, pour retirer les doublons et corriger les montants mal lus.
 - **Qui affiche un salaire.** Surtout des entreprises de moins de 1 000 salariés. Ces chiffres décrivent ce qui est affiché, pas tout le marché.
-- **Poids des gros recruteurs.** En limitant chaque employeur à deux offres, les fourchettes générales par niveau bougent d'environ 3 k€ au plus.
+- **Poids des gros recruteurs.** En limitant chaque employeur à deux offres, les fourchettes générales par niveau bougent de 5 k€ au plus.
 - **Recoupements.** L'offre d'un développeur full-stack qui travaille sur l'IA compte dans les deux lignes.
 `,
   },

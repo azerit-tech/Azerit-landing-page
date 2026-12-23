@@ -61,10 +61,10 @@ Près d'une sur deux accepte donc moins de cinq ans, contre moins d'une sur troi
 | Niveau dans le titre de l'offre | Fourchette médiane, brut par an |
 |---|---|
 | Non précisé | 50 à 60 k€ |
-| Senior | 61 à 75 k€ |
-| Lead | 75 à 90 k€ |
+| Senior | 60 à 75 k€ |
+| Lead | 73 à 88 k€ |
 
-Tous niveaux réunis, la fourchette médiane va de 55 à 70 k€ brut par an ([comparez avec les autres métiers](/blog/salaire-informatique-paris)). Ces chiffres portent sur 322 offres de 235 employeurs, dont 82 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
+Tous niveaux réunis, la fourchette médiane va de 55 à 70 k€ brut par an ([comparez avec les autres métiers](/blog/salaire-informatique-paris)). Ces chiffres portent sur 322 offres de 235 employeurs, dont 77 offres avec salaire, tirées de [notre relevé de fin 2026](/blog/offres-emploi-tech-ile-de-france).
 
 ## Ce que demande une recherche
 

@@ -40,12 +40,12 @@ Trois points à régler avant de publier :
 
 ## Combien payer un ingénieur IA à Paris
 
-Tous niveaux confondus, la fourchette médiane va de 60 à 80 k€ brut par an, dans les 79 offres qui affichent un salaire. Par niveau, en milliers d'euros de fixe :
+Tous niveaux confondus, la fourchette médiane va de 64 à 80 k€ brut par an, sur 70 offres qui affichent un salaire. Par niveau, en milliers d'euros de fixe :
 
 | Niveau dans le titre | Ingénieur IA | Développeur backend |
 |---|---|---|
-| Non précisé | 50 à 70 | 52 à 60 |
-| Senior | 70 à 80 | 62 à 75 |
+| Non précisé | 50 à 73 | trop peu d'offres |
+| Senior | 70 à 83 | 64 à 75 |
 | Lead | 75 à 88 | 70 à 93 |
 
 La moitié des offres senior commencent à 70 k€ ou plus. Avec un budget de développeur, visez quelqu'un de moins expérimenté qui a déjà mis une fonction d'IA en service. Pour le net par mois et les autres métiers : [notre grille des salaires](/blog/salaire-informatique-paris).

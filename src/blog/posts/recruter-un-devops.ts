@@ -183,10 +183,10 @@ Fixed gross annual pay shown by employers in the Paris region:
 | Level in the title | Median range |
 |---|---|
 | DevOps, SRE or cloud, no level | €51k to €66k |
-| Senior | €70k to €95k |
-| Lead | €75k to €90k |
+| Senior | €70k to €97k |
+| Lead | €78k to €90k |
 
-These ranges come from 56 postings that show a salary, 21 of them senior and 11 lead. That is too few to conclude that a lead earns less than a senior. [Tech salaries in Paris](/blog/salaire-informatique-paris) compares them with other jobs.
+These ranges come from 53 postings that show a salary, 19 of them senior and 10 lead. That is too few to conclude that a lead earns less than a senior. [Tech salaries in Paris](/blog/salaire-informatique-paris) compares them with other jobs.
 
 If your list looks more like a systems and network administrator's, the budget is different: Michael Page puts that job between €36k and €55k in its 2027 grid, for the same region.
 
@@ -336,10 +336,10 @@ En fixe brut annuel, ce qu'affichent les employeurs d'Île-de-France :
 | Niveau dans le titre | Fourchette médiane |
 |---|---|
 | DevOps, SRE ou cloud, sans niveau | 51 à 66 k€ |
-| Senior | 70 à 95 k€ |
-| Lead | 75 à 90 k€ |
+| Senior | 70 à 97 k€ |
+| Lead | 78 à 90 k€ |
 
-Ces fourchettes viennent de 56 offres qui montrent un salaire, dont 21 de senior et 11 de lead. C'est trop peu pour conclure qu'un lead gagne moins qu'un senior. [Les salaires informatiques à Paris](/blog/salaire-informatique-paris) les comparent aux autres métiers.
+Ces fourchettes viennent de 53 offres qui montrent un salaire, dont 19 de senior et 10 de lead. C'est trop peu pour conclure qu'un lead gagne moins qu'un senior. [Les salaires informatiques à Paris](/blog/salaire-informatique-paris) les comparent aux autres métiers.
 
 Si votre liste ressemble plus à celle d'un administrateur systèmes et réseaux, le budget change : Michael Page situe ce poste entre 36 et 55 k€ dans sa grille 2027, pour la même région.
 

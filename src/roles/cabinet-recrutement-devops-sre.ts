@@ -46,15 +46,15 @@ L'astreinte est ce qui manque le plus souvent. Dites-la dès l'annonce. Sinon, l
 
 ## Combien gagne un DevOps à Paris ?
 
-Quand un salaire est affiché, la fourchette médiane va de 65 à 76 k€ brut par an, tous niveaux confondus. Le niveau change tout :
+Quand un salaire est affiché, la fourchette médiane va de 64 à 76 k€ brut par an, tous niveaux confondus. Le niveau change tout :
 
 | Niveau dans le titre | DevOps, SRE, cloud | Tous métiers tech |
 |---|---|---|
 | Sans niveau | 51 à 66 k€ | 50 à 60 k€ |
-| Senior | 70 à 95 k€ | 63 à 75 k€ |
-| Lead | 75 à 90 k€ | 70 à 86 k€ |
+| Senior | 70 à 97 k€ | 63 à 80 k€ |
+| Lead | 78 à 90 k€ | 70 à 88 k€ |
 
-Un DevOps senior se voit donc proposer plus qu'un senior moyen de la tech. Ces montants viennent de 56 offres DevOps, dont 21 de senior et 11 de lead : prenez-les comme des repères. La méthode est dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
+Un DevOps senior se voit donc proposer plus qu'un senior moyen de la tech. Ces montants viennent de 53 offres DevOps, dont 19 de senior et 10 de lead : prenez-les comme des repères. La méthode est dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
 
 ## Un métier qui laisse peu de traces publiques
 
@@ -100,7 +100,7 @@ Le contrat est un CDI, dans votre équipe, à Paris et en Île-de-France. L'hono
     ],
     [
       "Quel budget prévoir pour un DevOps senior à Paris ?",
-      "Entre 70 et 95 k€ brut par an : c'est la fourchette médiane affichée fin 2026 par les employeurs d'Île-de-France pour un DevOps ou un SRE senior. Ajoutez la compensation de l'astreinte, qui n'est pas toujours comprise. Si votre budget est nettement plus bas, visez plutôt quelqu'un de moins expérimenté.",
+      "Entre 70 et 97 k€ brut par an : c'est la fourchette médiane affichée fin 2026 par les employeurs d'Île-de-France pour un DevOps ou un SRE senior. Ajoutez la compensation de l'astreinte, qui n'est pas toujours comprise. Si votre budget est nettement plus bas, visez plutôt quelqu'un de moins expérimenté.",
     ],
     [
       "Combien de temps prend le recrutement d'un DevOps ?",

@@ -87,7 +87,7 @@ Only 8 of the 72 postings show an amount. One is for a manager; here are the oth
 | 50 to 249 people | €60k to €100k, bonus included |
 | 50 to 249 people | €70k to €98k, bonus included |
 
-Seven postings don't make a pay scale, and no large company is among them. For comparison, a senior AI engineer is offered [€70k to €80k](/blog/salaire-informatique-paris) in the same region.
+Seven postings don't make a pay scale, and no large company is among them. For comparison, a senior AI engineer is offered [€70k to €83k](/blog/salaire-informatique-paris) in the same region.
 
 ## Do you need one?
 
@@ -181,7 +181,7 @@ Seules 8 annonces sur 72 donnent un montant. L'une vise un manager ; voici les s
 | 50 à 249 salariés | 60 à 100\u00a0k€, variable compris |
 | 50 à 249 salariés | 70 à 98\u00a0k€, variable compris |
 
-Sept annonces ne font pas une grille, et aucune grande entreprise n'y figure. Pour comparer, un ingénieur IA senior se voit proposer [70 à 80 k€](/blog/salaire-informatique-paris) dans la même région.
+Sept annonces ne font pas une grille, et aucune grande entreprise n'y figure. Pour comparer, un ingénieur IA senior se voit proposer [70 à 83 k€](/blog/salaire-informatique-paris) dans la même région.
 
 ## Vous en faut-il un ?
 

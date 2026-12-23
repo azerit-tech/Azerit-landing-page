@@ -26,23 +26,23 @@ Voici ce que les employeurs affichent en Île-de-France, en fixe brut annuel, se
 
 | Profil | Niveau non précisé | Senior | Lead |
 |---|---|---|---|
-| Full-stack | 50 à 60 k€ | 61 à 75 k€ | 75 à 90 k€ |
-| Backend | 52 à 60 k€ | 62 à 75 k€ | 70 à 93 k€ |
-| Tous métiers tech | 50 à 60 k€ | 63 à 75 k€ | 70 à 86 k€ |
+| Full-stack | 50 à 60 k€ | 60 à 75 k€ | 73 à 88 k€ |
+| Backend | trop peu d'offres | 64 à 75 k€ | 70 à 93 k€ |
+| Tous métiers tech | 50 à 60 k€ | 63 à 80 k€ | 70 à 88 k€ |
 
 La techno joue aussi. Ici, tous niveaux confondus :
 
 | Techno citée dans l'offre | Fourchette médiane |
 |---|---|
 | Rust | 70 à 95 k€ |
-| TypeScript | 62 à 78 k€ |
+| TypeScript | 62 à 75 k€ |
 | Python | 60 à 80 k€ |
-| React | 60 à 75 k€ |
-| Angular | 55 à 70 k€ |
-| Java | 54 à 70 k€ |
-| C++ | 54 à 68 k€ |
+| React | 60 à 80 k€ |
+| C++ | 55 à 71 k€ |
+| Java | 55 à 70 k€ |
+| Angular | 55 à 65 k€ |
 
-Ces fourchettes sont des médianes, tirées de notre relevé de fin 2026 : 501 offres de 248 employeurs. Rust paraît très haut en partie parce que plus de la moitié de ses offres visent un senior ou un lead.
+Ces fourchettes sont des médianes, tirées de notre relevé de fin 2026 : 449 offres de 225 employeurs. Rust paraît très haut en partie parce que plus de la moitié de ses offres visent un senior ou un lead.
 
 Pour parler au candidat, traduisez en net : 60 k€ brut font environ 3 930 € par mois avant impôt, 70 k€ environ 4 600 €.
 

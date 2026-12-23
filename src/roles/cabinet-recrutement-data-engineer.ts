@@ -38,13 +38,13 @@ Dans une petite équipe, les deux premiers rôles reviennent souvent à la même
 
 ## Le salaire d'un data engineer à Paris
 
-35 de ces offres affichent un salaire. En fixe brut annuel, en milliers d'euros :
+Nous avons relevé le salaire de 29 de ces offres. En fixe brut annuel, en milliers d'euros :
 
 | Niveau dans le titre | Data engineer | Tous métiers tech |
 |---|---|---|
-| Non précisé | 50 à 59 | 50 à 60 |
-| Senior | 65 à 75 | 63 à 75 |
-| Lead | trop peu d'offres | 70 à 86 |
+| Non précisé | 50 à 60 | 50 à 60 |
+| Senior | 63 à 83 | 63 à 80 |
+| Lead | trop peu d'offres | 70 à 88 |
 
 Un data engineer se paie donc comme un développeur. Michael Page, qui le range avec le data scientist, donne 45 k€ en bas, 59 k€ en moyenne et 80 k€ en haut pour la région parisienne (grille 2027). Les autres métiers et la conversion en net : [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
 

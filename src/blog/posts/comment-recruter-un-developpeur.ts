@@ -46,9 +46,9 @@ Gross base salary, per year:
 | Level | Range | Where the figure comes from |
 |---|---|---|
 | Junior | €40k to €45k | Fed IT study, 2025 |
-| Level not stated | €50k to €60k | 120 employers' postings, late 2026 |
-| Senior | €61k to €75k | 84 postings |
-| Lead, staff, manager | €70k to €85k | 99 postings |
+| Level not stated | €50k to €60k | 100 employers' postings, late 2026 |
+| Senior | €60k to €75k | 77 postings |
+| Lead, staff, manager | €70k to €85k | 93 postings |
 
 The last three rows come from [our count of tech job postings in the Paris region](/blog/offres-emploi-tech-ile-de-france): the median of the low and high ends, among employers who show a salary. The detail by role and technology is in [tech salaries in Paris](/blog/salaire-informatique-paris). Two cases of their own: [what a data engineer earns](/blog/recruter-un-data-engineer) and [what a CTO earns](/blog/recruter-un-cto-startup).
 
@@ -157,9 +157,9 @@ En fixe brut annuel :
 | Niveau | Fourchette | D'où vient le chiffre |
 |---|---|---|
 | Junior | 40 à 45 k€ | Étude Fed IT, 2025 |
-| Niveau non précisé | 50 à 60 k€ | 120 offres d'employeurs, fin 2026 |
-| Senior | 61 à 75 k€ | 84 offres |
-| Lead, staff, manager | 70 à 85 k€ | 99 offres |
+| Niveau non précisé | 50 à 60 k€ | 100 offres d'employeurs, fin 2026 |
+| Senior | 60 à 75 k€ | 77 offres |
+| Lead, staff, manager | 70 à 85 k€ | 93 offres |
 
 Les trois dernières lignes viennent de [notre relevé des offres tech en Île-de-France](/blog/offres-emploi-tech-ile-de-france) : la médiane des bas et des hauts de fourchette, chez les employeurs qui affichent un salaire. Le détail par métier et par techno est dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris). Pour deux cas à part, voir [le salaire d'un data engineer](/blog/recruter-un-data-engineer) et [celui d'un CTO](/blog/recruter-un-cto-startup).
 

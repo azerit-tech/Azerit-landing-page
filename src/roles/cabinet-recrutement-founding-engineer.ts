@@ -36,7 +36,7 @@ L'anglais est la règle dans ces annonces : sur les 23 dont nous avons le texte,
 
 ## Salaire et parts : comment construire l'offre
 
-Nous ne publions pas de grille pour ce titre : 23 annonces lues, c'est trop peu pour une fourchette honnête. Partez plutôt de ce que la personne gagnerait ailleurs. Dans notre relevé, un full-stack senior se voit proposer 61 à 75 k€ brut par an, un lead 75 à 90 k€. Plus votre fixe descend sous ce niveau, plus la part doit peser.
+Nous ne publions pas de grille pour ce titre : 23 annonces lues, c'est trop peu pour une fourchette honnête. Partez plutôt de ce que la personne gagnerait ailleurs. Dans notre relevé, un full-stack senior se voit proposer 60 à 75 k€ brut par an, un lead 73 à 88 k€. Plus votre fixe descend sous ce niveau, plus la part doit peser.
 
 En France, cette part prend souvent la forme de BSPCE : des bons qui permettent d'acheter des actions plus tard, au prix décidé quand vous les donnez. Selon Bpifrance Création, seules les sociétés par actions de moins de quinze ans peuvent en émettre, sous d'autres conditions encore. Une SAS le peut, une SARL non.
 

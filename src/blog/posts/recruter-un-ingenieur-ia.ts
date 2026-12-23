@@ -2,7 +2,7 @@ import type { Post } from "../posts";
 
 // The figures: our own reading of the AI and machine learning postings from
 // direct employers in Île-de-France, Oct 4 to Dec 22, 2026 (596 postings with
-// a full text, 311 employers, 79 with a salary), the same set as the role page
+// a full text, 311 employers, 70 kept for the salary), the same set as the role page
 // (src/roles/cabinet-recrutement-ingenieur-ia.ts), where the bars are. The pay
 // by level comes from salaire-informatique-paris; the 46 people contacted for
 // one presented, from recruter-un-developpeur-senior. No client or candidate
@@ -113,7 +113,7 @@ Replace the brackets, and delete what doesn't apply.
 Three details that matter:
 
 - **Years.** 232 postings give a number, and the median is 5. Say five years of what. Of software development, that is clear. Of LLMs in a product, almost nobody has them: ChatGPT came out on November 30, 2022.
-- **Salary.** Only 79 postings out of 596 show it. Showing yours sets you apart.
+- **Salary.** Fewer than 80 postings out of 596 show it. Showing yours sets you apart.
 - **Language.** More than half of the postings are written in English (56%). A team that speaks French is better off posting in French, with a line on the English it expects.
 
 ## Where to find an AI engineer
@@ -168,11 +168,11 @@ Fixed gross pay per year, in thousands of euros, from the postings that show it:
 
 | Level in the title | AI engineer | Full-stack developer |
 |---|---|---|
-| None given | 50 to 70 | 50 to 60 |
-| Senior | 70 to 80 | 61 to 75 |
-| Lead | 75 to 88 | 75 to 90 |
+| None given | 50 to 73 | 50 to 60 |
+| Senior | 70 to 83 | 60 to 75 |
+| Lead | 75 to 88 | 73 to 88 |
 
-These are the median low and median high of 79 AI postings and 82 full-stack ones. The gap shows mostly at senior level; for a lead, it is gone. Other roles and monthly take-home pay are in [tech salaries in Paris](/blog/salaire-informatique-paris).
+These are the median low and median high of 70 AI postings and 77 full-stack ones. The gap shows mostly at senior level; for a lead, it is almost gone. Other roles and monthly take-home pay are in [tech salaries in Paris](/blog/salaire-informatique-paris).
 
 For a machine learning engineer in the Paris region, Michael Page's 2027 grid gives €45k at the low end, €65k on average and €90k at the top.
 
@@ -270,7 +270,7 @@ Remplacez les crochets, et supprimez ce qui ne vous concerne pas.
 Trois détails qui comptent :
 
 - **Les années.** 232 offres en donnent un nombre, 5 en médiane. Dites cinq ans de quoi. De développement, c'est clair. De LLM dans un produit, presque personne ne les a : ChatGPT est sorti le 30 novembre 2022.
-- **Le salaire.** 79 offres seulement sur 596 l'affichent. Montrer le vôtre vous distingue.
+- **Le salaire.** Moins de 80 offres sur 596 l'affichent. Montrer le vôtre vous distingue.
 - **La langue.** Plus d'une offre sur deux est écrite en anglais (56 %). Une équipe qui parle français gagne à publier en français, avec une ligne sur l'anglais attendu.
 
 ## Où trouver un ingénieur IA
@@ -325,11 +325,11 @@ En fixe brut annuel, en milliers d'euros, dans les offres qui l'affichent :
 
 | Niveau dans le titre | Ingénieur IA | Développeur full-stack |
 |---|---|---|
-| Non précisé | 50 à 70 | 50 à 60 |
-| Senior | 70 à 80 | 61 à 75 |
-| Lead | 75 à 88 | 75 à 90 |
+| Non précisé | 50 à 73 | 50 à 60 |
+| Senior | 70 à 83 | 60 à 75 |
+| Lead | 75 à 88 | 73 à 88 |
 
-Chaque fourchette va de la médiane des minimums à celle des maximums, sur 79 offres en IA et 82 de full-stack. L'écart se voit surtout chez les seniors ; pour un lead, il a disparu. Pour les autres métiers, et pour convertir en net : [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
+Chaque fourchette va de la médiane des minimums à celle des maximums, sur 70 offres en IA et 77 de full-stack. L'écart se voit surtout chez les seniors ; pour un lead, il a presque disparu. Pour les autres métiers, et pour convertir en net : [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
 
 Pour un ingénieur machine learning en région parisienne, la grille 2027 de Michael Page donne 45 k€ en bas, 65 k€ en moyenne et 90 k€ en haut.
 
