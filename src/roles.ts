@@ -19,7 +19,7 @@ import chefDeProjetErp from "./roles/cabinet-recrutement-chef-de-projet-erp";
 // recruited for (Azerit's base, Dec 2026), after the one that leads to them
 // all and the one on how we read code. A figure is from our own searches,
 // from the offers study on the blog, cut by role, or from a source named next
-// to it; as on the home, never a price or a delay of ours. `body` is written like a post
+// to it; the price is the site's (src/fees.ts), never a delay of ours. `body` is written like a post
 // (src/blog/Prose.tsx); the questions are plain text, on the page and in its
 // FAQPage data (scripts/prerender.mjs). One file per role under roles/.
 export type Role = {

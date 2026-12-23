@@ -81,7 +81,7 @@ Nous les posons avant de vous présenter quelqu'un. Reposez-les : la réponse do
 3. **Nous écrivons à chacun.** Le message parle du produit sur lequel il a travaillé, pas d'un « poste passionnant ».
 4. **Vous le rencontrez.** Il connaît déjà la carte, le lieu et les jours de présence.
 
-La personne est embauchée en CDI, chez vous. Notre honoraire n'est dû qu'à ce moment-là : [comment il est fixé](/pricing).
+La personne est embauchée en CDI, chez vous. Notre honoraire n'est dû qu'à ce moment-là : [nos honoraires](/pricing).
 
 ## Pour aller plus loin
 

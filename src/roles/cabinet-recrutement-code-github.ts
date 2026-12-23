@@ -6,7 +6,7 @@ import type { Role } from "../roles";
 const role: Role = {
   slug: "cabinet-recrutement-code-github",
   title: "Cabinet de recrutement qui lit le code GitHub · Azerit",
-  desc: "Comment nous jugeons un développeur sur son code GitHub avant de vous le présenter : ce que nous lisons, ce que nous ignorons, et comment faire sans code public.",
+  desc: "Comment nous jugeons un développeur sur son code GitHub avant de vous le présenter : ce que nous lisons, ce que nous ignorons et comment faire sans code public.",
   h1: ["Un cabinet de recrutement qui ", "lit le code", "."],
   lede: "Un CV dit où quelqu'un a travaillé. Son code public montre ce qu'il a fait. Nous sommes ingénieurs : nous regardons les deux, et nous vous l'expliquons sans jargon.",
   body: `

@@ -38,7 +38,7 @@ Trois points à régler avant de publier :
 - **L'anglais.** 56 % des annonces sont écrites en anglais, deux fois plus que pour un développeur full-stack. Décidez si votre équipe travaille vraiment dans cette langue. Sinon, vous perdez de bons candidats pour rien.
 - **Le télétravail.** Deux jours par semaine, le plus souvent : 53 offres sur les 87 qui donnent un nombre. Le tout à distance reste rare, 9 offres sur les 204 dont le rythme est lisible.
 
-## Combien payer un ingénieur IA à Paris
+## Combien payer un ingénieur IA à Paris ?
 
 Tous niveaux confondus, la fourchette médiane va de 64 à 80 k€ brut par an, sur 70 offres qui affichent un salaire. Par niveau, en milliers d'euros de fixe :
 

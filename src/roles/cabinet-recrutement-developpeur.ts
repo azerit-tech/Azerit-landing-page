@@ -14,7 +14,7 @@ const role: Role = {
 | Des fonctionnalités complètes, livrées vite | [Full-stack](/cabinet-recrutement-developpeur-full-stack) | Porté une fonctionnalité de la base de données à l'écran |
 | Un service qui tient la charge et ne perd rien | [Backend](/cabinet-recrutement-developpeur-backend) | Tenu un service et sa base de données en production |
 | Quelqu'un qui tranche et qui relit les autres | Lead dev | Choisi une architecture et relu une équipe, sans arrêter d'écrire du code |
-| Un premier ingénieur, quand rien n'existe | Founding engineer | Construit un produit presque seul |
+| Un premier ingénieur, quand rien n'existe | [Founding engineer](/cabinet-recrutement-founding-engineer) | Construit un produit presque seul |
 
 Vous hésitez entre deux lignes ? Regardez ce qui bloque votre équipe ce trimestre. Si les idées attendent d'être développées, prenez un full-stack. Si le produit ralentit ou tombe, un backend. Si trois développeurs attendent chaque jour une décision, un lead dev.
 
