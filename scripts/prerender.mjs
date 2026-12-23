@@ -83,13 +83,14 @@ const ROUTES = [
     lastmod: lastCommit(...SOURCES[path]),
   })),
   // the pages by role, in French only (src/roles.ts)
-  ...ROLES.map(({ slug, title, desc }) => ({
-    path: href("fr", `/${slug}`),
-    out: `fr/${slug}.html`,
-    title,
-    desc,
+  ...ROLES.map((role) => ({
+    path: href("fr", `/${role.slug}`),
+    out: `fr/${role.slug}.html`,
+    title: role.title,
+    desc: role.desc,
     lang: "fr",
-    lastmod: lastCommit("src/roles.ts"),
+    lastmod: lastCommit(`src/roles/${role.slug}.ts`),
+    role,
   })),
   // the blog, once per language. The front pages are directory indexes, not
   // blog.html: the posts live under blog/, and a blog.html next to a blog/
@@ -197,17 +198,28 @@ const siteGraph = (lang) => [
   },
 ];
 
-function pageGraph({ url, path, lang, title, desc, post, blog, lastmod }) {
+const faqPage = (items) => ({
+  "@type": "FAQPage",
+  mainEntity: items.map(({ q, a }) => ({
+    "@type": "Question",
+    name: q,
+    acceptedAnswer: { "@type": "Answer", text: a },
+  })),
+});
+
+function pageGraph({ url, path, lang, title, desc, post, blog, role, lastmod }) {
   const graph = siteGraph(lang);
   if (path === "/" || path === "/fr/") {
     // the home's questions, word for word (src/faq.tsx)
-    graph.push({
-      "@type": "FAQPage",
-      mainEntity: faqText(lang).map(({ q, a }) => ({
-        "@type": "Question",
-        name: q,
-        acceptedAnswer: { "@type": "Answer", text: a },
-      })),
+    graph.push(faqPage(faqText(lang)));
+  }
+  if (role) {
+    graph.push(faqPage(role.faq.map(([q, a]) => ({ q, a }))), {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}/fr/` },
+        { "@type": "ListItem", position: 2, name: role.h1.join(""), item: url },
+      ],
     });
   }
   if (blog) {

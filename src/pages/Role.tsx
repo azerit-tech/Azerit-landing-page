@@ -2,16 +2,17 @@ import { Link, useParams } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
 import { Hero } from "../components/Hero";
 import { PageEnd } from "../components/PageEnd";
+import { Seam } from "../components/Seam";
 import { DemoLink } from "../components/DemoLink";
-import { Prose } from "../blog/Prose";
+import { Prose, typo } from "../blog/Prose";
 import { NotFound } from "./NotFound";
 import { NOT_FOUND_TITLE, usePageTitle } from "../meta";
 import { href, useLang } from "../lang";
 import { ROLES } from "../roles";
 
 // A role's page (src/roles.ts), in French only: the home's stage with the
-// promise and the two ways in, the words in the blog's reading column, then
-// the home's page end.
+// promise and the two ways in, the words in the blog's reading column, the
+// role's questions in the home's tiles, then the home's page end.
 export function Role() {
   const { slug } = useParams();
   const lang = useLang();
@@ -48,7 +49,21 @@ export function Role() {
             <Prose source={role.body} lang={lang} />
           </div>
         </div>
-        <PageEnd lang={lang} />
+        <Seam />
+        <section className="band">
+          <div className="container sell">
+            <h2>Questions fréquentes</h2>
+            <ul className="sell-grid sell-faq">
+              {role.faq.map(([q, a]) => (
+                <li key={q} className="bento-tile bento-why">
+                  <h3>{typo(q)}</h3>
+                  <p>{typo(a)}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+        <PageEnd lang={lang} seam={false} />
       </main>
       <Footer lang={lang} />
     </>
