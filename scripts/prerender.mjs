@@ -160,8 +160,8 @@ const SITE_DESC = {
   fr: "Azerit recrute vos ingénieurs logiciels à Paris et en Île-de-France. Nous cherchons sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, lisons leur code et vous présentons celui qui correspond. Honoraires au succès.",
 };
 const OFFER_DESC = {
-  en: "One fee per engineer hired, quoted on the role. No hire, no fee.",
-  fr: "Un honoraire par ingénieur embauché, fixé au premier appel selon le poste. Sans embauche, rien à payer.",
+  en: "20% of the gross annual salary, half of it at the end of the trial period. No hire, no fee.",
+  fr: "20 % du salaire brut annuel, dont la moitié à la fin de la période d'essai. Sans embauche, rien à payer.",
 };
 
 // on every page: who publishes the site, and what the product is
@@ -203,7 +203,7 @@ const siteGraph = (lang) => [
       { "@type": "City", name: "Paris" },
       { "@type": "AdministrativeArea", name: "Île-de-France" },
     ],
-    // a fee per hire, set on the first call: no fixed price to publish
+    // a share of the salary: no fixed price to publish
     offers: {
       "@type": "Offer",
       priceCurrency: "EUR",
@@ -435,7 +435,7 @@ console.log(`Sitemap with ${urls.length} URLs in dist/sitemap.xml`);
 const llmsPage = (path, title, desc) => `- [${title}](${SITE_URL}${path}): ${desc}`;
 const llms = `# Azerit
 
-> Azerit is a recruiting service for software engineers. Tell it the role you're hiring for; it searches GitHub for the developers who have already built what you need, reads their code (commits, pull requests, reviews), contacts them about their own work, and sends you the one who fits and wants to talk, with skills proven by their work. Built by two engineers from Centrale, Paris. One fee per engineer hired, quoted on the role: no hire, no fee, nothing to start a search.
+> Azerit is a recruiting service for software engineers. Tell it the role you're hiring for; it searches GitHub for the developers who have already built what you need, reads their code (commits, pull requests, reviews), contacts them about their own work, and sends you the one who fits and wants to talk, with skills proven by their work. Built by two engineers from Centrale, Paris. The fee is 20% of the gross annual salary (fixed pay), half when the person starts and half at the end of the trial period if they are still there: no hire, no fee, nothing to start a search.
 
 Azerit does not rank CVs or keywords: it starts from public code. Every match comes with the projects and contributions behind it. Azerit does the outreach itself: candidates are contacted through the professional email they publish, with one personal message about their own work, which is why reply rates are around 30% instead of the 1 to 3% of LinkedIn InMails. The client meets the engineer who answered.
 
