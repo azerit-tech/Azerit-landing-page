@@ -3,8 +3,8 @@ import type { Post } from "../posts";
 // The figures: our own reading of the postings titled "forward deployed" in
 // Île-de-France, Oct 4 to Dec 22, 2026 (company_jobs, app-azerit): 72 from
 // direct employers, 62 of them with a full text, each read for travel, years,
-// languages, equity and salary. No employer is named. Google Trends: France,
-// 12 months, read on Dec 23, 2026.
+// languages, equity and salary. No employer is named. The search
+// trend: Google Trends, France, 12 months, read on Dec 23, 2026.
 const post: Post = {
   slug: "forward-deployed-engineer",
   date: "2026-12-23",
@@ -28,11 +28,6 @@ const post: Post = {
       en: "First Round Review, So You Want to Hire a Forward Deployed Engineer (Feb 2026)",
       fr: "First Round Review, So You Want to Hire a Forward Deployed Engineer (février 2026, en anglais)",
     },
-    {
-      url: "https://trends.google.com/trends/explore?geo=FR&q=forward%20deployed%20engineer,tech%20lead",
-      en: "Google Trends, France, past 12 months (read on Dec 23, 2026)",
-      fr: "Google Trends, France, 12 derniers mois (consulté le 23 décembre 2026)",
-    },
   ],
   en: {
     title: "Forward deployed engineer in France: the job, the pay, how to hire",
@@ -49,13 +44,13 @@ A forward deployed engineer, or FDE, is a software engineer who works with the c
 - **Put it into production,** then check that people use it.
 - **Bring back what they learned** to the product team.
 
-The role comes from Palantir, which until 2016 had [more FDEs than other software engineers](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers). What sets it apart from a consultant or a sales engineer is that an FDE [writes and debugs production code](https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/).
+The role comes from Palantir, which until 2016 had more FDEs than other software engineers. What sets it apart from a consultant or a sales engineer is that an FDE writes and debugs production code.
 
 ## Why is everyone hiring them?
 
-Because of AI. A demo takes an afternoon; making it work on a large company's data takes weeks on site. Most companies hiring FDEs [sell an AI product](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers), and the same source counts four times as many postings as a year ago.
+Because of AI. A demo takes an afternoon; making it work on a large company's data takes weeks on site. Most companies hiring FDEs sell an AI product, and The Pragmatic Engineer counts four times as many postings as a year ago.
 
-In France, almost nobody searched for the term a year ago. Over the past three months it has been searched [as often as "tech lead"](https://trends.google.com/trends/explore?geo=FR&q=forward%20deployed%20engineer,tech%20lead).
+In France, almost nobody searched for the term a year ago. Over the past three months it has been searched on Google as often as "tech lead".
 
 In the Paris region, we counted 132 postings between October 4 and December 22, 2026: 72 from employers hiring for themselves, the rest mostly from consultancies and recruitment agencies. This isn't only a job for giants: of the 50 employers whose size we know, 27 have fewer than 250 people.
 
@@ -104,10 +99,10 @@ No, if your product installs by itself. No either if you need someone to run dem
 
 - **Describe the first customer.** Their business, their tools, what will have to work after three months. It says more than a list of technologies.
 - **Put a number on the travel.** About one posting in five does. The candidate will ask anyway.
-- **Show the salary.** Few do, and [the law may soon require it](/blog/transparence-salariale-offre-emploi).
-- **Look for people who already write code for others.** Connectors, integrations, tools with a clear guide and answered questions: all of it can be [read on GitHub](/blog/how-to-source-engineers-on-github).
+- **Show the salary.** Few do, and the law may soon require it.
+- **Look for people who already write code for others.** Connectors, integrations, tools with a clear guide and answered questions: all of it can be read on GitHub.
 - **In the interview, give a vague problem.** A real one, from one of your customers. Listen to the questions they ask before writing any code, then ask them to explain their solution to someone who doesn't code.
-- **Don't promise that they will shape the product** if it isn't true. Many postings say it; in practice [few FDEs do](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers).
+- **Don't promise that they will shape the product** if it isn't true. Many postings say it; in practice few FDEs do.
 
 An opening that says the essentials:
 
@@ -141,15 +136,15 @@ Un forward deployed engineer, ou FDE, est un ingénieur logiciel qui travaille c
 - **Mettre en production,** puis vérifier que les gens s'en servent.
 - **Rapporter ce qu'il a appris** à l'équipe produit.
 
-Le métier vient de Palantir, qui a eu jusqu'en 2016 [plus de FDE que d'autres ingénieurs logiciels](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers). Ce qui le sépare d'un consultant ou d'un avant-vente : il [écrit et corrige du code en production](https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/).
+Le métier vient de Palantir, qui a eu jusqu'en 2016 plus de FDE que d'autres ingénieurs logiciels. Ce qui le sépare d'un consultant ou d'un avant-vente : il écrit et corrige du code en production.
 
 En français, on lit parfois « ingénieur déployé » : trois annonces sur 62 l'écrivent. Le titre anglais reste la règle.
 
 ## Pourquoi tout le monde en cherche
 
-À cause de l'IA. Une démo prend un après-midi ; la faire marcher sur les données d'un grand groupe prend des semaines, sur place. La plupart des entreprises qui recrutent des FDE [vendent un produit d'IA](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers), et leurs annonces ont été multipliées par quatre en un an, selon la même source.
+À cause de l'IA. Une démo prend un après-midi ; la faire marcher sur les données d'un grand groupe prend des semaines, sur place. La plupart des entreprises qui recrutent des FDE vendent un produit d'IA, et leurs annonces ont été multipliées par quatre en un an, selon The Pragmatic Engineer.
 
-En France, presque personne ne cherchait ce terme il y a un an. Depuis trois mois, on le cherche [autant que « tech lead »](https://trends.google.com/trends/explore?geo=FR&q=forward%20deployed%20engineer,tech%20lead).
+En France, presque personne ne cherchait ce terme il y a un an. Depuis trois mois, on le cherche sur Google autant que « tech lead ».
 
 En Île-de-France, nous avons relevé 132 annonces entre le 4 octobre et le 22 décembre 2026 : 72 d'employeurs qui recrutent pour eux-mêmes, le reste surtout d'ESN, de cabinets de conseil et de recrutement. Ce n'est pas réservé aux géants : sur les 50 employeurs dont nous connaissons la taille, 27 ont moins de 250 salariés.
 
@@ -198,16 +193,16 @@ Non, si votre produit s'installe tout seul. Non plus si vous cherchez quelqu'un 
 
 - **Décrivez le premier client.** Son métier, ses outils, ce qui devra marcher au bout de trois mois. Cela en dit plus qu'une liste de technos.
 - **Chiffrez les déplacements.** Une annonce sur cinq environ le fait. Le candidat vous posera la question de toute façon.
-- **Affichez le salaire.** Peu le font, et [la loi pourrait bientôt l'imposer](/blog/transparence-salariale-offre-emploi).
-- **Cherchez ceux qui codent déjà pour les autres.** Des connecteurs, des intégrations, un outil avec un mode d'emploi clair et des réponses aux questions : tout cela [se lit sur GitHub](/blog/how-to-source-engineers-on-github).
+- **Affichez le salaire.** Peu le font, et la loi pourrait bientôt l'imposer.
+- **Cherchez ceux qui codent déjà pour les autres.** Des connecteurs, des intégrations, un outil avec un mode d'emploi clair et des réponses aux questions : tout cela se lit sur GitHub.
 - **En entretien, donnez un problème flou.** Un vrai, venu d'un de vos clients. Écoutez les questions posées avant la première ligne de code, puis faites expliquer la solution à quelqu'un qui ne code pas.
-- **Ne promettez pas qu'il fera évoluer le produit** si ce n'est pas vrai. Beaucoup d'annonces l'écrivent ; en pratique, [peu de FDE le font](https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers).
+- **Ne promettez pas qu'il fera évoluer le produit** si ce n'est pas vrai. Beaucoup d'annonces l'écrivent ; en pratique, peu de FDE le font.
 
 Un début d'annonce qui dit l'essentiel :
 
 > Forward deployed engineer, CDI, Paris. Vous branchez notre agent sur le logiciel de gestion de nos clients, chez eux, deux jours par semaine. Python, SQL. Fixe : 65 à 80 k€ brut par an.
 
-La suite de la méthode est dans [comment recruter un développeur](/blog/comment-recruter-un-developpeur). Pour un profil proche, voir notre page [cabinet de recrutement ingénieur IA](/cabinet-recrutement-ingenieur-ia). Pour commencer sur un de vos postes : [Trouver mon ingénieur](/try).
+La suite de la méthode est dans [comment recruter un développeur](/blog/comment-recruter-un-developpeur). Pour commencer sur un de vos postes : [Trouver mon ingénieur](/try).
 
 ## Devenir forward deployed engineer
 
