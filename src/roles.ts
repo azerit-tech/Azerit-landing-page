@@ -1,3 +1,5 @@
+import informatiqueParis from "./roles/cabinet-recrutement-informatique-paris";
+import codeGithub from "./roles/cabinet-recrutement-code-github";
 import developpeur from "./roles/cabinet-recrutement-developpeur";
 import developpeurFullStack from "./roles/cabinet-recrutement-developpeur-full-stack";
 import developpeurBackend from "./roles/cabinet-recrutement-developpeur-backend";
@@ -14,7 +16,8 @@ import chefDeProjetErp from "./roles/cabinet-recrutement-chef-de-projet-erp";
 // The pages by role, for the French buyer who searches for a firm that
 // recruits that very role ("cabinet de recrutement développeur"): one URL
 // each, in French, at /fr/<slug> (pages/Role), one per kind of job we have
-// recruited for (Azerit's base, Dec 2026). A figure is from our own searches,
+// recruited for (Azerit's base, Dec 2026), after the one that leads to them
+// all and the one on how we read code. A figure is from our own searches,
 // from the offers study on the blog, cut by role, or from a source named next
 // to it; as on the home, never a price or a delay of ours. `body` is written like a post
 // (src/blog/Prose.tsx); the questions are plain text, on the page and in its
@@ -30,6 +33,8 @@ export type Role = {
 };
 
 export const ROLES: Role[] = [
+  informatiqueParis,
+  codeGithub,
   developpeur,
   developpeurFullStack,
   developpeurBackend,

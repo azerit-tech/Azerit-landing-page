@@ -55,7 +55,7 @@ Trois choses se contrôlent avant que vous ne passiez une heure avec quelqu'un :
 - **Le statut :** le registre des entreprises est public. Il dit si la personne dirige déjà une société.
 - **La trajectoire :** à quel moment elle est arrivée, combien de temps elle est restée, ce qui a grandi entre les deux.
 
-Si vous n'êtes pas technique, c'est la partie la plus difficile à faire seul. Nous sommes ingénieurs : nous lisons le code et nous vous expliquons ce que nous y avons vu.
+Si vous n'êtes pas technique, c'est la partie la plus difficile à faire seul. Nous sommes ingénieurs : [nous lisons le code](/cabinet-recrutement-code-github) et nous vous expliquons ce que nous y avons vu.
 
 ## Trois questions à lui poser
 

@@ -42,9 +42,9 @@ const T = {
 // by passing over it, and has a moment to come back before it closes; a finger
 // or the keyboard opens it by its name. Any other click closes it, and Escape;
 // opening another one too (they share a `name`). `base` is how the addresses
-// of its pages start; with `all`, that is a page of its own, the whole list:
-// the panel's last line leads there, and so does a mouse's click on the name.
-function Menu(props: { label: string; base: string; groups: MenuGroups; all?: string; className?: string }) {
+// of its pages start; `all` is the page with the whole list: the panel's last
+// line leads there, and so does a mouse's click on the name.
+function Menu(props: { label: string; base: string; groups: MenuGroups; all: [name: string, path: string]; className?: string }) {
   const { label, base, groups, all, className = "" } = props;
   const { pathname } = useLocation();
   const navigate = useNavigate();
@@ -88,7 +88,7 @@ function Menu(props: { label: string; base: string; groups: MenuGroups; all?: st
           // already open under the mouse: its click must not close it (detail is 0 from the keyboard)
           if (!hovered.current || e.detail === 0) return;
           e.preventDefault();
-          if (all) navigate(href("fr", base));
+          navigate(href("fr", all[1]));
         }}
       >
         {label}
@@ -107,11 +107,9 @@ function Menu(props: { label: string; base: string; groups: MenuGroups; all?: st
             </div>
           ))}
         </div>
-        {all && (
-          <NavLink to={href("fr", base)} end className="nav-menu-all">
-            {all}
-          </NavLink>
-        )}
+        <NavLink to={href("fr", all[1])} end className="nav-menu-all">
+          {all[0]}
+        </NavLink>
       </div>
     </details>
   );
@@ -137,9 +135,14 @@ export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lan
           </NavLink>
           {lang === "fr" ? (
             <>
-              <Menu label="Métiers" base="/cabinet-recrutement-" groups={ROLE_GROUPS} />
-              <Menu label="Nos offres" base="/offres" groups={OFFER_GROUPS} all="Toutes nos offres" className="nav-offers" />
-              <Menu label={t.blog} base="/blog/" groups={BLOG_GROUPS} all="Tous les articles" className="nav-blog" />
+              <Menu
+                label="Métiers"
+                base="/cabinet-recrutement-"
+                groups={ROLE_GROUPS}
+                all={["Tous les métiers", "/cabinet-recrutement-informatique-paris"]}
+              />
+              <Menu label="Nos offres" base="/offres" groups={OFFER_GROUPS} all={["Toutes nos offres", "/offres"]} className="nav-offers" />
+              <Menu label={t.blog} base="/blog/" groups={BLOG_GROUPS} all={["Tous les articles", "/blog/"]} className="nav-blog" />
             </>
           ) : (
             <NavLink

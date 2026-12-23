@@ -19,6 +19,8 @@ export const EN_SLUGS: Record<string, string> = {
   "forward-deployed-engineer": "hiring-a-forward-deployed-engineer",
   "recruter-un-ingenieur-ia": "hiring-an-ai-engineer",
   "recruter-un-devops": "hiring-a-devops-engineer",
+  "cabinets-recrutement-tech-paris": "tech-recruitment-agencies-paris",
+  "cabinets-recrutement-ia": "ai-recruitment-agencies-france",
 };
 
 // a post's slug in the given language, from either of its slugs

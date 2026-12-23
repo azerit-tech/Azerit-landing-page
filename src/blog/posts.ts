@@ -25,6 +25,8 @@ import recruterUnCto from "./posts/recruter-un-cto-startup";
 import delaiRecrutement from "./posts/delai-recrutement-developpeur";
 import recruterDataEngineer from "./posts/recruter-un-data-engineer";
 import offresTechIdf from "./posts/offres-emploi-tech-ile-de-france";
+import cabinetsIa from "./posts/cabinets-recrutement-ia";
+import cabinetsParis from "./posts/cabinets-recrutement-tech-paris";
 import salaireInfo from "./posts/salaire-informatique-paris";
 import transparence from "./posts/transparence-salariale-offre-emploi";
 import forwardDeployed from "./posts/forward-deployed-engineer";
@@ -83,6 +85,8 @@ export type Post = {
 export const POSTS: Post[] = [
   recruterDev,
   ...[
+    cabinetsParis,
+    cabinetsIa,
     salaireInfo,
     recruterIngenieurIa,
     recruterDevops,

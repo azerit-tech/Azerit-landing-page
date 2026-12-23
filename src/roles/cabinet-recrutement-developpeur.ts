@@ -69,6 +69,8 @@ Deux développeurs peuvent avoir le même CV et ne pas avoir fait le même trava
 - **Comment la personne discute.** Sa réponse à une critique annonce les relectures dans votre équipe.
 - **À qui il est, et de quand il date.** Un exercice recopié ne compte pas.
 
+Le détail, et ce qui ne nous impressionne pas : [comment nous lisons le code](/cabinet-recrutement-code-github).
+
 Beaucoup de bons développeurs n'ont rien de public, et ce n'est pas un mauvais signe. Nous jugeons alors leur parcours : ce qu'ils ont construit, avec qui, et la part qui leur revient.
 
 ## Trois questions à poser en entretien
