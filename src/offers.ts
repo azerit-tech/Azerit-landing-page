@@ -10,6 +10,7 @@ import type { MenuGroups } from "./roleLinks";
 export type Offer = {
   slug: string;
   title: string;
+  role: string; // the page of its kind of job (src/roles.ts), which lists it
   // the town, or only the area when the town would give the client away
   city?: string;
   region: string;
@@ -26,6 +27,7 @@ export const OFFERS: Offer[] = [
   {
     slug: "sre-kubernetes-aws-paris",
     title: "SRE Kubernetes et AWS",
+    role: "cabinet-recrutement-devops-sre",
     city: "Paris",
     region: "Île-de-France",
     place: "Paris",
@@ -54,6 +56,7 @@ export const OFFERS: Offer[] = [
   {
     slug: "sre-google-cloud-paris",
     title: "SRE Google Cloud",
+    role: "cabinet-recrutement-devops-sre",
     city: "Paris",
     region: "Île-de-France",
     place: "Paris",
@@ -83,6 +86,7 @@ De bonnes bases en réseau et en Linux feront la différence.
   {
     slug: "developpeur-full-stack-typescript-plateforme-paris",
     title: "Développeur full-stack TypeScript, équipe plateforme",
+    role: "cabinet-recrutement-developpeur-full-stack",
     city: "Paris",
     region: "Île-de-France",
     place: "Paris",
@@ -111,6 +115,7 @@ De bonnes bases en réseau et en Linux feront la différence.
   {
     slug: "developpeur-full-stack-typescript-ia-paris",
     title: "Développeur full-stack TypeScript, produit IA",
+    role: "cabinet-recrutement-developpeur-full-stack",
     city: "Paris",
     region: "Île-de-France",
     place: "Paris",
@@ -140,6 +145,7 @@ Connaître le machine learning est un plus, pas une condition.
   {
     slug: "developpeur-dotnet-vue-saint-etienne",
     title: "Développeur full-stack .NET et Vue.js",
+    role: "cabinet-recrutement-developpeur-full-stack",
     city: "Saint-Étienne",
     region: "Auvergne-Rhône-Alpes",
     place: "Saint-Étienne",
@@ -168,6 +174,7 @@ Connaître le machine learning est un plus, pas une condition.
   {
     slug: "administrateur-microsoft-365-saint-etienne",
     title: "Administrateur Microsoft 365",
+    role: "cabinet-recrutement-administrateur-microsoft-365",
     city: "Saint-Étienne",
     region: "Auvergne-Rhône-Alpes",
     place: "Saint-Étienne",
@@ -196,6 +203,7 @@ Connaître le machine learning est un plus, pas une condition.
   {
     slug: "analyste-cybersecurite-saint-etienne",
     title: "Analyste cybersécurité",
+    role: "cabinet-recrutement-cybersecurite",
     city: "Saint-Étienne",
     region: "Auvergne-Rhône-Alpes",
     place: "Saint-Étienne",
@@ -223,6 +231,7 @@ Connaître le machine learning est un plus, pas une condition.
   {
     slug: "chef-de-projet-erp-loire",
     title: "Chef de projet ERP",
+    role: "cabinet-recrutement-chef-de-projet-erp",
     region: "Auvergne-Rhône-Alpes",
     place: "Près de Saint-Étienne",
     employer: "Un groupe industriel",

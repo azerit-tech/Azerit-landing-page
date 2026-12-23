@@ -8,11 +8,13 @@ import { Prose, typo } from "../blog/Prose";
 import { NotFound } from "./NotFound";
 import { NOT_FOUND_TITLE, usePageTitle } from "../meta";
 import { href, useLang } from "../lang";
+import { OfferList } from "../components/OfferList";
+import { OFFERS } from "../offers";
 import { ROLES } from "../roles";
 
 // A role's page (src/roles.ts), in French only: the home's stage with the
 // promise and the two ways in, the words in the blog's reading column, the
-// role's questions in the home's tiles, then the home's page end.
+// open jobs of that kind, the role's questions in the home's tiles, then the home's page end.
 export function Role() {
   const { slug } = useParams();
   const lang = useLang();
@@ -20,6 +22,8 @@ export function Role() {
   usePageTitle(role ? role.title : NOT_FOUND_TITLE[lang]);
 
   if (!role) return <NotFound />;
+
+  const open = OFFERS.filter((o) => o.role === role.slug);
 
   return (
     <>
@@ -47,7 +51,9 @@ export function Role() {
         <div className="story-col">
           <div className="story-body">
             <Prose source={role.body} lang={lang} />
+            {open.length > 0 && <h2>Nos offres pour ce métier</h2>}
           </div>
+          {open.length > 0 && <OfferList offers={open} />}
         </div>
         <Seam />
         <section className="band">

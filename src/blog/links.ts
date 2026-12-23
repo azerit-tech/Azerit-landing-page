@@ -10,6 +10,8 @@ export const BLOG_GROUPS: MenuGroups = [
       ["Un développeur senior", "/blog/recruter-un-developpeur-senior", "Où le trouver, à quel prix"],
       ["Un CTO", "/blog/recruter-un-cto-startup", "Quand, quel profil, combien"],
       ["Un data engineer", "/blog/recruter-un-data-engineer", "Salaire, délais, méthode"],
+      ["Un ingénieur IA", "/blog/recruter-un-ingenieur-ia", "Juger autre chose qu'une démo"],
+      ["Un DevOps", "/blog/recruter-un-devops", "Fiche de poste, astreinte"],
       ["Un forward deployed engineer", "/blog/forward-deployed-engineer", "Le métier et les salaires"],
     ],
   ],
