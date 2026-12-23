@@ -28,7 +28,7 @@ export const BLOG_GROUPS: MenuGroups = [
     [
       ["Prix d'un cabinet", "/blog/prix-cabinet-recrutement-developpeur", "Ce que ça coûte vraiment"],
       ["Cabinets comparés", "/blog/cabinets-recrutement-tech-paris", "13 cabinets, prix et garanties"],
-      ["Cabinets et IA", "/blog/cabinets-recrutement-ia", "Qui s'en sert, et pour quoi"],
+      ["Cabinets et IA", "/blog/cabinets-recrutement-ia", "Le classement de huit cabinets"],
       ["Délais de recrutement", "/blog/delai-recrutement-developpeur", "Étape par étape"],
       ["Chercher sur GitHub", "/blog/how-to-source-engineers-on-github", "Les requêtes à copier"],
       ["Comment nous lisons le code", "/cabinet-recrutement-code-github", "Ce qui compte, ce qui trompe"],

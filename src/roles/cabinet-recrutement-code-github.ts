@@ -84,7 +84,7 @@ Nous lui avons parlé avant. Il connaît le poste, et il a accepté que nous vou
     ],
     [
       "Quelle différence avec un outil qui note les profils GitHub ?",
-      "Un outil compte : les étoiles, les contributions, les langages. Ces nombres aident à trouver des gens, pas à en choisir un. Nous utilisons aussi des outils pour chercher. Mais avant de vous présenter quelqu'un, nous avons ouvert son travail et nous lui avons parlé.",
+      "Un outil compte : les étoiles, les contributions, les langages. Ces nombres aident à trouver des gens, pas à en choisir un. Nous utilisons aussi l'IA, pour chercher et pour un premier tri. Mais avant de vous présenter quelqu'un, nous avons ouvert son travail et nous lui avons parlé.",
     ],
     [
       "Le candidat sait-il que vous avez lu son code ?",
