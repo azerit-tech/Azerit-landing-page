@@ -3010,6 +3010,15 @@ a.pp-tag.active {
 .story-table th {
   font-weight: 600;
 }
+@media (max-width: 480px) {
+  .story-table table {
+    font-size: 14px;
+  }
+  .story-table th,
+  .story-table td {
+    padding: 8px 6px;
+  }
+}
 /* bars in an article: a label, then one bar per series, its value at its end */
 .story-bars {
   margin: 28px 0;

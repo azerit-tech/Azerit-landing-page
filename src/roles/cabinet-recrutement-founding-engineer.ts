@@ -9,12 +9,14 @@ const role: Role = {
   body: `
 ## Founding engineer, CTO ou cofondateur ?
 
-| Qui | Ce qu'il fait | Ce qu'il reçoit | Choisissez-le si |
-|---|---|---|---|
-| Founding engineer | Il construit, et passe ses journées dans le produit | Un salaire et des parts | Vous savez quoi construire, et personne ne l'écrit |
-| [CTO](/cabinet-recrutement-cto) | Il construit au début, puis répond de l'équipe, du budget et des choix à trois ans | Un salaire et des parts | L'équipe grandit, il faut la conduire |
-| Cofondateur technique | Il décide de tout avec vous, et prend le même risque | Des parts de fondateur | La technologie fait la valeur de l'entreprise |
-| Freelance ou agence | Il livre ce que vous avez décrit | Une facture, sans parts | Vous testez encore l'idée |
+| Qui | Ce qu'il fait | Choisissez-le si |
+|---|---|---|
+| Founding engineer | Il construit, et passe ses journées dans le produit | Vous savez quoi construire, et personne ne l'écrit |
+| [CTO](/cabinet-recrutement-cto) | Il construit au début, puis répond de l'équipe, du budget et des choix à trois ans | L'équipe grandit, il faut la conduire |
+| Cofondateur technique | Il décide de tout avec vous, et prend le même risque | La technologie fait la valeur de l'entreprise |
+| Freelance ou agence | Il livre ce que vous avez décrit | Vous testez encore l'idée |
+
+Les deux premiers reçoivent un salaire et des parts, le cofondateur des parts de fondateur, le freelance une facture.
 
 Si vous avez une idée claire du produit et personne pour l'écrire, c'est souvent un founding engineer qu'il vous faut. Il pourra devenir CTO plus tard.
 
