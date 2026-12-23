@@ -92,6 +92,10 @@ Nous sommes sur la première ligne, et nous n'y sommes pas seuls : [treize cabin
       "Il cherche pour vous des personnes qui ne répondent pas aux annonces, vérifie leur niveau et leur envie, puis vous présente les quelques-unes qui conviennent. Vous les recevez, vous choisissez, et vous signez le contrat de travail. La personne devient votre salariée, pas celle du cabinet.",
     ],
     [
+      "Cabinet ou agence de recrutement informatique : quelle différence ?",
+      "Le plus souvent, aucune : les deux mots désignent le même métier. « Agence » fait parfois penser à l'intérim, où la personne reste salariée de l'agence pendant sa mission. Nous n'en faisons pas : vous embauchez la personne en CDI, chez vous.",
+    ],
+    [
       "Combien coûte un cabinet de recrutement informatique à Paris ?",
       "Le plus souvent, entre 20 et 25 % du salaire brut annuel de la personne recrutée. Certains cabinets affichent un montant fixe. Chez nous, c'est 20 % du fixe : la moitié à l'arrivée de la personne, l'autre à la fin de sa période d'essai si elle est encore là.",
     ],

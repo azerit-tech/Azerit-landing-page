@@ -41,7 +41,7 @@ export const PAGES = {
 // URL, in English. The English home's description is the one in index.html.
 export const HOME_FR = {
   title: "Cabinet de recrutement tech et IT à Paris · Azerit",
-  desc: "Azerit recrute vos ingénieurs logiciels à Paris et en Île-de-France. Nous lisons leur code sur GitHub et vous présentons celui qui correspond. Honoraires au succès.",
+  desc: "Agence de recrutement tech à Paris et en Île-de-France : nous lisons le code des ingénieurs sur GitHub et vous présentons le bon. Honoraires au succès.",
 } as const;
 
 export const PAGES_FR = {

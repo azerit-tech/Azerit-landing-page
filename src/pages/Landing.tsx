@@ -156,8 +156,8 @@ const T: Record<Lang, Words> = {
     teamAlt: "Les deux fondateurs en personnages voxels, en train de relire du code sur un ordinateur portable",
     team: "Qui nous sommes",
     forWhom: {
-      // "IT" and "informatique": the words French buyers type
-      title: "Un cabinet de recrutement IT pour startups et PME tech",
+      // "agence", "IT" and "informatique": the words French buyers type
+      title: "Une agence de recrutement IT pour startups et PME tech",
       text: "Nous recrutons des ingénieurs logiciels pour les startups et les PME tech, à Paris et en Île-de-France. Du recrutement informatique fait par des ingénieurs\u00a0: nous lisons le code avant de vous présenter quelqu'un.",
       guide: "Vous recrutez seul\u00a0?",
       guideLink: "Notre guide\u00a0: comment recruter un développeur",
