@@ -3,7 +3,9 @@ import { typo } from "../blog/Prose";
 import { href, useLang } from "../lang";
 import { offerName, type Offer } from "../offers";
 
-// open jobs (src/offers.ts), one line each, leading to their page
+// Open jobs (src/offers.ts) as the rows of one sheet, each row a link to its
+// page, after Linear's and Attio's lists: the job, then who hires, where and
+// on what contract, in columns when the sheet is wide enough.
 export function OfferList({ offers }: { offers: Offer[] }) {
   const lang = useLang();
   return (
@@ -12,7 +14,11 @@ export function OfferList({ offers }: { offers: Offer[] }) {
         <li key={o.slug}>
           <Link to={href(lang, `/offres/${o.slug}`)}>
             <b>{typo(offerName(o))}</b>
-            <span>{typo(`${o.place} · CDI · ${o.employer}`)}</span>
+            <span className="offers-facts">
+              <span>{o.employer}</span>
+              <span>{o.place}</span>
+              <span>CDI</span>
+            </span>
           </Link>
         </li>
       ))}

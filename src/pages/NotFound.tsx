@@ -1,6 +1,7 @@
 import { NOT_FOUND_TITLE, usePageTitle } from "../meta";
 import { Link } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
+import { Hero } from "../components/Hero";
 import { href, useLang } from "../lang";
 
 const T = {
@@ -9,7 +10,7 @@ const T = {
     title: "This page doesn't exist.",
     text: "The link may be outdated, or the address mistyped. Here's where you probably want to go:",
     home: "Back Home",
-    cta: "Find My Candidates",
+    cta: "Find My Engineer",
   },
   fr: {
     check: "404 · page introuvable",
@@ -20,6 +21,9 @@ const T = {
   },
 } as const;
 
+// An address that leads nowhere (and a role, a job or an article that is no
+// longer there): the home's stage, with the two ways out where a role's page
+// has its buttons.
 export function NotFound() {
   const lang = useLang();
   const t = T[lang];
@@ -27,23 +31,20 @@ export function NotFound() {
 
   return (
     <>
-      <TopBar lang={lang} />
-      <main className="try-wrap">
-        <div className="confirm">
-          <div className="check" style={{ color: "var(--text-dim)" }}>
-            {t.check}
-          </div>
-          <h1>{t.title}</h1>
-          <p>{t.text}</p>
-          <p style={{ marginTop: 20 }}>
-            <Link to={href(lang, "/")} className="btn-ghost" style={{ display: "inline-block", marginRight: 12 }}>
-              {t.home}
-            </Link>
-            <Link to={href(lang, "/try")} className="btn-try" style={{ display: "inline-block" }}>
+      <TopBar sky lang={lang} />
+      <main>
+        <Hero title={t.title}>
+          <p className="hero-note">{t.check}</p>
+          <p className="sub">{t.text}</p>
+          <div className="hero-cta">
+            <Link to={href(lang, "/try")} className="btn-hero">
               {t.cta}
             </Link>
-          </p>
-        </div>
+            <Link to={href(lang, "/")} className="btn-hero-outline">
+              {t.home}
+            </Link>
+          </div>
+        </Hero>
       </main>
       <Footer lang={lang} />
     </>

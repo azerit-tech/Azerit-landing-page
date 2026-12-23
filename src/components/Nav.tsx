@@ -167,40 +167,31 @@ export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lan
   );
 }
 
-// `plain` is for the pages without rails (/engineers): no rails or crossings,
-// just a hairline above the line of links.
 // The footer carries the address: a recruiting firm you can't write to is
 // one you don't trust with a hire. "for engineers" is for the developers we
 // contact, who look us up before they answer. Terms and legal have one URL,
-// in English, whatever the page's language (href knows).
-export function Footer({ plain = false, lang = "en" }: { plain?: boolean; lang?: Lang }) {
+// in English, whatever the page's language (href knows). Who we are on one
+// side, the links on the other, each its own word group: in mono a word space
+// is as wide as the gap between two words, and the links read as one sentence.
+// The proof is a span of its own: a phone has no room for it and drops it.
+export function Footer({ lang = "en" }: { lang?: Lang }) {
   const t = T[lang];
   return (
-    <footer className={plain ? "footer footer-plain" : "footer band"}>
-      <div className="container" style={{ display: "flex", alignItems: "center", gap: 8 }}>
-        <LogoMark size={13} /> azerit © {new Date().getFullYear()}
-        {` · ${t.proof}`}
-        <Email user="jacques" domain="azerit.tech" className="footer-mail" />
-        <Link to={href(lang, "/about")} style={{ marginLeft: "auto", color: "inherit" }}>
-          {t.footAbout}
-        </Link>
-        <Link to={href(lang, "/blog/")} style={{ color: "inherit" }}>
-          {t.footBlog}
-        </Link>
-        <Link to={href(lang, "/engineers")} style={{ color: "inherit" }}>
-          {t.footEngineers}
-        </Link>
-        {"footOffers" in t && (
-          <Link to={href(lang, "/offres")} style={{ color: "inherit" }}>
-            {t.footOffers}
-          </Link>
-        )}
-        <Link to={href(lang, "/terms")} style={{ color: "inherit" }}>
-          {t.footTerms}
-        </Link>
-        <Link to={href(lang, "/legal")} style={{ color: "inherit" }}>
-          {t.footLegal}
-        </Link>
+    <footer className="footer band">
+      <div className="container">
+        <span className="footer-id">
+          <LogoMark size={13} /> azerit © {new Date().getFullYear()}
+          <span className="footer-proof">· {t.proof}</span>
+        </span>
+        <Email user="jacques" domain="azerit.tech" />
+        <nav className="footer-links">
+          <Link to={href(lang, "/about")}>{t.footAbout}</Link>
+          <Link to={href(lang, "/blog/")}>{t.footBlog}</Link>
+          <Link to={href(lang, "/engineers")}>{t.footEngineers}</Link>
+          {"footOffers" in t && <Link to={href(lang, "/offres")}>{t.footOffers}</Link>}
+          <Link to={href(lang, "/terms")}>{t.footTerms}</Link>
+          <Link to={href(lang, "/legal")}>{t.footLegal}</Link>
+        </nav>
       </div>
     </footer>
   );

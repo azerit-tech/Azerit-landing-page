@@ -1,11 +1,13 @@
 import { TopBar, Footer } from "../components/Nav";
 import { Hero } from "../components/Hero";
+import { Seam } from "../components/Seam";
 import { OfferList } from "../components/OfferList";
 import { usePageTitle } from "../meta";
 import { useLang } from "../lang";
-import { OFFERS, OFFERS_META } from "../offers";
+import { OFFERS_BY_TOWN, OFFERS_META } from "../offers";
 
-// The jobs open at the moment (src/offers.ts), in French only: one line each,
+// The jobs open at the moment (src/offers.ts), in French only: the home's
+// stage, then the bridge panel with the jobs town by town, one row each,
 // leading to its page.
 export function Offers() {
   const lang = useLang();
@@ -26,9 +28,22 @@ export function Offers() {
             échange.
           </p>
         </Hero>
-        <div className="story-col offer-col">
-          <OfferList offers={OFFERS} />
-        </div>
+        <section className="bridge">
+          <div className="bridge-panel">
+            <div className="offer-towns">
+              {OFFERS_BY_TOWN.map(([town, offers]) => (
+                <section key={town}>
+                  <h2>
+                    {town}
+                    <span>{offers.length > 1 ? `${offers.length} postes` : "1 poste"}</span>
+                  </h2>
+                  <OfferList offers={offers} />
+                </section>
+              ))}
+            </div>
+          </div>
+        </section>
+        <Seam />
       </main>
       <Footer lang={lang} />
     </>

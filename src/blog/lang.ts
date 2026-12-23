@@ -14,8 +14,9 @@ export const UI = {
   en: {
     // the index's title, in three pieces: before, the word set in teal italic, after
     heading: ["Hiring engineers from their ", "code", "."],
-    back: "← Blog",
+    back: "Blog",
     all: "All",
+    contents: "Contents",
     categories: "Topics",
     readNext: "Read next",
     minRead: "min read",
@@ -25,8 +26,9 @@ export const UI = {
   },
   fr: {
     heading: ["Recruter des ingénieurs sur leur ", "code", "."],
-    back: "← Blog",
+    back: "Blog",
     all: "Tous",
+    contents: "Sommaire",
     categories: "Rubriques",
     readNext: "À lire aussi",
     minRead: "min de lecture",

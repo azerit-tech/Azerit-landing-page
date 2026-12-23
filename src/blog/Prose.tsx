@@ -9,6 +9,8 @@ import { href as inLang } from "../lang";
 //   (first row = header, an optional |---| row under it is skipped) ·
 //   :: bars, in percent (first line = caption | a name per series when there
 //   are two, then label | value | value) · anything else is a paragraph
+// A heading carries an anchor made of its own words (`anchor`), which the
+// page's contents link to (blog/Toc.tsx).
 // Inside a block: [label](url) links (internal when the url starts with "/";
 // write /blog/<slug> in both versions, the French one is sent to /fr/blog/<slug>),
 // **bold** and `code` (a search query to copy, kept as typed). Single line
@@ -21,6 +23,28 @@ export function typo(text: string) {
     .replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0")
     .replace(/ ([%:;?!»])/g, "\u00a0$1")
     .replace(/« /g, "«\u00a0");
+}
+
+// a block's lines, and whether they are a heading: shared with `headings`
+const blocksOf = (source: string) => source.trim().split(/\n\s*\n/).map((block) => block.split("\n").map((l) => l.trim()));
+const isHeading = (lines: string[]) => lines[0].startsWith("## ");
+// a heading's words without their marks
+const plain = (lines: string[]) =>
+  lines.join(" ").slice(3).replace(/\[([^\]]+)\]\([^)\s]+\)/g, "$1").replace(/\*\*|`/g, "");
+
+// the id of a heading on the page, from its words: "Quel salaire prévoir ?" is "quel-salaire-prevoir"
+export function anchor(heading: string) {
+  return heading
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+// the headings of a text, in order, as plain words
+export function headings(source: string) {
+  return blocksOf(source).filter(isHeading).map(plain);
 }
 
 function inline(raw: string, lang: Lang): ReactNode[] {
@@ -60,13 +84,15 @@ export function Prose({ source, lang }: { source: string; lang: Lang }) {
   // every internal link stays in the article's language, whatever page it
   // leads to (/try as much as /blog/<slug>): src/lang.ts decides
   const local = source.replace(/\]\((\/[^)\s]*)\)/g, (_, path: string) => `](${inLang(lang, path)})`);
-  const blocks = local.trim().split(/\n\s*\n/);
   return (
     <>
-      {blocks.map((block, i) => {
-        const lines = block.split("\n").map((l) => l.trim());
-        if (lines[0].startsWith("## ")) {
-          return <h2 key={i}>{inline(lines.join(" ").slice(3), lang)}</h2>;
+      {blocksOf(local).map((lines, i) => {
+        if (isHeading(lines)) {
+          return (
+            <h2 key={i} id={anchor(plain(lines))}>
+              {inline(lines.join(" ").slice(3), lang)}
+            </h2>
+          );
         }
         if (lines.every((l) => l.startsWith("- "))) {
           return (

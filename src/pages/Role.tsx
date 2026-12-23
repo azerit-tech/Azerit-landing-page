@@ -5,6 +5,7 @@ import { PageEnd } from "../components/PageEnd";
 import { Seam } from "../components/Seam";
 import { DemoLink } from "../components/DemoLink";
 import { Prose, typo } from "../blog/Prose";
+import { Toc } from "../blog/Toc";
 import { NotFound } from "./NotFound";
 import { NOT_FOUND_TITLE, usePageTitle } from "../meta";
 import { href, useLang } from "../lang";
@@ -13,8 +14,9 @@ import { OFFERS } from "../offers";
 import { ROLES } from "../roles";
 
 // A role's page (src/roles.ts), in French only: the home's stage with the
-// promise and the two ways in, the words in the blog's reading column, the
-// open jobs of that kind, the role's questions in the home's tiles, then the home's page end.
+// promise and the two ways in, the words in the blog's reading column with
+// their contents beside it, the open jobs of that kind, the role's questions
+// in the home's tiles, then the home's page end.
 export function Role() {
   const { slug } = useParams();
   const lang = useLang();
@@ -48,12 +50,15 @@ export function Role() {
             </DemoLink>
           </div>
         </Hero>
-        <div className="story-col">
-          <div className="story-body">
-            <Prose source={role.body} lang={lang} />
-            {open.length > 0 && <h2>Nos offres pour ce métier</h2>}
+        <div className="story-wrap">
+          <Toc source={role.body} lang={lang} />
+          <div className="story-col">
+            <div className="story-body">
+              <Prose source={role.body} lang={lang} />
+              {open.length > 0 && <h2>Nos offres pour ce métier</h2>}
+            </div>
+            {open.length > 0 && <OfferList offers={open} />}
           </div>
-          {open.length > 0 && <OfferList offers={open} />}
         </div>
         <Seam />
         <section className="band">

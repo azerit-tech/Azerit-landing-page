@@ -270,9 +270,13 @@ export const offerName = (o: Offer) => `${o.title} (H/F)`;
 export const offerTitle = (o: Offer) => `${o.title} H/F, ${o.city ?? "Loire"} · Azerit`;
 export const offerDesc = (o: Offer) => `${o.employer} recrute en CDI, ${o.place.replace(/^P(?=rès)/, "p")}. ${o.lede}`;
 
-// the open jobs by town, for the bar's menu
+// the open jobs by town, for their list and for the bar's menu
 const town = (o: Offer) => o.place.replace("Près de ", "");
-export const OFFER_GROUPS: MenuGroups = [...new Set(OFFERS.map(town))].map((t) => [
+export const OFFERS_BY_TOWN: [town: string, offers: Offer[]][] = [...new Set(OFFERS.map(town))].map((t) => [
   t,
-  OFFERS.filter((o) => town(o) === t).map((o) => [o.title, `/offres/${o.slug}`, o.hint]),
+  OFFERS.filter((o) => town(o) === t),
+]);
+export const OFFER_GROUPS: MenuGroups = OFFERS_BY_TOWN.map(([t, offers]) => [
+  t,
+  offers.map((o) => [o.title, `/offres/${o.slug}`, o.hint]),
 ]);

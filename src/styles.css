@@ -40,6 +40,8 @@
   /* the reading serif: the titles across the site, the about letter, the
      blog's headlines and articles */
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  /* the cream of the rounded panels, and of a table's head */
+  --cream: #faf7f0;
   /* one size for every section title (features, how it works, demo, founders) */
   --h2-size: clamp(22px, 2.4vw, 28px);
 }
@@ -77,6 +79,18 @@ body {
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/* a short page (a page not found, a short list) still fills the screen: the
+   footer stands at its foot, not half way up */
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+#root > main {
+  flex: 1 0 auto;
+  width: 100%;
 }
 
 ::selection {
@@ -660,6 +674,22 @@ button {
 .hero-flat .hero-stage-text {
   padding-top: 160px;
 }
+/* no panel after it (a role's page, a job, a page not found): the sage melts
+   into the page under the words, as an article's stage does, instead of
+   stopping on a hard edge */
+.hero-flat:not(:has(+ .bridge)) {
+  background: linear-gradient(to bottom, rgba(var(--sky-rgb), 0.5) 0%, rgba(var(--hero-tint-rgb), 0.9) 62%, rgba(var(--hero-tint-rgb), 0) 100%);
+}
+.hero-flat:not(:has(+ .bridge)) .hero-stage-text {
+  padding-bottom: 64px;
+}
+/* a small mono line over the stage's words (the code of a page not found) */
+.hero-note {
+  margin-bottom: 10px;
+  font-family: var(--font-ui);
+  font-size: 12.5px;
+  color: var(--text-dim);
+}
 /* no buttons under the words here (but on a role's page) */
 .hero-flat .sub:last-child {
   margin-bottom: 0;
@@ -691,6 +721,11 @@ button {
 .hero-narrow {
   padding: 112px 0 36px;
   background: linear-gradient(to bottom, rgba(var(--sky-rgb), 0.5) 0%, rgba(var(--hero-tint-rgb), 0.7) 45%, rgba(var(--hero-tint-rgb), 0) 100%);
+}
+/* its last line (a byline, or the standfirst when there is none) adds no air
+   of its own under the stage's */
+.hero-narrow-col > :last-child {
+  margin-bottom: 0;
 }
 @media (max-width: 900px) {
   .hero-narrow {
@@ -724,7 +759,7 @@ button {
   padding: 56px 40px 40px;
   border-radius: 40px;
   /* plain cream, over the sage the panel sits on (no sky corner, 2026-12-13) */
-  background: #faf7f0;
+  background: var(--cream);
   /* outlined like the page's rails (same hairline): the panel's edge stays
      readable where the sage turns to white, so it ends as a shape instead of
      fading out */
@@ -1209,10 +1244,12 @@ a.bento-logo:hover {
   /* the first seam, under the bridge panel, is plain air: the rails would
      start glued to the rounded panel's foot. The ledger opens with the
      first band's own top rule instead (2026-11-03). Same under the panel
-     that ends an article (.read-next) */
+     that ends an article (.read-next) and under a role's text, which may
+     end on the sheet of its open jobs (.story-wrap) */
   .bridge + .seam > .container,
   .quote + .seam > .container,
-  .read-next + .seam > .container {
+  .read-next + .seam > .container,
+  .story-wrap + .seam > .container {
     border-color: transparent;
   }
   /* the solid part of each hairline: the container redraws the band's dashed
@@ -2177,12 +2214,6 @@ a.pp-tag.active {
     padding-left: 18px;
     padding-right: 18px;
   }
-  .footer {
-    padding: 20px 0 32px;
-  }
-  .footer .container {
-    flex-wrap: wrap;
-  }
 }
 
 /* ---- final CTA band ---- */
@@ -2308,29 +2339,47 @@ a.pp-tag.active {
   color: var(--text-dim);
 }
 /* vertical padding lives on the container so its top rule (and the squares)
-   sit on the band's hairline instead of floating 24px below it */
+   sit on the band's hairline instead of floating 24px below it. Who we are
+   and the address on the left, the links on the right, each a group of its
+   own; on a phone they stack, the links on their own lines */
 .footer > .container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
   padding-top: 24px;
   padding-bottom: 38px;
+}
+.footer-id {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.footer-links {
+  display: flex;
   flex-wrap: wrap;
-  row-gap: 6px;
+  gap: 6px 22px;
+  margin-left: auto;
 }
-.footer .footer-mail {
-  color: inherit;
-  margin-left: 6px;
+.footer a {
+  transition: color 0.12s ease;
 }
-/* the reading pages' footer: the hairline alone, no rails or crossings */
-.footer-plain {
-  border-top: 1px solid var(--border);
+.footer a:hover {
+  color: var(--text);
+}
+@media (max-width: 900px) {
+  .footer-links {
+    width: 100%;
+    margin: 10px 0 0;
+  }
+}
+@media (max-width: 560px) {
+  .footer-proof {
+    display: none;
+  }
 }
 
 /* ---- try page ---- */
-/* the small centred column of the 404 page (pages/NotFound) */
-.try-wrap {
-  max-width: 460px;
-  margin: 70px auto;
-  padding: 0 24px;
-}
 /* /try in the home's language (pages/Try): in the bridge panel, the form in
    a white tile and, beside it, what we promise in the home's own tiles */
 .try-grid {
@@ -2415,41 +2464,11 @@ a.pp-tag.active {
   margin-top: 5px;
 }
 
-/* confirmation */
-.confirm {
-  padding-top: 10px;
-}
-.confirm .check {
-  font-family: var(--font-mono);
-  color: var(--green);
-  font-size: 15px;
-  margin-bottom: 16px;
-}
-.confirm h1 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 28px;
-  margin-bottom: 12px;
-}
-.confirm p {
-  color: var(--text-dim);
-  font-size: 15px;
-  margin-bottom: 10px;
-}
-.confirm .pos {
-  font-family: var(--font-mono);
-  font-size: 13.5px;
-  color: var(--green);
-  background: var(--green-soft);
-  display: inline-block;
-  padding: 6px 14px;
-  border-radius: 6px;
-  margin: 14px 0 20px;
-}
-
 /* ---- admin ---- */
+/* top and bottom only: the page is a .container, which holds the sides */
 .admin {
-  padding: 48px 0;
+  padding-top: 48px;
+  padding-bottom: 48px;
 }
 .admin h1 {
   font-size: 24px;
@@ -2523,18 +2542,8 @@ a.pp-tag.active {
   }
 }
 
-/* legal & privacy page */
-.legal {
-  max-width: 720px;
-  padding-top: 56px;
-  padding-bottom: 72px;
-}
-.legal h1 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 34px;
-  margin-bottom: 28px;
-}
+/* legal & privacy, terms: the article's stage and column (.hero-narrow,
+   .story-col), the text in its own quiet type */
 .legal h2 {
   font-family: var(--font-serif);
   font-weight: 600;
@@ -2693,8 +2702,10 @@ a.pp-tag.active {
   padding: 32px 0 16px;
   border-top: 1px solid var(--border);
 }
-/* on the left like the letter (the panel's own h2 is centred) */
-.about-contact h2 {
+/* on the left like the letter (the panel's own h2 is centred); a job's
+   "how to apply" tile (pages/Offer) is written the same way */
+.about-contact h2,
+.offer-apply h2 {
   font-family: var(--font-serif);
   font-size: 24px;
   font-weight: 600;
@@ -2703,7 +2714,8 @@ a.pp-tag.active {
   margin: 0 0 8px;
   padding: 0;
 }
-.about-contact p {
+.about-contact p,
+.offer-apply p {
   font-size: 16px;
   line-height: 1.65;
   color: var(--text-dim);
@@ -2828,14 +2840,56 @@ a.pp-tag.active {
   line-height: 1.55;
   color: var(--text-dim);
 }
+/* a post without a picture: a tile of words alone, the title a size up,
+   centred in the height its neighbours' pictures give the row */
+.post-tile:not(:has(img)) {
+  justify-content: center;
+}
+.post-tile:not(:has(img)) .post-tile-title {
+  font-size: 25px;
+  line-height: 1.18;
+}
 @media (max-width: 1000px) {
   .post-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
+/* a phone: one post a row, short: the words on the left, the picture small
+   on the right, no standfirst (the index was fifteen screens long). The
+   index's first tile stays whole */
 @media (max-width: 640px) {
   .post-grid {
     grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .post-cell:not(.post-cell-lead) .post-tile {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 16px 16px 18px;
+  }
+  .post-cell:not(.post-cell-lead) .post-tile img {
+    align-self: flex-start;
+    width: 72px;
+    height: 72px;
+    margin: 0 0 12px;
+    filter: drop-shadow(0 10px 7px rgba(31, 35, 40, 0.13));
+  }
+  .post-cell:not(.post-cell-lead) .post-tile-text {
+    flex: 1;
+  }
+  /* the date after the subject, or under it when the line is too short */
+  .post-cell:not(.post-cell-lead) .post-tile-meta {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 0 12px;
+    margin-bottom: 6px;
+  }
+  .post-cell:not(.post-cell-lead) .post-tile-title {
+    font-size: 19px;
+  }
+  .post-cell:not(.post-cell-lead) .post-tile-lede {
+    display: none;
   }
 }
 /* the index's first tile, the newest post: the full width of the grid, the
@@ -2948,6 +3002,63 @@ a.pp-tag.active {
 .story-col {
   padding-top: 20px;
 }
+/* a column the footer follows (a job, the page for engineers, the legal texts) */
+.story-end {
+  padding-bottom: 88px;
+}
+/* a long text's contents (blog/Toc), after Stripe's guides: on a wide screen
+   the reading column stays centred and the contents stand in the left
+   margin, under the logo, and follow the page: a rail of headings, the one
+   being read lit. Narrower, there is no room beside the column: no contents */
+.toc {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .story-wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 768px) minmax(0, 1fr);
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+  .story-wrap > .story-col {
+    grid-column: 2;
+    width: 100%;
+  }
+  .toc {
+    grid-column: 1;
+    align-self: start;
+    position: sticky;
+    top: 72px;
+    display: block;
+    max-width: 264px;
+    max-height: calc(100vh - 96px);
+    overflow-y: auto;
+    margin-top: 26px;
+    padding-left: 48px;
+    font-size: 13.5px;
+    line-height: 1.4;
+  }
+  .toc p {
+    margin-bottom: 10px;
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--text-dim);
+  }
+  .toc a {
+    display: block;
+    padding: 5px 0 5px 14px;
+    border-left: 1px solid var(--border);
+    color: var(--text-dim);
+    transition: color 0.12s ease, border-color 0.12s ease;
+  }
+  .toc a:hover {
+    color: var(--text);
+  }
+  .toc a.active {
+    border-left-color: var(--green);
+    color: var(--green);
+  }
+}
 .story-figure {
   margin-bottom: 34px;
 }
@@ -2987,6 +3098,8 @@ a.pp-tag.active {
   line-height: 1.25;
   letter-spacing: -0.01em;
   margin: 40px 0 12px;
+  /* reached from the contents: clear of the glass bar */
+  scroll-margin-top: 72px;
 }
 .story-body b {
   font-weight: 600;
@@ -3019,63 +3132,152 @@ a.pp-tag.active {
   border-radius: 4px;
   overflow-wrap: anywhere;
 }
-/* the open jobs: the list, one job a line, and a job's facts above its text */
-.offer-col {
-  padding-top: 32px;
-  padding-bottom: 72px;
-}
+/* the open jobs (components/OfferList), after Linear's and Attio's lists: one
+   white sheet, a row a job, the whole row a link. On a wide sheet (the jobs'
+   page) who hires, where and the contract stand in columns; on a narrow one
+   (a role's page, a phone) they make one line under the job */
 .offers {
+  container-type: inline-size;
   list-style: none;
-  border-top: 1px solid var(--border);
+  overflow: hidden;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
 }
 /* under a role page's text (pages/Role) */
 .story-body + .offers {
   margin-top: 20px;
 }
-.offers li {
-  border-bottom: 1px solid var(--border);
+.offers li + li {
+  border-top: 1px solid var(--border);
 }
 .offers a {
   display: block;
-  margin: 0 -16px;
-  padding: 16px;
-  border-radius: 8px;
+  padding: 18px 24px;
   transition: background 0.12s ease;
-}
-.offers b {
-  display: block;
-  font-family: var(--font-serif);
-  font-size: 21px;
-  font-weight: 600;
-  line-height: 1.3;
 }
 @media (hover: hover) {
   .offers a:hover {
     background: var(--green-soft);
   }
 }
-.offers span {
+.offers b {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.offers-facts {
   display: block;
   margin-top: 4px;
+  font-family: var(--font-sans);
   font-size: 14px;
+  line-height: 1.45;
   color: var(--text-dim);
 }
+.offers-facts span + span::before {
+  content: " · ";
+}
+@container (min-width: 760px) {
+  .offers a {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 190px 170px 34px;
+    column-gap: 24px;
+    align-items: baseline;
+  }
+  .offers-facts {
+    display: contents;
+  }
+  .offers-facts span + span::before {
+    content: none;
+  }
+}
+/* the jobs' page (pages/Offers): in the bridge panel, a sheet per town, its
+   name over it on the left and how many jobs it has on the right */
+.offer-towns {
+  display: grid;
+  gap: 40px;
+  max-width: 920px;
+  margin: 0 auto;
+  padding-bottom: 16px;
+}
+.offer-towns h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 0 0 14px;
+  padding: 0 8px;
+  text-align: left;
+}
+.offer-towns h2 span {
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+/* a job's page (pages/Offer): its facts on one sheet, side by side, over its
+   text; under the text, how to apply, in a tile */
 .offer-facts {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 12px 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--border);
-  font-family: var(--font-sans);
-  font-size: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  margin: 12px 0 36px;
+  padding: 18px 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  font-size: 15.5px;
   line-height: 1.45;
 }
+.offer-facts > div {
+  padding: 0 20px;
+}
+.offer-facts > div + div {
+  border-left: 1px solid var(--border);
+}
 .offer-facts dt {
+  font-size: 13px;
   color: var(--text-dim);
 }
+.offer-facts dd {
+  font-weight: 500;
+}
+.offer-apply {
+  margin-top: 44px;
+  padding: 28px;
+}
+@media (max-width: 560px) {
+  .offers a {
+    padding: 16px 18px;
+  }
+  .offers b {
+    font-size: 19px;
+  }
+  /* two facts a row */
+  .offer-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 14px;
+  }
+  .offer-facts > div {
+    padding: 0 16px;
+  }
+  .offer-facts > div:nth-child(odd) {
+    border-left: none;
+  }
+  .offer-apply {
+    padding: 22px 20px;
+  }
+}
+/* a table in a text: a white sheet with round corners, its head on the
+   panels' cream, the first column a shade stronger: it names the row */
 .story-table {
   overflow-x: auto;
-  margin-bottom: 22px;
+  margin: 26px 0 28px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
 }
 .story-table table {
   width: 100%;
@@ -3083,16 +3285,26 @@ a.pp-tag.active {
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.45;
+  font-variant-numeric: tabular-nums;
 }
 .story-table th,
 .story-table td {
   text-align: left;
   vertical-align: top;
-  padding: 8px 10px;
+  padding: 10px 16px;
   border-bottom: 1px solid var(--border);
 }
 .story-table th {
+  background: var(--cream);
+  font-size: 13.5px;
   font-weight: 600;
+  color: var(--text-dim);
+}
+.story-table td:first-child {
+  font-weight: 500;
+}
+.story-table tr:last-child td {
+  border-bottom: none;
 }
 @media (max-width: 480px) {
   .story-table table {
@@ -3100,12 +3312,24 @@ a.pp-tag.active {
   }
   .story-table th,
   .story-table td {
-    padding: 8px 6px;
+    padding: 9px 8px;
+  }
+  .story-table th {
+    font-size: 13px;
+  }
+  .story-table th:first-child,
+  .story-table td:first-child {
+    padding-left: 12px;
   }
 }
-/* bars in an article: a label, then one bar per series, its value at its end */
+/* bars in an article, on a sheet like a table: a label, then one bar per
+   series, its value at its end */
 .story-bars {
-  margin: 28px 0;
+  margin: 26px 0 28px;
+  padding: 18px 16px 14px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
   font-family: var(--font-sans);
   font-size: 15px;
   line-height: 1.35;
@@ -3156,6 +3380,9 @@ a.pp-tag.active {
   height: 15px;
   border-radius: 0 4px 4px 0;
   background: var(--green);
+}
+.story-body > :first-child {
+  margin-top: 0;
 }
 .story-body > :last-child {
   margin-bottom: 0;

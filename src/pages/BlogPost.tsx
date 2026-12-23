@@ -9,13 +9,15 @@ import { useLang } from "../lang";
 import { Story } from "../blog/Story";
 import { Prose, readingMinutes, typo } from "../blog/Prose";
 import { PostVisual } from "../blog/PostVisual";
+import { Toc } from "../blog/Toc";
 import { NotFound } from "./NotFound";
 import { NOT_FOUND_TITLE, postTitle, usePageTitle } from "../meta";
 
 // An article page, in the home's family: the glass bar over the narrow stage
 // (Hero) with the way back, the rubrique, the title, the standfirst and the
-// byline; the story in one reading column on white; three more posts as
-// tiles in a rounded panel; then the home's page end.
+// byline; the story in one reading column on white, its contents beside it on
+// a wide screen; three more posts as tiles in a rounded panel; then the
+// home's page end.
 export function BlogPost() {
   const { slug } = useParams();
   const lang = useLang();
@@ -59,24 +61,27 @@ export function BlogPost() {
               </span>
             </p>
           </Hero>
-          <div className="story-col">
-            <PostVisual post={post} lang={lang} />
-            <div className="story-body">
-              <Prose source={v.body} lang={lang} />
-              {post.sources.length > 0 && (
-                <aside className="story-sources">
-                  <h2>{t.sources}</h2>
-                  <ul>
-                    {post.sources.map((s) => (
-                      <li key={s.url}>
-                        <a href={s.url} target="_blank" rel="noreferrer">
-                          {s[lang]}
-                        </a>
-                      </li>
-                    ))}
-                  </ul>
-                </aside>
-              )}
+          <div className="story-wrap">
+            <Toc source={v.body} lang={lang} />
+            <div className="story-col">
+              <PostVisual post={post} lang={lang} />
+              <div className="story-body">
+                <Prose source={v.body} lang={lang} />
+                {post.sources.length > 0 && (
+                  <aside className="story-sources">
+                    <h2>{t.sources}</h2>
+                    <ul>
+                      {post.sources.map((s) => (
+                        <li key={s.url}>
+                          <a href={s.url} target="_blank" rel="noreferrer">
+                            {s[lang]}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </aside>
+                )}
+              </div>
             </div>
           </div>
         </article>
