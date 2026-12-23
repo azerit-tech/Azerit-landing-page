@@ -1,5 +1,5 @@
 import { Suspense, lazy, useEffect } from "react";
-import { Routes, Route, Navigate, useLocation } from "react-router-dom";
+import { Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { Landing } from "./pages/Landing";
 import { SITE_URL } from "./meta";
 
@@ -39,12 +39,27 @@ function CanonicalSync() {
   return null;
 }
 
+// A page reached by a link opens at its top, not where the last one was left
+// (an article opened from the foot of the blog's index showed its last lines).
+// Going back, the browser puts the page where it was. At once: the page
+// scrolls smoothly (styles.css), and this is not a journey to show. The
+// blog's filters change the address's query and its last slash, not the page.
+function ScrollToTop() {
+  const page = useLocation().pathname.replace(/\/$/, "");
+  const type = useNavigationType();
+  useEffect(() => {
+    if (type !== "POP") window.scrollTo({ top: 0, behavior: "instant" });
+  }, [page]);
+  return null;
+}
+
 // Shared between the browser entry (main.tsx) and the build-time prerender
 // entry (entry-prerender.tsx); the router lives outside so each can pick its own.
 export function App() {
   return (
     <>
       <CanonicalSync />
+      <ScrollToTop />
       <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<Landing />} />
