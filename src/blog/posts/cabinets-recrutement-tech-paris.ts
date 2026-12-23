@@ -1,9 +1,11 @@
 import type { Post } from "../posts";
 
 // Thirteen firms, us included, compared on what their own sites say (read on
-// Dec 23, 2026). Alphabetical, never a ranking: we have a stake in it. A fee or
-// a guarantee is quoted from the page named in the sources; "not shown" means
-// we did not find it there. Re-read every page before changing the date.
+// Dec 23, 2026). One ranking, for hiring a developer: a point for each of five
+// criteria a reader can check; we are second by that rule (Jacques, 2026-12-23),
+// and the page says we wrote it. Showing our guarantee would give us a fourth
+// point. A fee or a guarantee is quoted from the page named in the sources; "not
+// shown" means we did not find it there. Re-read every page before changing the date.
 const post: Post = {
   slug: "cabinets-recrutement-tech-paris",
   date: "2026-12-23",
@@ -36,6 +38,11 @@ const post: Post = {
       en: "Factoriel, what a recruitment firm costs",
       fr: "Factoriel, combien coûte un cabinet de recrutement",
     },
+    {
+      url: "https://www.factoriel.fr/recrutement-developpeur-informatique/",
+      en: "Factoriel, hiring a developer",
+      fr: "Factoriel, recrutement de développeurs",
+    },
     { url: "https://www.licornesociety.com/", en: "Licorne Society, home page and FAQ", fr: "Licorne Society, accueil et questions fréquentes" },
     { url: "https://www.lity.so/entreprises/", en: "Lity, for employers", fr: "Lity, page entreprises" },
     {
@@ -49,17 +56,28 @@ const post: Post = {
   en: {
     title: "Tech recruitment agencies in Paris: 13 compared",
     description:
-      "Which tech recruitment agency to choose in Paris: 13 firms compared by need, displayed fees and guarantee. We are one of them, and nobody is ranked.",
+      "Which tech recruitment agency to choose in Paris: 13 firms compared, ours included. A ranking for hiring a developer, then fees and guarantees.",
     body: `
-We are one of the thirteen firms on this page. Read it with that in mind: we ranked nobody, and the terms come from each firm's own site, read on December 23, 2026. We have used none of these services, so we can say nothing about how good they are.
+We are one of the thirteen firms on this page. Read it with that in mind. The facts come from each firm's own site, read on December 23, 2026. We have used none of these services, so we can say nothing about how good they are.
 
 ## Which is the best tech recruitment agency in Paris?
 
-None is the best for every job. A firm that only recruits CTOs and one that covers nine families of jobs do different work. Start from your need:
+It depends on the job. For a developer, here are the top five, on five criteria:
+
+| Firm | Points | Why |
+|---|---|---|
+| 1. Factoriel | 5 | Tech only, former developers, reads code, fee and guarantee shown |
+| 2. Azerit (us) | 3 | Tech only, engineers, reads code |
+| 3. Anakine | 3 | Tech only, fee and guarantee shown |
+| 4. Beyond Skills | 3 | Tech only, fee and guarantee shown |
+| 5. Seyos | 3 | IT, digital and engineering, fee and guarantee shown |
+
+**How we counted.** One point for each criterion: recruiting only in tech, being founded or run by engineers, reading the code candidates have already written, showing a fee, showing a guarantee. In a tie, firms that read code come first, then the order is alphabetical. We chose these criteria, and reading code works in our favor. CO-CTO and Cybermatch are not in it: one only recruits CTOs, the other only security people. The other six have one or two points.
+
+## And for another need
 
 | Your need | Look first at | Why |
 |---|---|---|
-| A developer judged on their code | Factoriel, Azerit | Former engineers, who read GitHub |
 | A CTO | CO-CTO, Bluecoders | Former CTOs for one, executive search for the other |
 | Security | Cybermatch | It does nothing else |
 | Tech, sales and marketing at once | Licorne Society, Lity | Several job families in one place |
@@ -136,17 +154,28 @@ Do you work at one of these firms, and is a line wrong? Write to us at the addre
   fr: {
     title: "Cabinet de recrutement tech à Paris : 13 cabinets comparés",
     description:
-      "Quel est le meilleur cabinet de recrutement tech à Paris ? 13 cabinets comparés selon votre besoin, leurs prix et leurs garanties. Nous en faisons partie.",
+      "Quel est le meilleur cabinet de recrutement tech à Paris ? 13 cabinets comparés, dont le nôtre : le classement pour un développeur, les prix, les garanties.",
     body: `
-Nous sommes l'un des treize cabinets de cette page. Lisez-la en le sachant : nous n'avons classé personne, et les conditions viennent du site de chacun, lu le 23 décembre 2026. Nous n'avons fait appel à aucun de ces services, nous ne pouvons donc rien dire de leur qualité.
+Nous sommes l'un des treize cabinets de cette page. Lisez-la en le sachant. Les faits viennent du site de chacun, lu le 23 décembre 2026. Nous n'avons fait appel à aucun de ces services, nous ne pouvons donc rien dire de leur qualité.
 
 ## Quel est le meilleur cabinet de recrutement tech à Paris ?
 
-Aucun ne l'est pour tous les postes. Un cabinet qui ne recrute que des CTO et un autre qui couvre neuf familles de métiers ne font pas le même travail. Partez de votre besoin :
+Cela dépend du poste. Pour un développeur, voici les cinq premiers, sur cinq critères :
+
+| Cabinet | Points | Pourquoi |
+|---|---|---|
+| 1. Factoriel | 5 | Que de la tech, d'anciens développeurs, lit le code, prix et garantie affichés |
+| 2. Azerit (nous) | 3 | Que de la tech, des ingénieurs, lit le code |
+| 3. Anakine | 3 | Que de la tech, prix et garantie affichés |
+| 4. Beyond Skills | 3 | Que de la tech, prix et garantie affichés |
+| 5. Seyos | 3 | Informatique, digital et ingénierie, prix et garantie affichés |
+
+**Comment nous avons compté.** Un point par critère : ne recruter que dans la tech, être fondé ou tenu par des ingénieurs, lire le code que les candidats ont déjà écrit, afficher son prix, afficher sa garantie. À égalité, ceux qui lisent le code passent devant, puis c'est l'ordre alphabétique. Nous avons choisi ces critères, et lire le code nous avantage. CO-CTO et Cybermatch n'y sont pas : l'un ne recrute que des CTO, l'autre que pour la cybersécurité. Les six autres ont un ou deux points.
+
+## Et pour un autre besoin
 
 | Votre besoin | À regarder d'abord | Pourquoi |
 |---|---|---|
-| Un développeur jugé sur son code | Factoriel, Azerit | D'anciens ingénieurs, qui lisent GitHub |
 | Un CTO | CO-CTO, Bluecoders | D'anciens CTO pour l'un, de l'executive search pour l'autre |
 | La cybersécurité | Cybermatch | Il ne fait que ça |
 | De la tech, de la vente et du marketing | Licorne Society, Lity | Plusieurs familles de métiers au même endroit |
