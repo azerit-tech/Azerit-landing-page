@@ -1,10 +1,11 @@
-type RoleLink = [name: string, path: string, hint: string];
+// what a menu of the bar shows: columns, each a title and its links
+export type MenuGroups = [title: string, links: [name: string, path: string, hint: string][]][];
 
 // The pages by role (src/roles.ts), by family: the bar's menu shows the
 // families, each role with a few words on it; the French home lists the
 // names in one line. Apart from the pages' text, which only their own route
 // loads.
-export const ROLE_GROUPS: [family: string, roles: RoleLink[]][] = [
+export const ROLE_GROUPS: MenuGroups = [
   [
     "Développement",
     [

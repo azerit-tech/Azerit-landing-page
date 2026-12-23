@@ -12,6 +12,11 @@ import {
   render,
   POSTS,
   ROLES,
+  OFFERS,
+  OFFERS_META,
+  offerDesc,
+  offerHtml,
+  offerTitle,
   EN_SLUGS,
   COMPANY_LINKEDIN,
   FOUNDERS,
@@ -91,6 +96,17 @@ const ROUTES = [
     lang: "fr",
     lastmod: lastCommit(`src/roles/${role.slug}.ts`),
     role,
+  })),
+  // the open jobs and their list, in French only (src/offers.ts)
+  { path: href("fr", "/offres"), out: "fr/offres.html", ...OFFERS_META, lang: "fr", lastmod: lastCommit("src/offers.ts") },
+  ...OFFERS.map((offer) => ({
+    path: href("fr", `/offres/${offer.slug}`),
+    out: `fr/offres/${offer.slug}.html`,
+    title: offerTitle(offer),
+    desc: offerDesc(offer),
+    lang: "fr",
+    lastmod: lastCommit("src/offers.ts"),
+    offer,
   })),
   // the blog, once per language. The front pages are directory indexes, not
   // blog.html: the posts live under blog/, and a blog.html next to a blog/
@@ -207,7 +223,7 @@ const faqPage = (items) => ({
   })),
 });
 
-function pageGraph({ url, path, lang, title, desc, post, blog, role, lastmod }) {
+function pageGraph({ url, path, lang, title, desc, post, blog, role, offer, lastmod }) {
   const graph = siteGraph(lang);
   if (path === "/" || path === "/fr/") {
     // the home's questions, word for word (src/faq.tsx)
@@ -267,6 +283,31 @@ function pageGraph({ url, path, lang, title, desc, post, blog, role, lastmod }) 
       }
     );
   }
+  if (offer) {
+    // Google's job search. "confidential" is the word it asks for when a
+    // recruiter does not name the employer.
+    graph.push({
+      "@type": "JobPosting",
+      "@id": `${url}#job`,
+      title: offer.title,
+      description: `<p>${offer.lede}</p>${offerHtml(offer.body)}`,
+      identifier: { "@type": "PropertyValue", name: "Azerit", value: offer.slug },
+      datePosted: offer.posted,
+      employmentType: "FULL_TIME",
+      hiringOrganization: { "@type": "Organization", name: "confidential" },
+      jobLocation: {
+        "@type": "Place",
+        address: {
+          "@type": "PostalAddress",
+          addressLocality: offer.city,
+          addressRegion: offer.region,
+          addressCountry: "FR",
+        },
+      },
+      directApply: true,
+      url,
+    });
+  }
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
@@ -278,7 +319,7 @@ if (!base.includes(marker)) {
   throw new Error("Empty #root div not found in dist/index.html");
 }
 
-mkdirSync(new URL("../dist/fr/blog/", import.meta.url), { recursive: true });
+for (const dir of ["blog", "offres"]) mkdirSync(new URL(`../dist/fr/${dir}/`, import.meta.url), { recursive: true });
 
 // titles and descriptions land in HTML attributes: escape them, and pass the
 // replacements as functions so a "$" in the copy is never read as a pattern

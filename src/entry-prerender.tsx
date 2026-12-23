@@ -12,6 +12,9 @@ import { Engineers } from "./pages/Engineers";
 import { Blog } from "./pages/Blog";
 import { BlogPost } from "./pages/BlogPost";
 import { Role } from "./pages/Role";
+import { Offers } from "./pages/Offers";
+import { Offer } from "./pages/Offer";
+import { Prose } from "./blog/Prose";
 import { POSTS } from "./blog/posts";
 import { EN_SLUGS } from "./blog/slugs";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
@@ -19,11 +22,12 @@ import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } 
 import { href, type Lang } from "./lang";
 import { FAQ } from "./faq";
 import { ROLES } from "./roles";
+import { OFFERS, OFFERS_META, offerDesc, offerTitle } from "./offers";
 
 // prerender.mjs reads the post list to emit one file per article, the pages'
 // titles and descriptions to write into each file's <head>, and where a
 // page's French twin lives
-export { POSTS, ROLES, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
+export { POSTS, ROLES, OFFERS, OFFERS_META, offerDesc, offerTitle, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
 
 // the words of a piece of copy, without its markup
 function text(node: React.ReactNode): string {
@@ -37,6 +41,11 @@ function text(node: React.ReactNode): string {
 // the home's questions and answers as plain text, for its FAQPage data
 export function faqText(lang: Lang) {
   return FAQ[lang].items.map(({ q, a }) => ({ q, a: text(a).replace(/\s+/g, " ").trim() }));
+}
+
+// a job's text as plain HTML, for its JobPosting data
+export function offerHtml(body: string) {
+  return renderToString(<Prose source={body} lang="fr" />);
 }
 
 // Built with `vite build --ssr`, then invoked by scripts/prerender.mjs to
@@ -68,6 +77,17 @@ export function render(path: string): string {
           <Route path="/blog/:slug" element={<BlogPost />} />
           <Route path="/fr/blog" element={<Blog />} />
           <Route path="/fr/blog/:slug" element={<BlogPost />} />
+        </Routes>
+      </StaticRouter>
+    );
+  }
+  // the open jobs and their list
+  if (/^\/fr\/offres(\/|$)/.test(path)) {
+    return renderToString(
+      <StaticRouter location={path}>
+        <Routes>
+          <Route path="/fr/offres" element={<Offers />} />
+          <Route path="/fr/offres/:slug" element={<Offer />} />
         </Routes>
       </StaticRouter>
     );

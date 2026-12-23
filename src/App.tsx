@@ -24,6 +24,8 @@ const BlogPost = lazy(() =>
 );
 
 const Role = lazy(() => import("./pages/Role").then((m) => ({ default: m.Role })));
+const Offers = lazy(() => import("./pages/Offers").then((m) => ({ default: m.Offers })));
+const Offer = lazy(() => import("./pages/Offer").then((m) => ({ default: m.Offer })));
 
 // GitHub Pages serves the same index.html for every route (404 fallback),
 // so the canonical URL must be kept in sync with the current route.
@@ -70,6 +72,9 @@ export function App() {
           <Route path="/fr/engineers" element={<Engineers />} />
           <Route path="/fr/blog" element={<Blog />} />
           <Route path="/fr/blog/:slug" element={<BlogPost />} />
+          {/* the open jobs, in French only (src/offers.ts) */}
+          <Route path="/fr/offres" element={<Offers />} />
+          <Route path="/fr/offres/:slug" element={<Offer />} />
           {/* the pages by role, in French only (src/roles.ts) */}
           <Route path="/fr/:slug" element={<Role />} />
           <Route path="*" element={<NotFound />} />
