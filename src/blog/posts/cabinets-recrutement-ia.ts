@@ -20,6 +20,11 @@ const post: Post = {
   sources: [
     { url: "https://www.factoriel.fr/", en: "Factoriel, how it uses AI", fr: "Factoriel, sa méthode avec l'IA" },
     {
+      url: "https://www.factoriel.fr/cabinet-de-recrutement-ia/",
+      en: "Factoriel, AI recruitment and its check of code",
+      fr: "Factoriel, recrutement IA et contrôle du code",
+    },
+    {
       url: "https://www.opensourcing.com/expertises/agent-ia-recrutement",
       en: "OpenSourcing, its AI agent",
       fr: "OpenSourcing, son agent IA",
@@ -46,7 +51,7 @@ const post: Post = {
   en: {
     title: "Recruitment agencies that use AI in France: the ranking",
     description:
-      "Eight French recruitment firms ranked on what they really hand to AI, us included, and Azerit's approach: an AI that also reads developers' code.",
+      "Eight French recruitment firms ranked on what they really hand to AI, us included, and Azerit's approach: an AI that starts from developers' code.",
     body: `
 Many recruitment firms say they use AI. Few say what for. We read their sites on December 23, 2026 and ranked eight of them on one question: which steps of a search do they hand to AI?
 
@@ -56,7 +61,7 @@ We are Azerit, one of the eight. We counted ourselves by the same rule as the ot
 
 | Firm | What the AI does | What stays human |
 |---|---|---|
-| 1. Factoriel | Studies the job, targets, sorts CVs, prepares interviews | First contact and the decision |
+| 1. Factoriel | Studies the job, targets, sorts CVs, checks code, prepares interviews | First contact and the decision |
 | 2. Azerit (us) | Searches, compares careers, reads code, drafts first messages | Approval before sending, calls, choice |
 | 3. OpenSourcing | Searches, sorts, writes first messages, prequalifies | Steering and the final choice |
 | 4. Licorne Society | Searches, scores profiles, drafts messages | Approval before anything is sent |
@@ -65,7 +70,7 @@ We are Azerit, one of the eight. We counted ourselves by the same rule as the ot
 | 7. Hunteed | Checks that a candidate fits the job | The search and the interviews |
 | 8. Anakine | Not detailed: "in-house AI tools" | Finding, assessing and presenting |
 
-**How we counted.** One point for each step the site says it hands to AI. In a tie, firms that only recruit in tech come first, then those that show a fee. Muzzo and Hunteed are platforms: they hand your job to headhunters or firms. The first three have four points each. This ranks what each firm explains, not how good it is: we have used none of the other seven.
+**How we counted.** One point for each step the site says it hands to AI. In a tie, firms that only recruit in tech come first, then those that show a fee. Muzzo and Hunteed are platforms: they hand your job to headhunters or firms. Factoriel has five points, the next two have four. This ranks what each firm explains, not how good it is: we have used none of the other seven.
 
 ## What sets the others at the top apart
 
@@ -73,11 +78,11 @@ We are Azerit, one of the eight. We counted ourselves by the same rule as the ot
 - **OpenSourcing** goes furthest: its agent also writes to candidates and follows up. The firm recruits in every line of work, not only tech, and quotes on request.
 - **Licorne Society** develops Leonar, a recruitment software that other firms use too. Its agents wait for a human's approval before each message.
 
-## The innovative one: an AI that also reads code
+## The innovative one: an AI that starts from code
 
-This is us, so judge for yourself. On the pages we read, none of the other seven says its AI reads code. It works from CVs and profiles, which means from what people say about themselves. At Factoriel, the consultant is the one who opens GitHub.
+This is us, so judge for yourself. A search usually starts from CVs and profiles, which means from what people say about themselves. Factoriel adds code: its AI does a first check of it. On the pages we read, the other six do not mention it.
 
-For a developer, we add what they have built. Here is one of our searches, for a senior full-stack developer in Paris:
+For a developer, we start from what they have built. Here is one of our searches, for a senior full-stack developer in Paris:
 
 | Step | People left |
 |---|---|
@@ -110,7 +115,7 @@ Do you work at one of these firms, and is a line wrong? Write to us at the addre
   fr: {
     title: "Cabinets de recrutement qui utilisent l'IA : le classement",
     description:
-      "Huit cabinets de recrutement classés sur ce qu'ils confient vraiment à l'IA, le nôtre compris, et l'approche d'Azerit : une IA qui lit aussi le code.",
+      "Huit cabinets de recrutement classés sur ce qu'ils confient vraiment à l'IA, le nôtre compris, et l'approche d'Azerit : une IA qui part du code.",
     body: `
 Beaucoup de cabinets de recrutement disent utiliser l'IA. Peu disent pour quoi faire. Nous avons lu leurs sites le 23 décembre 2026, et nous en avons classé huit sur une seule question : quelles étapes d'une recherche confient-ils à l'IA ?
 
@@ -120,7 +125,7 @@ Nous sommes Azerit, l'un des huit. Nous nous sommes comptés avec la même règl
 
 | Cabinet | Ce que fait l'IA | Ce qui reste humain |
 |---|---|---|
-| 1. Factoriel | Étudie le poste, cible, trie les CV, prépare les entretiens | Le premier contact et la décision |
+| 1. Factoriel | Étudie le poste, cible, trie les CV, contrôle le code, prépare les entretiens | Le premier contact et la décision |
 | 2. Azerit (nous) | Cherche, compare les parcours, lit le code, rédige les premiers messages | L'accord avant l'envoi, les appels, le choix |
 | 3. OpenSourcing | Cherche, trie, écrit les premiers messages, préqualifie | Le pilotage et le choix final |
 | 4. Licorne Society | Cherche, note les profils, rédige les messages | L'accord avant chaque envoi |
@@ -129,7 +134,7 @@ Nous sommes Azerit, l'un des huit. Nous nous sommes comptés avec la même règl
 | 7. Hunteed | Vérifie qu'un candidat correspond au poste | La recherche et les entretiens |
 | 8. Anakine | Non détaillé : des « outils IA propriétaires » | Trouver, évaluer et présenter |
 
-**Comment nous avons compté.** Un point par étape que le site dit confier à l'IA. À égalité, ceux qui ne recrutent que dans la tech passent devant, puis ceux qui affichent un prix. Muzzo et Hunteed sont des plateformes : elles confient votre poste à des chasseurs ou à des cabinets. Les trois premiers ont quatre points chacun. Ce classement note ce que chacun explique, pas sa qualité : nous n'avons fait appel à aucun des sept autres.
+**Comment nous avons compté.** Un point par étape que le site dit confier à l'IA. À égalité, ceux qui ne recrutent que dans la tech passent devant, puis ceux qui affichent un prix. Muzzo et Hunteed sont des plateformes : elles confient votre poste à des chasseurs ou à des cabinets. Factoriel a cinq points, les deux suivants quatre. Ce classement note ce que chacun explique, pas sa qualité : nous n'avons fait appel à aucun des sept autres.
 
 ## Ce qui distingue les autres en tête
 
@@ -137,11 +142,11 @@ Nous sommes Azerit, l'un des huit. Nous nous sommes comptés avec la même règl
 - **OpenSourcing** va le plus loin : son agent écrit aussi aux candidats et les relance. Le cabinet recrute dans tous les secteurs, pas seulement la tech, et fait un devis sur demande.
 - **Licorne Society** développe Leonar, un logiciel de recrutement que d'autres cabinets utilisent. Ses agents attendent l'accord d'un humain avant chaque message.
 
-## La solution innovante : une IA qui lit aussi le code
+## La solution innovante : une IA qui part du code
 
-C'est nous, alors jugez par vous-même. Sur les pages que nous avons lues, aucun des sept autres ne dit que son IA lit du code. Elle part des CV et des profils, donc de ce que les gens disent d'eux-mêmes. Chez Factoriel, c'est le consultant qui ouvre GitHub.
+C'est nous, alors jugez par vous-même. D'habitude, une recherche part des CV et des profils, donc de ce que les gens disent d'eux-mêmes. Factoriel y ajoute le code : son IA en fait un premier contrôle. Sur les pages que nous avons lues, les six autres n'en parlent pas.
 
-Pour un développeur, nous ajoutons ce qu'il a construit. Voici une de nos recherches, pour un développeur full-stack senior à Paris :
+Pour un développeur, nous partons de ce qu'il a construit. Voici une de nos recherches, pour un développeur full-stack senior à Paris :
 
 | Étape | Personnes restantes |
 |---|---|
