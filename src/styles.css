@@ -2003,6 +2003,7 @@ a.pp-tag.active {
   font-size: 15px;
   color: var(--text-dim);
 }
+.duo-lede a,
 .duo-more a {
   color: var(--green);
 }

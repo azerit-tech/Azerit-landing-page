@@ -36,7 +36,7 @@ type Words = {
   // the roles, the fees (src/fees.ts), the questions (src/faq.tsx). Nothing
   // here that the site or Jacques has not already said, and no figure: no
   // price, no percentage, no delay
-  forWhom: { title: string; text: string; guide: string; guideLink: string; alt: string };
+  forWhom: { title: string; text: ReactNode; guide: string; guideLink: string; alt: string };
   // the title of the people's section, and the roles in one line under it,
   // each with its page when it has one (src/roles.ts, in French only)
   roles: { title: string; list: [name: string, path?: string][] };
@@ -156,9 +156,16 @@ const T: Record<Lang, Words> = {
     teamAlt: "Les deux fondateurs en personnages voxels, en train de relire du code sur un ordinateur portable",
     team: "Qui nous sommes",
     forWhom: {
-      // "agence", "IT" and "informatique": the words French buyers type
-      title: "Une agence de recrutement IT pour startups et PME tech",
-      text: "Nous recrutons des ingénieurs logiciels pour les startups et les PME tech, à Paris et en Île-de-France. Du recrutement informatique fait par des ingénieurs\u00a0: nous lisons le code avant de vous présenter quelqu'un.",
+      // "agence": a word French buyers type. "informatique" belongs to the
+      // Paris page (src/meta.ts): here it is the link to it
+      title: "Une agence de recrutement tech pour startups et PME",
+      text: (
+        <>
+          Nous recrutons des ingénieurs logiciels pour les startups et les PME tech, à Paris et en Île-de-France. Du{" "}
+          <Link to={href("fr", "/cabinet-recrutement-informatique-paris")}>recrutement informatique</Link> fait par des
+          ingénieurs{"\u00a0"}: nous lisons le code avant de vous présenter quelqu'un.
+        </>
+      ),
       guide: "Vous recrutez seul\u00a0?",
       guideLink: "Notre guide\u00a0: comment recruter un développeur",
       alt: "Un bureau de startup en voxels sur un carré d'herbe, deux ingénieurs devant la porte, la tour Eiffel derrière",

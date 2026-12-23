@@ -1,12 +1,13 @@
 import type { Role } from "../roles";
 
 // The way in to all the role pages, for "cabinet de recrutement informatique
-// à Paris". Postings by job: direct employers in Île-de-France whose text we
-// have, Oct 4 to Dec 22, 2026 (the offers study); salaries: the salary page's.
+// à Paris" and "IT" (the French home keeps "tech", src/meta.ts). Postings by
+// job: direct employers in Île-de-France whose text we have, Oct 4 to Dec 22,
+// 2026 (the offers study); salaries: the salary page's.
 const role: Role = {
   slug: "cabinet-recrutement-informatique-paris",
-  title: "Cabinet de recrutement informatique à Paris · Azerit",
-  desc: "Cabinet de recrutement informatique à Paris et en Île-de-France : développeurs, DevOps, data, IA, cybersécurité, ERP. Les salaires, le marché et notre méthode.",
+  title: "Cabinet de recrutement informatique et IT à Paris · Azerit",
+  desc: "Cabinet de recrutement informatique et IT à Paris et en Île-de-France : développeurs, DevOps, data, IA, cybersécurité, ERP. Salaires, marché et méthode.",
   h1: ["Cabinet de recrutement ", "informatique", " à Paris."],
   lede: "Développeurs, data, DevOps, cybersécurité, ERP : nous recrutons en CDI les métiers de l'informatique, et rien d'autre. Dites-nous ce qui bloque, nous cherchons quelqu'un qui l'a déjà réglé ailleurs.",
   body: `
@@ -94,6 +95,10 @@ Nous sommes sur la première ligne, et nous n'y sommes pas seuls : [treize cabin
     [
       "Cabinet ou agence de recrutement informatique : quelle différence ?",
       "Le plus souvent, aucune : les deux mots désignent le même métier. « Agence » fait parfois penser à l'intérim, où la personne reste salariée de l'agence pendant sa mission. Nous n'en faisons pas : vous embauchez la personne en CDI, chez vous.",
+    ],
+    [
+      "Cabinet de recrutement IT ou informatique : c'est la même chose ?",
+      "Oui. « IT » est le mot anglais, « informatique » le mot français, et les deux couvrent les mêmes métiers : développement, données, infrastructure, sécurité, logiciels de gestion. « Tech » se dit plutôt dans les startups, pour les équipes qui construisent un logiciel. Nous recrutons les deux : l'équipe qui construit le logiciel, et celle qui fait tourner l'informatique de l'entreprise.",
     ],
     [
       "Combien coûte un cabinet de recrutement informatique à Paris ?",

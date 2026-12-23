@@ -39,8 +39,11 @@ export const PAGES = {
 
 // The same pages in French, under /fr (src/lang.ts). Legal and terms have one
 // URL, in English. The English home's description is the one in index.html.
+// One page per search: the French home holds "cabinet de recrutement tech",
+// the Paris page (src/roles/cabinet-recrutement-informatique-paris.ts) holds
+// "informatique" and "IT". With both on the two, Google has to pick one.
 export const HOME_FR = {
-  title: "Cabinet de recrutement tech et IT à Paris · Azerit",
+  title: "Cabinet de recrutement tech à Paris · Azerit",
   desc: "Agence de recrutement tech à Paris et en Île-de-France : nous lisons le code des ingénieurs sur GitHub et vous présentons le bon. Honoraires au succès.",
 } as const;
 
