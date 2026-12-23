@@ -3028,6 +3028,10 @@ a.pp-tag.active {
   list-style: none;
   border-top: 1px solid var(--border);
 }
+/* under a role page's text (pages/Role) */
+.story-body + .offers {
+  margin-top: 20px;
+}
 .offers li {
   border-bottom: 1px solid var(--border);
 }
