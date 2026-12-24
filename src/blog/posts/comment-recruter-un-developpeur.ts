@@ -120,7 +120,7 @@ Done properly, it takes time. Expect 15 to 30 minutes per good candidate between
 
 Twenty won't always be enough. This autumn, on six roles for experienced engineers, we wrote to 1,141 people: 215 replied and 53 took a call, one call for every 22 people contacted.
 
-If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a recruiting firm makes sense. [Azerit](/) does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, 20% of the annual salary, and nothing is due before the hire is signed.
+If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a [developer recruitment agency](/cabinet-recrutement-developpeur) makes sense. [Azerit](/) does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, 20% of the annual salary, and nothing is due before the hire is signed.
 
 ## Frequently asked questions
 

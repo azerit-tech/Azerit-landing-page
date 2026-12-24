@@ -220,7 +220,7 @@ How many people should share the phone? Google counts at least eight to cover da
 
 **How do you assess a DevOps engineer when nobody on the team is technical?** Borrow an engineer you trust for the exercise. Do the outage question yourself, and keep asking "and then?". Someone who lived through it always has a next step to tell.
 
-If you would rather hand over the search, that is what Azerit does: [find my engineer](/try).
+If you would rather hand over the search, that is our job: [DevOps and SRE recruitment agency](/cabinet-recrutement-devops-sre).
 
 ## Method and limits
 

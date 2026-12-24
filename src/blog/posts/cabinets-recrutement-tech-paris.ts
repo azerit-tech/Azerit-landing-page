@@ -130,7 +130,7 @@ One yardstick: in France a manager-level hire can have a four-month trial period
 - **You want reviews and a long record.** We are young, and have no online reviews yet.
 - **You have ten jobs to fill at once.** We are a small team, and present few people for each job.
 
-Call us when the job is technical, when the level matters more than the number of CVs, and when nobody on your side has time to read code.
+Call us when the job is technical, when the level matters more than the number of CVs, and when nobody on your side has time to read code. Here is [how we read it](/cabinet-recrutement-code-github).
 
 ## Five questions to ask before you sign
 

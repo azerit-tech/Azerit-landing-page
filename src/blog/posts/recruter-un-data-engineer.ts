@@ -146,7 +146,7 @@ What proves nothing: stars, the number of commits, a "data engineering project" 
 
 ## Azerit, a data recruitment agency that reads code
 
-That's the work we do at Azerit, a recruitment agency for engineers, data included: we find on GitHub the data engineers who have already built what you're hiring for, read their code, write to them about their work, and only bring you people who are interested. You pay when you hire, nothing before. [Try it on your role](/try).
+That's the work we do at Azerit, a [data engineer recruitment agency](/cabinet-recrutement-data-engineer): we find on GitHub the data engineers who have already built what you're hiring for, read their code, write to them about their work, and only bring you people who are interested. You pay when you hire, nothing before. [Try it on your role](/try).
 `,
   },
   fr: {

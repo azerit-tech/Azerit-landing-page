@@ -92,7 +92,7 @@ For a developer, we start from what they have built. Here is one of our searches
 | Whose code was read in detail | 18 |
 | Who cleared the bar | 3 |
 
-Nobody can open 24,154 accounts by hand. Our software searches, compares each career with the job's criteria, reads code, then drafts a first message from what it found. We approve that message before it goes, we call the people who are interested, and we decide who you meet.
+Nobody can open 24,154 accounts by hand. Our software searches, compares each career with the job's criteria, reads code, then drafts a first message from what it found. We approve that message before it goes, we call the people who are interested, and we decide who you meet. The detail is in [how we read code](/cabinet-recrutement-code-github).
 
 Two limits. We did not train a model of our own: we built the software around existing ones. And for a job that leaves no public code, such as security or ERP, only the career is left to read.
 
@@ -107,7 +107,7 @@ Two limits. We did not train a model of our own: we built the software around ex
 
 In Europe, an AI that sorts or assesses candidates is classed as "high-risk". The rules that come with it apply from December 2, 2027, after a postponement decided in 2026. Until then, personal data law already applies: ask who takes the decision, and whether candidates are told.
 
-If you want to compare firms on price and guarantees instead, here are [thirteen tech recruitment agencies in Paris](/blog/cabinets-recrutement-tech-paris).
+If you want to compare firms on price and guarantees instead, here are [thirteen tech recruitment agencies in Paris](/blog/cabinets-recrutement-tech-paris). And if it is an AI specialist you want to hire, read [hiring an AI engineer](/blog/recruter-un-ingenieur-ia).
 
 Do you work at one of these firms, and is a line wrong? Write to us at the address at the bottom of the page and we will correct it.
 `,

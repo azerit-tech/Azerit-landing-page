@@ -77,7 +77,7 @@ Rule of thumb: for one senior role, count on a hundred well-chosen people to get
 
 And before writing to them, you have to find those hundred. On one recent search for a senior full-stack developer in Paris, we started from 24,154 GitHub accounts around the right projects. 1,033 had a CV we could read, 455 were left after the role's criteria, we read the code of 18 in detail, and 3 cleared the bar. That is the real ratio between "people who match the keywords" and "people you'd want to hire".
 
-For the method, read [how to source developers on GitHub](/blog/how-to-source-engineers-on-github) and [GitHub or LinkedIn](/blog/github-vs-linkedin-for-hiring-engineers).
+For the method, read [how to hire a developer](/blog/comment-recruter-un-developpeur), [how to source developers on GitHub](/blog/how-to-source-engineers-on-github) and [GitHub or LinkedIn](/blog/github-vs-linkedin-for-hiring-engineers).
 
 ## How do you get a senior to answer?
 
@@ -115,7 +115,7 @@ Conversely, a few signals open a window: an employer that's slowing down or bein
 
 ## If you'd rather not do it yourself
 
-It's the job we do at Azerit: find the engineers who have already built what you're hiring for, read their work, write to them about it, and only bring you people who are interested. You pay when you hire, nothing before. [Try it on your role](/try).
+It's the job we do at Azerit, a [developer recruitment agency](/cabinet-recrutement-developpeur): find the engineers who have already built what you're hiring for, read their work, write to them about it, and only bring you people who are interested. You pay when you hire, nothing before. [Try it on your role](/try).
 `,
   },
   fr: {

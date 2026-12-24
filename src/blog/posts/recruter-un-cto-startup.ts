@@ -124,7 +124,7 @@ In France, a hired CTO's equity almost always goes through [BSPCE](https://bpifr
 
 ## What we do at Azerit
 
-Azerit hires engineers for startups. We look on GitHub for the people who have already built what you need, we read their code before we talk to them, and we introduce you to the person with the projects that prove it. You pay when you hire, nothing before. [How the fee works](/pricing).
+Azerit is a [recruitment agency for CTOs](/cabinet-recrutement-cto) and engineers at startups. We look on GitHub for the people who have already built what you need, we read their code before we talk to them, and we introduce you to the person with the projects that prove it. You pay when you hire, nothing before. [How the fee works](/pricing).
 `,
   },
   fr: {

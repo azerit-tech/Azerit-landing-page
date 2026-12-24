@@ -118,7 +118,7 @@ Last tip: when an agency writes to candidates, its messages carry your company's
 
 ## And Azerit?
 
-We're a recruiting firm too, for engineers. We charge per hire: nothing to start a search, no retainer, no subscription, and 20% of the fixed annual salary per engineer hired: half when they start, half at the end of the trial period if they are still there. Everything is on [our pricing page](/pricing).
+We're a recruiting firm too, [for developers](/cabinet-recrutement-developpeur). We charge per hire: nothing to start a search, no retainer, no subscription, and 20% of the fixed annual salary per engineer hired: half when they start, half at the end of the trial period if they are still there. Everything is on [our pricing page](/pricing).
 `,
   },
   fr: {

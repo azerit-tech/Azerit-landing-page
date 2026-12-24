@@ -196,7 +196,7 @@ As for time, allow twelve weeks to sign, the average Apec measures for managers 
 
 **Can they work remotely?** When a posting gives a number of days, it is usually two a week (53 out of 87). Fully remote is rare: 9 out of 204.
 
-Would you rather hand over the search? We read the candidates' code, write to them one by one, and you pay when you hire: [Find my engineer](/try).
+Would you rather hand over the search? That is the work of our [AI engineer recruitment agency](/cabinet-recrutement-ingenieur-ia): we read the candidates' code, write to them one by one, and you pay when you hire.
 
 ## Method and limits
 
