@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-developpeur-full-stack",
+const fr: RoleText = {
   title: "Cabinet de recrutement développeur full-stack · Azerit",
   desc: "Cabinet de recrutement de développeurs full-stack à Paris. Nous lisons les deux côtés de leur code avant de vous les présenter. Honoraires au succès.",
   h1: ["Cabinet de recrutement de ", "développeurs full-stack", "."],
@@ -134,5 +133,141 @@ L'honoraire est de 20 % du salaire annuel et se paie à l'embauche, jamais avant
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "Full-Stack Developer Recruitment Agency in France · Azerit",
+  desc: "Full-stack developer recruitment agency in Paris, France. We read both sides of their code before introducing them to you. No hire, no fee.",
+  h1: ["", "Full-stack developer", " recruitment agency."],
+  lede: "Full-stack can mean anything. We look for those who have shipped complete features, from the database to the screen.",
+  body: `
+## Which full-stack developer do you need?
+
+The same job title covers very different roles. Here are the ones we are asked to fill most often:
+
+| The role | What the person does | What they must have been through |
+|---|---|---|
+| First developer on a small team | Ships alone, from the idea to the release | A live product they were answerable for |
+| Developer on a product team | Carries a feature from end to end, with a designer and a product manager | Features reworked after watching people use them |
+| Developer on a platform team | Accounts, access rights, deployments, internal tools | Users who are developers themselves |
+| The one who modernises | Moves an old application to a recent stack, without stopping the service | A migration seen through to the end |
+
+The stack is the set of technologies your product is built with.
+
+Almost all of them lean to one side, the screen or the server. Tell us which one matters to you: it is the first question we ask.
+
+## One full-stack developer, or two specialists?
+
+- **A full-stack developer**, when a feature has to go out without two people waiting for each other. It is the right choice for a small team whose product changes every week.
+- **A front-end developer**, when the screen is what makes the product valuable: an editor, a map, a highly interactive dashboard.
+- **A backend developer**, when a mistake on the server side is expensive: payments, large volumes, sensitive data.
+
+A full-stack developer covers a lot of ground, so they rarely go deep on both sides. If your product has one really difficult point, hire for that point first.
+
+## What employers ask for
+
+:: Share of full-stack postings that name each technology, in the Paris region
+:: TypeScript | 53
+:: React | 52
+:: Node.js | 36
+:: Python | 31
+:: Java | 19
+:: Angular | 16
+:: Vue | 13
+
+Requiring your exact stack mostly shrinks the pool of candidates. A good Vue developer can write React. What is harder to make up for is never having shipped anything.
+
+On experience, 142 postings give a figure:
+
+| Experience required | Full-stack postings |
+|---|---|
+| 5 years and more | 76 |
+| 3 or 4 years | 48 |
+| 2 years or less | 18 |
+
+So nearly one in two accepts less than five years, against less than one in three for a backend developer. If your budget is tight, this is an opening: someone with three years of experience who has already shipped has a place here.
+
+- **Remote work:** two days a week in 27 of the 44 postings that give a number. 13 postings are fully remote, out of the 110 where the arrangement is clear.
+- **English:** 28% of the postings are written in English.
+
+## What salary should you display for a full-stack developer?
+
+| Level in the posting's title | Median range, gross per year |
+|---|---|
+| No level stated | €50k to €60k |
+| Senior | €60k to €75k |
+| Lead | €73k to €88k |
+
+All levels together, the median range runs from €55k to €70k gross per year ([compare with the other roles](/blog/salaire-informatique-paris)). These figures cover 322 postings from 235 employers, including 77 postings with a salary, drawn from [our late 2026 survey](/blog/offres-emploi-tech-ile-de-france).
+
+## What a search takes
+
+Between October and 22 December 2026, across five full-stack searches, we wrote to 592 developers. 99 replied, refusals included: one in six.
+
+## What we read in their code
+
+- **Both sides:** did the same person write the API (what the server exposes) and the screen that uses it, or only one of the two?
+- **The awkward cases:** the network error, the empty list, the user who does not have permission.
+- **The tests**, and what they really check.
+- **Working with coding agents:** what the person keeps, what they correct, what they refuse.
+
+Many have nothing public. That is not a bad sign, and we then read their career history: we look for a complete feature, and the part of it they wrote themselves.
+
+## Three questions for the interview
+
+- **"Take a screen you have shipped. What happens when I click?"** A good answer goes down to the database and back up, with no gap. It also says what the user sees when it fails.
+- **"Where do you put the permission check: on the screen or on the server?"** On the server, always. The screen can hide a button, it protects nothing. Someone who hesitates has probably only worked on one side.
+- **"What did you give up in order to ship on time?"** You are looking for a deliberate choice, shared with the team, and what became of it afterwards.
+
+## Common mistakes
+
+- **Looking for an exact half-and-half.** Someone as strong on the screen as on the server is very rare. Choose the side that cannot wait.
+- **Asking them to do four jobs.** Design, product, development, hosting: they will help out on two, not on all four for a year.
+- **Counting the technologies on the CV.** Twelve lines of frameworks do not say whether a single feature has been useful to anyone.
+
+## How it works
+
+1. **Your product.** You show it to us, with what has to be built and the side where the person must be strongest.
+2. **Similar products.** We look for those who have shipped something close, and we open their code.
+3. **One message per person.** It talks about what they have done, then about what you are building.
+4. **The introduction.** You talk with someone who has already understood the role and wants to know more.
+
+The fee is 20% of the gross annual salary and is paid on hiring, never before: [our fee](/pricing).
+
+## Further reading
+
+- [How to hire a developer](/blog/comment-recruter-un-developpeur), the complete guide.
+- [Backend recruitment agency](/cabinet-recrutement-developpeur-backend), if the server matters more than the screen.
+- [Founding engineer recruitment agency](/cabinet-recrutement-founding-engineer), if this is your first technical hire.
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit, and their salaries.
+`,
+  faq: [
+    [
+      "Is a full-stack developer less good than a specialist?",
+      "On a narrow subject, often. On a complete feature, it is the opposite: they wait for nobody and see the problem from one end to the other. So the right question is what slows you down today, a difficult technical point or back-and-forth between two people.",
+    ],
+    [
+      "Do they need to know our framework already?",
+      "Rarely. A framework is a ready-made code base, like React or Angular, and a good developer moves from one to another. Keep your requirements for what takes longer to learn: modelling data, testing, shipping without breaking what works.",
+    ],
+    [
+      "How many years of experience should we ask for?",
+      "The median in the postings is five years. Ask for that if the person will be the only one deciding. If someone reviews their work, three years can be enough, provided they have already put a complete feature online. A first personal product counts too, if it has had users.",
+    ],
+    [
+      "Can we hire them fully remote?",
+      "Yes, and it is rare: 13 full-stack postings out of the 110 where the arrangement is clear. You can then search outside the Paris region. In return, you need written decisions and a colleague who is easy to reach. For a very first developer, plan some days together at the start.",
+    ],
+    [
+      "Can they look after the hosting too?",
+      "At the start, yes, especially if you use services that manage the servers for you. The day outages, costs or releases take up several days of their month, it is no longer a sideline: it is a DevOps job.",
+    ],
+    [
+      "What do coding agents like Claude Code or Cursor change?",
+      "They write fast, so sorting becomes the real work. A good full-stack developer breaks down the request, reviews what comes back and throws away what does not fit. In the interview, ask them for an example of generated code they refused, and the reason.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-developpeur-full-stack", fr, en };
 
 export default role;

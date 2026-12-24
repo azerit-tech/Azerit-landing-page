@@ -23,8 +23,9 @@ export const EN_SLUGS: Record<string, string> = {
   "cabinets-recrutement-ia": "ai-recruitment-agencies-france",
 };
 
-// a post's slug in the given language, from either of its slugs
-export function slugIn(lang: Lang, slug: string) {
-  const id = Object.keys(EN_SLUGS).find((k) => EN_SLUGS[k] === slug) ?? slug;
-  return lang === "en" ? (EN_SLUGS[id] ?? id) : id;
+// a page's slug in the given language, from either of its slugs: a post's,
+// or a role's with the roles' table (src/roleLinks.ts)
+export function slugIn(lang: Lang, slug: string, en = EN_SLUGS) {
+  const id = Object.keys(en).find((k) => en[k] === slug) ?? slug;
+  return lang === "en" ? (en[id] ?? id) : id;
 }

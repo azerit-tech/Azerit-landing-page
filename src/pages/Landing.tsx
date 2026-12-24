@@ -38,8 +38,8 @@ type Words = {
   // price, no percentage, no delay
   forWhom: { title: string; text: ReactNode; guide: string; guideLink: string; alt: string };
   // the title of the people's section, and the roles in one line under it,
-  // each with its page when it has one (src/roles.ts, in French only)
-  roles: { title: string; list: [name: string, path?: string][] };
+  // each with its page (src/roles.ts)
+  roles: { title: string; list: [name: string, path: string][] };
   feesAlt: string;
 };
 
@@ -91,7 +91,14 @@ const T: Record<Lang, Words> = {
     team: "Who we are",
     forWhom: {
       title: "A recruiting firm for startups and tech SMEs",
-      text: "We recruit software engineers for startups and small and mid-sized tech companies, in Paris and the Île-de-France region. Tech recruiting done by engineers: we read the code before we introduce anyone.",
+      // "IT" belongs to the Paris page, as "informatique" does in French: here it is the link to it
+      text: (
+        <>
+          We recruit software engineers for startups and small and mid-sized tech companies, in Paris and the
+          Île-de-France region. <Link to={href("en", "/cabinet-recrutement-informatique-paris")}>IT recruitment</Link> done
+          by engineers: we read the code before we introduce anyone.
+        </>
+      ),
       // the home's link to the hiring guide (SEO audit, 2026-12-09)
       guide: "Hiring on your own?",
       guideLink: "Our guide: how to hire a developer",
@@ -99,20 +106,7 @@ const T: Record<Lang, Words> = {
     },
     roles: {
       title: "The engineers we recruit",
-      list: [
-        ["Backend"],
-        ["Full-stack"],
-        ["Lead developer"],
-        ["DevOps and SRE"],
-        ["Data"],
-        ["AI"],
-        ["Embedded"],
-        ["Founding engineer"],
-        ["CTO"],
-        ["Cybersecurity"],
-        ["Microsoft 365"],
-        ["ERP project manager"],
-      ],
+      list: ROLE_LINKS.en,
     },
     feesAlt: "Voxel figures: a recruiter and a founder shake hands beside an engineer at a laptop",
   },
@@ -172,7 +166,7 @@ const T: Record<Lang, Words> = {
     },
     roles: {
       title: "Les ingénieurs que nous recrutons",
-      list: ROLE_LINKS,
+      list: ROLE_LINKS.fr,
     },
     feesAlt: "Personnages voxels\u00a0: une recruteuse et un fondateur se serrent la main, à côté d'un ingénieur devant son ordinateur",
   },
@@ -342,7 +336,7 @@ export function Landing() {
             {t.roles.list.map(([name, path], i) => (
               <Fragment key={name}>
                 {i > 0 && " · "}
-                {path ? <Link to={href(lang, path)}>{name}</Link> : name}
+                <Link to={href(lang, path)}>{name}</Link>
               </Fragment>
             ))}
           </p>

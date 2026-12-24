@@ -19,7 +19,7 @@ import { POSTS } from "./blog/posts";
 import { EN_SLUGS } from "./blog/slugs";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
 import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
-import { href, type Lang } from "./lang";
+import { href, langOf, type Lang } from "./lang";
 import { FAQ } from "./faq";
 import { ROLES } from "./roles";
 import { OFFERS, OFFERS_META, offerDesc, offerTitle } from "./offers";
@@ -93,10 +93,11 @@ export function render(path: string): string {
     );
   }
   // the pages by role read their slug from the route too
-  if (ROLES.some((r) => path === href("fr", `/${r.slug}`))) {
+  if (ROLES.some((r) => path === href(langOf(path), `/${r.slug}`))) {
     return renderToString(
       <StaticRouter location={path}>
         <Routes>
+          <Route path="/:slug" element={<Role />} />
           <Route path="/fr/:slug" element={<Role />} />
         </Routes>
       </StaticRouter>

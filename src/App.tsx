@@ -78,6 +78,8 @@ export function App() {
           <Route path="/engineers" element={<Engineers />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          {/* the pages by role (src/roles.ts), each at its English slug */}
+          <Route path="/:slug" element={<Role />} />
           {/* the same pages in French, see src/lang.ts: each reads its
               language from the URL. Legal and terms have one URL, in English */}
           <Route path="/fr" element={<Landing />} />
@@ -90,7 +92,6 @@ export function App() {
           {/* the open jobs, in French only (src/offers.ts) */}
           <Route path="/fr/offres" element={<Offers />} />
           <Route path="/fr/offres/:slug" element={<Offer />} />
-          {/* the pages by role, in French only (src/roles.ts) */}
           <Route path="/fr/:slug" element={<Role />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

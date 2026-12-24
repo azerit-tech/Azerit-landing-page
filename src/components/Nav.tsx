@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import { LogoMark } from "./Logo";
 import { Email } from "./Email";
-import { href, type Lang } from "../lang";
+import { href, switchPath, type Lang } from "../lang";
 import { ROLE_GROUPS, type MenuGroups } from "../roleLinks";
 import { BLOG_GROUPS } from "../blog/links";
 import { OFFER_GROUPS } from "../offers";
@@ -12,6 +12,8 @@ import { OFFER_GROUPS } from "../offers";
 const T = {
   en: {
     home: "Home",
+    roles: "Roles",
+    allRoles: "All roles",
     blog: "Blog",
     about: "About",
     cta: "Find My Engineer",
@@ -24,6 +26,8 @@ const T = {
   },
   fr: {
     home: "Accueil",
+    roles: "Métiers",
+    allRoles: "Tous les métiers",
     blog: "Blog",
     about: "À propos",
     cta: "Trouver mon ingénieur",
@@ -37,15 +41,22 @@ const T = {
   },
 } as const;
 
-// A menu of the bar, in French only: a <details>, so the links are in the
-// page's HTML, for search engines, while the menu is closed. A mouse opens it
-// by passing over it, and has a moment to come back before it closes; a finger
-// or the keyboard opens it by its name. Any other click closes it, and Escape;
-// opening another one too (they share a `name`). `base` is how the addresses
-// of its pages start; `all` is the page with the whole list: the panel's last
-// line leads there, and so does a mouse's click on the name.
-function Menu(props: { label: string; base: string; groups: MenuGroups; all: [name: string, path: string]; className?: string }) {
-  const { label, base, groups, all, className = "" } = props;
+// A menu of the bar: a <details>, so the links are in the page's HTML, for
+// search engines, while the menu is closed. A mouse opens it by passing over
+// it, and has a moment to come back before it closes; a finger or the
+// keyboard opens it by its name. Any other click closes it, and Escape;
+// opening another one too (they share a `name`). `base` is how the French
+// addresses of its pages start; `all` is the page with the whole list: the
+// panel's last line leads there, and so does a mouse's click on the name.
+function Menu(props: {
+  lang: Lang;
+  label: string;
+  base: string;
+  groups: MenuGroups;
+  all: [name: string, path: string];
+  className?: string;
+}) {
+  const { lang, label, base, groups, all, className = "" } = props;
   const { pathname } = useLocation();
   const navigate = useNavigate();
   const menu = useRef<HTMLDetailsElement>(null);
@@ -83,12 +94,12 @@ function Menu(props: { label: string; base: string; groups: MenuGroups; all: [na
       onPointerLeave={onHover(false)}
     >
       <summary
-        className={`nav-link${pathname.startsWith(href("fr", base)) ? " active" : ""}`}
+        className={`nav-link${switchPath(pathname, "fr").startsWith(href("fr", base)) ? " active" : ""}`}
         onClick={(e) => {
           // already open under the mouse: its click must not close it (detail is 0 from the keyboard)
           if (!hovered.current || e.detail === 0) return;
           e.preventDefault();
-          navigate(href("fr", all[1]));
+          navigate(href(lang, all[1]));
         }}
       >
         {label}
@@ -99,7 +110,7 @@ function Menu(props: { label: string; base: string; groups: MenuGroups; all: [na
             <div key={title}>
               <p>{title}</p>
               {links.map(([name, path, hint]) => (
-                <NavLink key={path} to={href("fr", path)}>
+                <NavLink key={path} to={href(lang, path)}>
                   {name}
                   <span>{hint}</span>
                 </NavLink>
@@ -107,7 +118,7 @@ function Menu(props: { label: string; base: string; groups: MenuGroups; all: [na
             </div>
           ))}
         </div>
-        <NavLink to={href("fr", all[1])} end className="nav-menu-all">
+        <NavLink to={href(lang, all[1])} end className="nav-menu-all">
           {all[0]}
         </NavLink>
       </div>
@@ -133,16 +144,17 @@ export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lan
           >
             {t.home}
           </NavLink>
+          <Menu
+            lang={lang}
+            label={t.roles}
+            base="/cabinet-recrutement-"
+            groups={ROLE_GROUPS[lang]}
+            all={[t.allRoles, "/cabinet-recrutement-informatique-paris"]}
+          />
           {lang === "fr" ? (
             <>
-              <Menu
-                label="Métiers"
-                base="/cabinet-recrutement-"
-                groups={ROLE_GROUPS}
-                all={["Tous les métiers", "/cabinet-recrutement-informatique-paris"]}
-              />
-              <Menu label="Nos offres" base="/offres" groups={OFFER_GROUPS} all={["Toutes nos offres", "/offres"]} className="nav-offers" />
-              <Menu label={t.blog} base="/blog/" groups={BLOG_GROUPS} all={["Tous les articles", "/blog/"]} className="nav-blog" />
+              <Menu lang={lang} label="Nos offres" base="/offres" groups={OFFER_GROUPS} all={["Toutes nos offres", "/offres"]} className="nav-offers" />
+              <Menu lang={lang} label={t.blog} base="/blog/" groups={BLOG_GROUPS} all={["Tous les articles", "/blog/"]} className="nav-blog" />
             </>
           ) : (
             <NavLink

@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-founding-engineer",
+const fr: RoleText = {
   title: "Cabinet de recrutement founding engineer · Azerit",
   desc: "Cabinet de recrutement de founding engineers pour startups. Nous cherchons ceux qui ont déjà construit un produit presque seuls. Honoraires au succès.",
   h1: ["Cabinet de recrutement de ", "founding engineers", "."],
@@ -115,5 +114,122 @@ Rien à payer pour lancer la recherche. L'honoraire est de 20 % du salaire annue
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "Founding Engineer Recruitment Agency in France · Azerit",
+  desc: "Founding engineer recruitment agency for startups in France. We look for people who have already built a product almost alone. No hire, no fee.",
+  h1: ["", "Founding engineer", " recruitment agency."],
+  lede: "Your first engineer will decide the technology stack, the quality and the hires that follow. We look for people who have already built a product almost alone.",
+  body: `
+## Founding engineer, CTO or cofounder?
+
+| Who | What they do | Choose them if |
+|---|---|---|
+| Founding engineer | They build, and spend their days in the product | You know what to build, and nobody is writing it |
+| [CTO](/cabinet-recrutement-cto) | They build at first, then answer for the team, the budget and the choices for the next three years | The team is growing, and someone has to lead it |
+| Technical cofounder | They decide everything with you, and take the same risk | The technology is what makes the company valuable |
+| Freelancer or development agency | They deliver what you have described | You are still testing the idea |
+
+The first two receive a salary and equity, the cofounder receives founder shares, and the freelancer sends an invoice.
+
+If you have a clear idea of the product and nobody to write it, a founding engineer is often the person you need. They can become CTO later.
+
+## The three kinds of engineer we look for
+
+- **The full-stack developer:** they deliver the whole application, and keep it alive. This is the default choice for software sold to businesses.
+- **The product engineer:** close to design, they know what needs to be built and how it should look on the screen. The one to take if your customers must choose you for ease of use.
+- **The AI engineer:** your product rests on models, and they know how to measure whether it works.
+
+## A rare title
+
+Between October and December 2026, we counted 52 founding engineer jobs in the Paris region, at 35 employers. That is few, next to the 881 full-stack developer jobs in the [same survey](/blog/offres-emploi-tech-ile-de-france). Do not count on the posting alone: many good candidates are not looking for this title, someone has to go and find them.
+
+That is what we do. 523 people entered our four founding engineer searches, in Paris, London and San Francisco. 469 had a GitHub account.
+
+English is the rule in these postings: of the 23 whose text we have, 18 are written in English.
+
+## Salary and equity: how to build the offer
+
+We do not publish a salary grid for this title: 23 postings read is too few for an honest range. Start instead from what the person would earn elsewhere. In our survey, a senior full-stack developer is offered €60k to €75k gross per year, a lead €73k to €88k. The further your fixed pay falls below that level, the more the equity has to weigh.
+
+In France, this equity often takes the form of BSPCE, the French startup stock options: they give the right to buy shares later, at the price set when you grant them. According to Bpifrance Création, the French public investment bank's service for founders, only joint-stock companies less than fifteen years old can issue them, and other conditions apply. An SAS (simplified joint-stock company) can, an SARL (limited liability company) cannot.
+
+A percentage alone does not say much. Also write down:
+
+- **The total number of shares**, without which a number of options means nothing.
+- **The purchase price**, and the valuation used at the last funding round.
+- **The schedule.** For hired executives, the usual practice is four years, with nothing vested before one year, according to the barometer of the recruitment agency mad (June 2026).
+- **What the person keeps if they leave.**
+
+## What makes us select someone
+
+- **A product delivered, with users.** A mock-up is not enough: a product that is online can be tried, public code can be read.
+- **A very small team:** one of the first ten employees, or their own company, even if it failed.
+- **The wish to decide.** Someone who waits for a specification will be unhappy in your company.
+- **Care.** What they write in the first year, the next engineers will live with.
+
+An impressive big-company name replaces none of these four points. Over there, other teams took care of hosting, design and priorities.
+
+## Three questions to ask them
+
+- **"What did you decide not to build?"** A good answer names a request they turned down, the reason, and what the team did instead.
+- **"Tell me about a product that nobody used."** You are looking for the moment they understood it, and what they have done differently since. If they blame only the market, they have learned nothing.
+- **"Here is our idea. What do you put online in two weeks?"** They should ask questions about your users, then cut a great deal. If they start by choosing the technologies, be wary.
+
+## What they will ask you
+
+How many months of cash you have, how much equity and in what form, who decides on the product. Prepare your answers: a good candidate asks these questions on the very first call, and so do we.
+
+## What makes the search fail
+
+- **Using the CTO title as bait.** You may need an executive in two years, and the title will already be taken.
+- **Asking for a founder's commitment in exchange for an employee's share.** Nights and weekends are not something to demand from a person who does not have your share.
+- **Waiting until everything is written down.** A clear vision is enough. A forty-page specification attracts someone who carries out orders.
+
+## How it works
+
+1. **Your bet.** The product, the funding, and what has to exist in six months.
+2. **The cousin products.** We start from what resembles yours, and work back to the people who built it.
+3. **A conversation.** We talk to them about their product, then about yours, risks included.
+4. **Your meeting.** They know where you stand, and they want to try.
+
+Nothing to pay to start the search. The fee is 20% of the gross annual salary. No hire, no fee: see [our fees](/pricing).
+
+## Further reading
+
+- [Hiring a CTO for a startup](/blog/recruter-un-cto-startup): when, what kind of person, how much equity.
+- [Full-stack developer recruitment agency](/cabinet-recrutement-developpeur-full-stack).
+- [AI engineer recruitment agency](/cabinet-recrutement-ingenieur-ia).
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit, and their salaries.
+`,
+  faq: [
+    [
+      "How does a founding engineer differ from a technical cofounder?",
+      "The cofounder takes the same risk as you and receives founder shares. The founding engineer is hired: a contract, a salary, a smaller share. If you expect them to raise funds and decide the strategy, you are looking for a business partner.",
+    ],
+    [
+      "How much equity should we give a founding engineer?",
+      "We have no reliable figure for this title in France. The closest reference is the CTO hired at seed stage: 1 to 3% of the company, according to the barometer of the recruitment agency mad (June 2026). Do not reuse it as it stands: the role is different, and everything depends on the salary the person gives up.",
+    ],
+    [
+      "Should the job posting be written in English?",
+      "That is the usual practice: 18 of the 23 postings we read are. Do it if your team works in English, or if you are also searching outside France. Otherwise, write in French and say which language the working day happens in. What matters is that nobody is surprised.",
+    ],
+    [
+      "Can we take someone with little experience?",
+      "Yes, if they have already put a product online almost alone and kept it running for several months. Years count less than that complete journey. In that case, plan for an experienced engineer, an adviser or a friend of the team, to review their major choices at the beginning.",
+    ],
+    [
+      "I am not technical. How do I avoid a mistake?",
+      "Ask for a demonstration of a product the person has built, then ask what they would redo. You will be able to judge how clear they are and how well they understand customers. For the code, you need an engineer: in a search with us, we read it and tell you what we think of it.",
+    ],
+    [
+      "Is a development agency not enough to start with?",
+      "To test an idea, it often is. The problem comes afterwards: every change becomes a quote, and what the agency has learned leaves with it. When your first customers ask for one improvement a week, you need someone in the team.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-founding-engineer", fr, en };
 
 export default role;

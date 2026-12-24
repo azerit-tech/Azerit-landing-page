@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-chef-de-projet-erp",
+const fr: RoleText = {
   title: "Cabinet de recrutement chef de projet ERP · Azerit",
   desc: "Cabinet de recrutement de chefs de projet ERP : SAP, Oracle, Dynamics, Infor. En CDI, à Paris et en région. Nous vérifions les déploiements qu'ils ont menés.",
   h1: ["Cabinet de recrutement de ", "chefs de projet ERP", "."],
@@ -118,5 +117,125 @@ Le poste est en CDI, dans votre entreprise, à Paris ou en région. Tant que vou
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "ERP Project Manager Recruitment Agency in France · Azerit",
+  desc: "ERP project manager recruitment agency in France: SAP, Oracle, Dynamics, Infor. Permanent hires, in Paris or elsewhere. We check the rollouts they have led.",
+  h1: ["", "ERP project manager", " recruitment agency."],
+  lede: "An ERP rollout is won or lost on the sites, not in meetings. We look for those who have already seen one through to the end.",
+  body: `
+## Project manager, consultant or developer?
+
+The ERP is the software that runs accounting, stock, purchasing and production. Four roles work around it.
+
+| Role | Their work | Hire one if |
+|---|---|---|
+| **Project manager**, on your side | Directs the integrator (the firm that installs the ERP), gets the business teams to decide, holds the date and the budget | A project is starting, or going off track |
+| **Functional consultant** | Turns accounting, stock or production into settings | The integrator bills you for every small request |
+| **ERP developer** | Writes what the software does not do by itself: screens, exchanges with your other tools | You have a lot of custom development |
+| **Application manager** | Keeps the ERP going after the go-live: access rights, changes, versions | The ERP is running and has no owner |
+
+## Which ERP project manager do you need?
+
+- **For a first ERP:** someone who knows how to choose, direct an integrator and get the business teams to decide.
+- **For a rollout across several sites:** someone who has already built a common model, and who knows when to accept an exception.
+- **For a project that has gone wrong:** someone who lays everything out again, says what to stop, and keeps the rest on track.
+
+These are not the same people. We choose with you on the first call.
+
+## The same ERP, or the same line of business?
+
+SAP, Oracle, Dynamics, Infor: insisting on your exact software soon shortens the list. It is justified if the person has to configure it themselves. If they direct an integrator, having done a rollout in a sector close to yours often counts for more.
+
+Manufacturing is the best example: production, stock and quality cannot be learned in three weeks.
+
+## What salary for an ERP project manager?
+
+Our survey of late 2026 counts only 14 ERP postings, from 11 employers. That is too few to draw a salary or a trend from. Two agencies publish benchmarks for 2027, gross per year:
+
+| Source and role | Low | Middle | High |
+|---|---|---|---|
+| Michael Page, functional project manager for ERP, CRM, BI | €40k | €53.5k | €70k |
+| Michael Page, SAP project manager | €45k | €64k | €90k |
+| Robert Half, ERP project manager, France | €51k | €62k | €71k |
+| Robert Half, ERP project manager, Paris | €55k | €67k | €77k |
+
+The figures from [Michael Page](https://www.michaelpage.fr/grilles-de-salaires/technology) are for the Paris region, without variable pay. At Robert Half, a quarter of salaries are below the low figure, and a quarter above the high one.
+
+## Where projects go off track
+
+A good candidate will bring these up before you ask.
+
+- **Data migration.** Duplicate customers, items with no unit, wrong stock levels: the new ERP takes it all over. Ask who cleaned the data, and how many dry runs took place before the real transfer.
+- **The go-live.** One Monday, the old tool stops. You need a date far from the stocktake and the closing of the accounts, people in the workshops on the first morning, and a plan for going back.
+- **Electronic invoicing.** Since 1 September 2026, every company in France must be able to receive its invoices in this form, and the largest ones, including mid-sized companies (ETI, the French tier above SMEs), must issue them. SMEs will follow on 1 September 2027, according to the French tax authority. Everything goes through a platform approved by the state: your ERP has to be connected to it.
+- **The end of support.** SAP ends standard maintenance of its former ERP, SAP ERP 6.0, at the end of 2027, with a paid extension until the end of 2030. If you are still on it, look for someone who has already led a move to S/4HANA.
+
+## We read projects, not code
+
+Of the 65 people in our current search, 3 have a GitHub account. For this role, our usual method is of no use, and we start from the person's career: which sites, what budget, taken how far. Then we ask four questions, which you can reuse:
+
+| Question | What a good answer contains |
+|---|---|
+| **The difficult site.** Where did the rollout go badly? | A place, a cause, and what changed for the next one |
+| **The exception.** Which request from a business team did you refuse? | The reason, what was offered instead, who made the call |
+| **The switchover.** On the first morning, what was not working? | A concrete failure, such as labels that no longer print, and who fixed it |
+| **The integrator.** What did you keep in-house, and why? | At least the data, the tests and the decisions |
+
+Someone who only followed the project talks about committees and schedules. Someone who led it talks about the labels.
+
+## What the posting often leaves out
+
+- **Travel between sites, and the share of on-site work.** A good candidate asks about them from the first exchange.
+- **The date of the next switchover.** With a three-month notice period, the person may arrive after it.
+- **The time given by the business teams.** If your accountant and your workshop manager have no hours set aside for the project, no project manager will succeed.
+- **What comes next.** What will this person do once the ERP is up and running? A good answer will win you candidates for a permanent contract (CDI, in France).
+
+We settle these points with you before writing to anyone.
+
+## How it works
+
+1. **You tell us about the project.** The sites, the integrator, what is signed, what is running late.
+2. **We look for the same kind of project.** Same company size, same sector if the role calls for it.
+3. **We call the candidates.** A message first, then a conversation about their last go-live.
+4. **You meet someone who knows what to expect.** They know the location, the travel and the real state of the project.
+
+The job is on a permanent contract, in your company, in Paris or elsewhere in France. No hire, no fee: [see our fee](/pricing).
+
+## Further reading
+
+- [How long it takes to hire](/blog/delai-recrutement-developpeur): the timeline for an engineer or manager-level hire, notice period included.
+- [The price of a recruitment agency](/blog/prix-cabinet-recrutement-developpeur): on success, at a flat rate, with or without a retainer.
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit for, and their salaries.
+`,
+  faq: [
+    [
+      "The integrator already has a project manager. Do we need one of our own?",
+      "Yes, as soon as the project touches several departments. The integrator's project manager defends their own schedule and contract. Yours gets your teams to decide, checks what is delivered and knows your data. Without one, these decisions fall to the head of the company, or are not made.",
+    ],
+    [
+      "When should we hire an ERP project manager?",
+      "Before you choose the integrator, if you can: the person will have to live with that contract. Allow about three months for the search, going by the 2026 average that Apec, France's executive employment agency, gives for an engineer or manager-level hire, then a notice period that can last three months.",
+    ],
+    [
+      "Permanent contract, freelancer or interim manager?",
+      "A freelancer or an interim manager suits a project that has an end, or an urgent rescue. Choose a permanent contract if other sites will follow or if nobody is in charge of the ERP. We only recruit on permanent contracts.",
+    ],
+    [
+      "Can we give the project to one of our own employees?",
+      "Yes, if that person knows your business well, is able to say no and really leaves their old job during the project. At half-time, the urgent task of the day always wins. You then need a solid integrator, or a consultant to help them with the method and the tests.",
+    ],
+    [
+      "Do we need an IT person or someone from the business?",
+      "To lead the project, experience of a rollout comes before the degree. A former accountant or a former production manager can do very well: the teams listen to them. To configure the software or write code, on the other hand, you need real practice of your ERP.",
+    ],
+    [
+      "How do we check that a candidate really led their project?",
+      "Ask for the date of the go-live, the number of users and what was not working in the first week. Then ask what they would do differently. Someone who led the project answers with names of departments and precise problems. A reference check confirms it, with their consent.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-chef-de-projet-erp", fr, en };
 
 export default role;

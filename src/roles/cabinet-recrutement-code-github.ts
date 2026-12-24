@@ -1,10 +1,9 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
 // Not a job but how we judge one: for the buyer who looks for a firm that
 // reads the code. The shares by job are counted from our own searches (Azerit
 // app, since October 2026), the same as on each role's page.
-const role: Role = {
-  slug: "cabinet-recrutement-code-github",
+const fr: RoleText = {
   title: "Cabinet de recrutement qui lit le code GitHub · Azerit",
   desc: "Comment nous jugeons un développeur sur son code GitHub avant de vous le présenter : ce que nous lisons, ce que nous ignorons et comment faire sans code public.",
   h1: ["Un cabinet de recrutement qui ", "lit le code", "."],
@@ -96,5 +95,100 @@ Nous lui avons parlé avant. Il connaît le poste, et il a accepté que nous vou
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "Recruitment Agency That Reads GitHub Code · Azerit",
+  desc: "How our recruitment agency in France judges developers on their GitHub code before introducing them: what we read, what we ignore, and how to do without it.",
+  h1: ["A recruitment agency that ", "reads the code", "."],
+  lede: "A CV says where someone has worked. Their public code shows what they have done. We are engineers: we look at both, and we explain it to you without jargon.",
+  body: `
+## What the code adds to the CV
+
+| Your question | On the CV | In the public code |
+|---|---|---|
+| What have they built? | A job title, a list of tools | The project itself, which anyone can open |
+| What was their share? | "Contributed to" | Their name and a date on every change |
+| Does their work hold up? | Rarely stated | Tests, and other projects that have accepted it |
+| How do they take criticism? | Nothing | Their replies when someone else reviews their work |
+
+## What we read, in order
+
+1. **Whose work it is.** A copied project appears on the account of the person who copied it. We first check who wrote what.
+2. **Who accepted it.** When a well-known project accepts a change from outside, someone who owed its author nothing has reviewed it.
+3. **How it is written.** We open a few files: the structure, the tests, what happens when an operation fails.
+4. **How the person reviews others.** A precise and polite remark points to a good colleague. It is also where you can tell a senior engineer.
+5. **How old it is.** A fine project from 2019 tells you what the person could do in 2019.
+
+Then we compare with your role. Excellent interface code proves nothing for a backend role.
+
+## What does not impress us
+
+- **A project's stars.** They measure its popularity.
+- **The green squares on a GitHub account.** They count contributions, without saying what they are worth.
+- **A famous name.** A thousand contributions to a database may have touched only its interface. You have to open the files.
+- **A hiring test presented as a product.** Nobody has ever used it.
+
+## What this reading changes
+
+This autumn, on three CTO searches, we read the code of 82 finalists a second time. 24 changed places in our ranking. For some, we had credited the person with someone else's work. Others presented changes as delivered when nobody had accepted them.
+
+Without this second reading, you would have discovered the gap in an interview, or after the hire.
+
+## Not everyone has public code
+
+:: Share of the people in our searches who have a GitHub account
+:: AI engineer | 93
+:: Founding engineer | 90
+:: Backend developer | 75
+:: SRE | 50
+:: Embedded Linux | 24
+:: Cybersecurity | 9
+:: ERP project manager | 5
+
+These shares come from our searches since October 2026, from 22 people in cybersecurity to 1,207 in backend. We find many developers through GitHub, which inflates the first lines.
+
+And an account can be empty: inside companies, almost all code stays private. That is not a bad sign. We then judge the career: what was built, at what scale, how much of it was the person's own work, how long they stayed. In [cybersecurity](/cabinet-recrutement-cybersecurite) or for an [ERP project](/cabinet-recrutement-chef-de-projet-erp), that is where we start.
+
+## What you receive
+
+One page per candidate, which takes a minute to read: what they have done, what they are looking for, their salary, their availability, and the points to know before meeting them. On the code, one sentence that everyone understands, and the link to their GitHub when they have one: your team can check.
+
+We have spoken to them first. They know the role, and they have agreed to be introduced to you.
+
+## To do it yourself
+
+- [How to source developers on GitHub](/blog/how-to-source-engineers-on-github): the searches to copy, and how to read a GitHub account in five minutes.
+- [GitHub or LinkedIn](/blog/github-vs-linkedin-for-hiring-engineers): who you find where.
+- [How to hire a developer](/blog/comment-recruter-un-developpeur), from the need to the signature.
+`,
+  faq: [
+    [
+      "Is a developer without GitHub less good?",
+      "No. Most companies keep their code to themselves, and many good developers have neither the time nor the wish to publish any in the evening. An empty account deprives us of one piece of evidence, nothing more. We then look for it in the person's career, and after that in the conversation.",
+    ],
+    [
+      "AI writes part of the code. Is it still useful to read it?",
+      "Yes, but we no longer look for the same thing in it. Producing a lot of code has become easy. Knowing which code to keep, testing it and refusing the rest has not. That shows in the tests, in the reviews, and in the way a project changes over several months.",
+    ],
+    [
+      "Do we still need to give a technical test?",
+      "Not always. If the person has published recent work that is close to yours, an hour of discussion about it will tell you more than an exercise. If they have nothing public, give a short exercise, taken from your day-to-day work. Someone who already has a job will not spend their weekend on it.",
+    ],
+    [
+      "How is this different from a tool that scores GitHub accounts?",
+      "A tool counts: stars, contributions, languages. These numbers help to find people, not to choose one. We use AI too, to search and for a first sort. But before we introduce someone to you, we have opened their work and we have spoken to them.",
+    ],
+    [
+      "Does the candidate know that you have read their code?",
+      "Yes: when a project is what made us write to them, our first message mentions it. Engineers reply to that more often. Across six of our campaigns, 21% replied when the message started from their code, against 11% when it started from their career. This is not a controlled experiment, but the gap is clear.",
+    ],
+    [
+      "We are not technical. What will we do with your opinion?",
+      "You will use it to decide who to meet. We write what the code shows and what it does not show, in everyday words. The rest is up to you: how much the person wants the job, how clearly they explain things, and how they get on with your team.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-code-github", fr, en };
 
 export default role;

@@ -45,8 +45,9 @@ const latest = (...dates) => dates.filter(Boolean).sort().at(-1);
 const LOCALE = { en: "en_US", fr: "fr_FR" };
 // "/blog/" or a post's URL in the given language, with its slug in that language (src/lang.ts)
 const blogPath = (lang, slug = "") => href(lang, `/blog/${slug}`);
-// a page and its French twin under /fr (src/lang.ts; the home's is "/fr/", a directory index)
-const twins = (path) => ({ en: path, fr: href("fr", path) });
+// a page and its French twin under /fr (src/lang.ts; the home's is "/fr/", a
+// directory index; a role's page has a slug per language)
+const twins = (path) => ({ en: href("en", path), fr: href("fr", path) });
 
 // the pages, each with the files whose last commit dates it
 const SOURCES = {
@@ -87,16 +88,19 @@ const ROUTES = [
     alternates: twins(path),
     lastmod: lastCommit(...SOURCES[path]),
   })),
-  // the pages by role, in French only (src/roles.ts)
-  ...ROLES.map((role) => ({
-    path: href("fr", `/${role.slug}`),
-    out: `fr/${role.slug}.html`,
-    title: role.title,
-    desc: role.desc,
-    lang: "fr",
-    lastmod: lastCommit(`src/roles/${role.slug}.ts`),
-    role,
-  })),
+  // the pages by role, once per language (src/roles.ts)
+  ...ROLES.flatMap((role) =>
+    ["en", "fr"].map((lang) => ({
+      path: href(lang, `/${role.slug}`),
+      out: `${href(lang, `/${role.slug}`).slice(1)}.html`,
+      title: role[lang].title,
+      desc: role[lang].desc,
+      lang,
+      alternates: twins(`/${role.slug}`),
+      lastmod: lastCommit(`src/roles/${role.slug}.ts`),
+      role,
+    }))
+  ),
   // the open jobs and their list, in French only (src/offers.ts)
   { path: href("fr", "/offres"), out: "fr/offres.html", ...OFFERS_META, lang: "fr", lastmod: lastCommit("src/offers.ts") },
   ...OFFERS.map((offer) => ({
@@ -234,11 +238,11 @@ function pageGraph({ url, path, lang, title, desc, post, blog, role, offer, last
     graph.push(faqPage(faqText(lang)));
   }
   if (role) {
-    graph.push(faqPage(role.faq.map(([q, a]) => ({ q, a }))), {
+    graph.push(faqPage(role[lang].faq.map(([q, a]) => ({ q, a }))), {
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}/fr/` },
-        { "@type": "ListItem", position: 2, name: role.h1.join("").replace(/\.$/, ""), item: url },
+        { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}${href(lang, "/")}` },
+        { "@type": "ListItem", position: 2, name: role[lang].h1.join("").replace(/\.$/, ""), item: url },
       ],
     });
   }
@@ -450,6 +454,7 @@ ${Object.entries(PAGES)
   .filter(([path]) => !["/legal", "/terms"].includes(path))
   .map(([path, { title, desc }]) => llmsPage(path, title, desc))
   .join("\n")}
+${ROLES.map((role) => llmsPage(href("en", `/${role.slug}`), role.en.title, role.en.desc)).join("\n")}
 ${llmsPage("/blog/", "Blog (English)", "Guides and notes on hiring engineers from their code.")}
 ${llmsPage("/fr/blog/", "Blog (French)", "The same articles in French.")}
 
@@ -465,7 +470,7 @@ ${llmsPage("/fr/", HOME_FR.title, HOME_FR.desc)}
 ${Object.entries(PAGES_FR)
   .map(([path, { title, desc }]) => llmsPage(href("fr", path), title, desc))
   .join("\n")}
-${ROLES.map(({ slug, title, desc }) => llmsPage(href("fr", `/${slug}`), title, desc)).join("\n")}
+${ROLES.map((role) => llmsPage(href("fr", `/${role.slug}`), role.fr.title, role.fr.desc)).join("\n")}
 ${posts.map(({ post }) => llmsPage(blogPath("fr", post.slug), post.fr.title, post.fr.description)).join("\n")}
 `;
 writeFileSync(new URL("../dist/llms.txt", import.meta.url), llms);

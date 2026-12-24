@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-developpeur-backend",
+const fr: RoleText = {
   title: "Cabinet de recrutement développeur backend · Azerit",
   desc: "Cabinet de recrutement de développeurs backend à Paris et à distance. Nous cherchons ceux qui ont déjà tenu un système en production. Honoraires au succès.",
   h1: ["Cabinet de recrutement de ", "développeurs backend", "."],
@@ -124,5 +123,131 @@ En CDI, chez vous, à Paris ou à distance. Nous sommes payés quand vous embauc
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "Backend Developer Recruitment Agency in France · Azerit",
+  desc: "Backend developer recruitment agency in France, for Paris and remote roles. We look for people who have already run a system in production. No hire, no fee.",
+  h1: ["", "Backend developer", " recruitment agency."],
+  lede: "A backend developer is judged on the day the load climbs and something breaks. We look for people who have already lived through that day.",
+  body: `
+## Which backend developer do you need?
+
+- **The product backend:** APIs (the access points your screens and your partners use), a data model, business rules that change often. This developer's code has to stay easy to change.
+- **The high-volume backend:** message queues, events by the million, processing that must not lose anything. This developer must already have seen a system reach its limits.
+- **The platform:** services that other developers, or AI agents, use all day long. This developer has to know how to document, and how to break nothing for those who depend on the work.
+
+An excellent candidate for the first may get bored in the second. We settle it with you before we search.
+
+## Is a backend developer really what you need?
+
+Start from the symptom:
+
+| What you see | Who to hire |
+|---|---|
+| Every change to one rule breaks another | A product backend developer |
+| Data gets lost, or arrives twice | A high-volume backend developer |
+| Releases fail, the cloud bill climbs | A DevOps engineer |
+| The APIs are ready, the screens do not keep up | A full-stack or front-end developer |
+
+## What employers ask for
+
+:: Share of backend postings that mention each technology, in the Paris region
+:: PostgreSQL | 43
+:: Python | 31
+:: TypeScript | 29
+:: AWS | 27
+:: Kubernetes | 25
+:: Kafka | 16
+:: Java | 15
+
+No language dominates. The database, on the other hand, comes up almost one time in two. One posting in four also mentions Kubernetes, which runs services across a group of servers. If someone on your side already looks after it, take it off your criteria: you will keep good candidates.
+
+- **Few postings are open to beginners.** 96 put a number on experience: 68 ask for five years or more, 22 for three or four years, only 6 for two years or less.
+- **English is common.** 46% of postings are written in English. You work in French? Say so: you will reach the people the others rule out.
+- **Full remote work remains rare.** 11 postings out of the 84 whose arrangement is clear. Among the 37 that give a number of days, 27 offer two a week.
+
+## What is the salary of a backend developer in Paris?
+
+| Level stated in the title | Salary displayed, gross per year |
+|---|---|
+| None | too few postings |
+| Senior | €64k to €75k |
+| Lead | €70k to €93k |
+
+All levels taken together, the median range runs from €62k to €75k gross per year ([the other roles](/blog/salaire-informatique-paris)). These figures cover 212 postings from 141 employers, including 35 postings with a salary, drawn from [our survey of late 2026](/blog/offres-emploi-tech-ile-de-france). With 35 postings, keep the order of magnitude in mind, not the nearest thousand euros.
+
+## What a search takes
+
+For one very experienced backend role, fully remote, we wrote to 372 engineers. 87 replied, refusals included: close to one in four.
+
+In all, 1,207 people have entered our three backend searches since October 2026. 910 had a GitHub account. The other 297 we judge on their career: the size of the system they kept running, for how long, and what they answered for when it went down.
+
+## What we read in their code
+
+- **What happens when it fails:** the retry, the duplicate, the lost message, the database that no longer answers.
+- **Contributions accepted elsewhere:** a database, a message queue, a framework. The person in charge of the project has reviewed them.
+- **Changes of structure:** how a table that was already full was modified, and whether a way back was planned.
+- **Discussions:** how the person defends a choice, and how they change their mind.
+
+## Three questions for the interview
+
+- **"A payment arrives twice. What does your system do?"** A good answer plans for the duplicate: a unique identifier, a second message recognised and ignored. "That cannot happen" is the wrong answer.
+- **"A page has become slow overnight. Where do you start?"** With a measurement, not with a guess. Then what has changed, the query at fault, a missing index (the table of contents that saves the database from rereading everything).
+- **"How do you modify a table that everyone uses?"** In several steps, so that the old code and the new code work at the same time, with a way to go back.
+
+If you do not write code, note one thing: is the person telling you about a real case, or about a principle?
+
+## The mistakes that cost a lot
+
+- **Hiring for traffic you do not have.** A specialist in very high volumes may well complicate a product that has a hundred customers.
+- **Ruling people out on the language.** It is learned faster than how to handle an outage.
+- **Keeping quiet about on-call duty.** Only 2% of backend postings mention it. If someone has to answer at night, say so in the posting, with how often and how it is compensated.
+
+## How it works
+
+1. **Your system.** What breaks today, what is growing, and what will have to hold up a year from now.
+2. **The people who have run one like it.** We look for the same size and the same constraints, before the same language.
+3. **The first contact.** We write to them one by one, about a specific piece of work.
+4. **The interview with you.** The person already knows your problems, and that is what draws them in.
+
+On a permanent contract (CDI, in France), in your company, in Paris or remote. We are paid when you hire, and only then: [our fee](/pricing).
+
+## Further reading
+
+- [Ask what breaks](/blog/ask-what-breaks): the question we always ask, the last outage.
+- [Hiring a senior developer](/blog/recruter-un-developpeur-senior): timelines, replies, mistakes.
+- [DevOps and SRE recruitment agency](/cabinet-recrutement-devops-sre), if the subject is infrastructure.
+- [Full-stack recruitment agency](/cabinet-recrutement-developpeur-full-stack), if you need the screen as well.
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit for, and their salaries.
+`,
+  faq: [
+    [
+      "Should we insist on the programming language we use?",
+      "Most of the time, no. Python appears in 31% of backend postings, TypeScript in 29%, Java in 15%: none stands out, and a good developer switches without any drama. Insist instead on what they must have kept running, for example a database under heavy load or payments.",
+    ],
+    [
+      "What is the difference between a backend developer and a DevOps engineer?",
+      "The backend developer writes the software that runs on the server: rules, data, exchanges. The DevOps engineer takes care of the place where it runs: deployment, network, monitoring, costs. In a small team, the first often does a little of the second. Two full-time jobs, however, call for two people.",
+    ],
+    [
+      "How do you judge a backend developer who has nothing public?",
+      "By what they have kept running. Ask them to draw their last system, then point at an arrow: what if this link goes down? Someone who has operated it answers straight away, with a memory. Having no public code is not a flaw.",
+    ],
+    [
+      "Can you hire a junior backend developer?",
+      "Yes, if an experienced colleague reviews their work every day. Few employers take the risk: 6 postings out of 96 ask for two years or less. So you will probably have less competition. If they have to look after production alone, take someone who has already done it.",
+    ],
+    [
+      "Does full remote work help to hire a backend developer?",
+      "It widens the search beyond the Paris region, and few employers offer it. In return, it calls for written decisions and well-managed access. If you are unsure, at least give a precise number of days: one tech posting in two says nothing about remote work.",
+    ],
+    [
+      "How many years of experience should we ask for?",
+      "The median among postings is five years. The number matters less than what lies behind it: five years on a service with little use do not teach what a single year of real load does. Ask for a situation they have lived through, and keep the years as a simple guide.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-developpeur-backend", fr, en };
 
 export default role;

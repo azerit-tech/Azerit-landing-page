@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-data-engineer",
+const fr: RoleText = {
   title: "Cabinet de recrutement data engineer à Paris · Azerit",
   desc: "Cabinet de recrutement data à Paris : data engineers et analytics engineers. Nous lisons leurs pipelines avant de vous les présenter. Honoraires au succès.",
   h1: ["Cabinet de recrutement de ", "data engineers", " à Paris."],
@@ -115,5 +114,122 @@ Vous signez un CDI avec l'ingénieur, à Paris ou autour. Un honoraire à l'emba
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "Data Engineer Recruitment Agency in Paris, France · Azerit",
+  desc: "Data engineer recruitment agency in Paris, France, for data and analytics engineers. We read their pipelines before we introduce them. No hire, no fee.",
+  h1: ["", "Data engineer", " recruitment agency in Paris."],
+  lede: "Behind the word data, there are several jobs. We look for the one you need, and we read the code before we introduce anyone to you.",
+  body: `
+## Which data role do you need?
+
+Start from what is going wrong today. The job title comes after.
+
+| What you hear in the office | The role to hire |
+|---|---|
+| "Yesterday's figures have not arrived" | Data engineer |
+| "Finance and marketing do not have the same revenue figure" | Analytics engineer |
+| "The data warehouse bill has doubled, and everyone has access to everything" | Platform-focused data engineer |
+| "We could do with a dashboard" | Data analyst |
+| "We want to predict which customers are going to leave" | Data scientist or machine learning engineer |
+
+Here is what each one must be able to do:
+
+- **The data engineer** brings the data to the warehouse, the database where you gather it, on time and complete. They must know how to rerun a failed load without creating duplicates, and be warned before you are when a source changes.
+- **The analytics engineer** turns it into clean, tested tables that your teams use on their own. They must know how to write readable SQL, and get two departments to agree on one definition.
+- **The platform-focused data engineer** looks after the foundation: access rights, costs, test environments. It is a job close to infrastructure.
+
+In a small team, the first two roles often fall to the same person. You then need to know which one really matters: we settle it with you on the first call.
+
+## What the postings say
+
+[Our late 2026 survey](/blog/offres-emploi-tech-ile-de-france) counts 208 data engineer postings that we read in full, from 163 employers in the Paris region.
+
+- **Experience.** 97 postings put a number on it, with a median of 5 years: 50 ask for five years or more, 30 for three or four years, 17 for two years or less.
+- **English.** About one posting in three is written in English (32%).
+- **Remote work.** Two days a week in 20 postings, out of the 27 that give a number.
+- **On-call duty.** Only 3% mention it. If your loads run at night and the figures are expected at 8 am, say who gets up when they fail.
+
+## The salary of a data engineer in Paris
+
+We noted the salary in 29 of these postings. In gross annual fixed pay:
+
+| Level in the title | Data engineer | All tech roles |
+|---|---|---|
+| Not stated | €50k to €60k | €50k to €60k |
+| Senior | €63k to €83k | €63k to €80k |
+| Lead | too few postings | €70k to €88k |
+
+So a data engineer is paid like a developer. Michael Page, which groups the role with the data scientist, gives €45k at the low end, €59k on average and €80k at the high end for the Paris region (2027 salary grid). The other roles and the conversion to net pay: [tech salaries in Paris](/blog/salaire-informatique-paris).
+
+## Engineers the usual search does not see
+
+For one data role in Paris, we found 1,244 GitHub accounts starting from the words of the job. 1,018 of them were missed by the standard search, by city and by programming language.
+
+The job relies on tools whose code is public: Airflow, dbt, Spark, Dagster, Kafka, DuckDB. Those who use them every day sometimes leave a fix, a connector or an adapter there. That is where we look.
+
+## What we check, and how
+
+- **An accepted contribution** to a tool they use at work: it was reviewed by the people who maintain it.
+- **The problem it solves.** Restarting an interrupted load, picking up only what is new, coping with a column that changes name: this is the daily work of the job.
+- **The reaction to a bad source.** We look for the check that stops everything when a file arrives half empty. When the data is good, any pipeline (the series of steps that carries it) looks as if it works.
+- **Scale.** Ten tables reloaded every night and a continuous stream of events are two different jobs. We ask for the volumes, the frequency and the number of sources.
+- **What they carried alone.** Having used a platform that others built is not the same as having built it. We ask the question directly.
+
+Many have nothing public: their pipelines belong to their employer. For them, the career path and the conversation do the work.
+
+## The mistakes that make the search fail
+
+- **Promising something new when the job is to take over something old.** Scripts without tests and an author who has left: say so in the first conversation. Some people like putting things back in order. Those who find out when they arrive leave again.
+- **Looking for a specialist in very large volumes.** If your data fits in an off-the-shelf warehouse, an engineer who is solid in SQL and Python will be more useful to you than a Spark expert.
+- **Not saying who decides.** Without someone in charge to settle priorities, your new hire will spend their days pulling figures for every department.
+- **Hiring "to prepare for AI", with no AI project.** Name the first use: the engineer will know which data to bring in first.
+- **Changing the criteria after three candidates.** Before you start, set what is required and what can be learned on the job.
+
+## How it works
+
+1. **A first call.** Where your data comes from, who uses it, and what breaks down.
+2. **The search.** We start from the tools close to yours, then from the people who fix them.
+3. **The approach.** Each person receives a message written for them, which starts from their work and arrives at your problem.
+4. **The introduction.** The candidate already knows what state your data is in, and wants to meet you.
+
+You sign a permanent contract (CDI, in France) with the engineer, in Paris or nearby. One fee on hire, and nothing to pay before: [our fee](/pricing).
+
+## Further reading
+
+- [Hiring a data engineer](/blog/recruter-un-data-engineer): salary in Paris, time to hire, common mistakes.
+- [Sourcing developers on GitHub](/blog/how-to-source-engineers-on-github), the full method.
+- [AI engineer recruitment agency](/cabinet-recrutement-ingenieur-ia), if the subject is prediction or language models.
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit, and their salaries.
+`,
+  faq: [
+    [
+      "Data engineer or data analyst: who should we start with?",
+      "With the data analyst if your data is already gathered and correct, and what is missing is someone to read it. With the data engineer if everyone exports files by hand or if the figures arrive late. An analyst without reliable data spends their time repairing it.",
+    ],
+    [
+      "Can a backend developer do the job?",
+      "At the start, yes. A few sources, an off-the-shelf warehouse and one load per night remain within their reach. Hire when they spend more time on it than on your product, or when an error in the figures leads you to a bad decision.",
+    ],
+    [
+      "Does the candidate have to know our exact tools?",
+      "No, unless you have nobody to support them and very little time. Moving from Airflow to Dagster, or from BigQuery to Snowflake, is learned on the job. We look first for people who have solved the same problem as yours, with comparable volumes.",
+    ],
+    [
+      "Can a data engineer work fully remotely?",
+      "The job lends itself to it: everything happens in the code and in the warehouse. Yet postings most often offer two days a week. If you accept more, write it in the posting itself. Just plan some time with the teams who use the data, especially in the first months.",
+    ],
+    [
+      "How do we assess a data engineer if nobody here does this job?",
+      "Ask them to tell you about a load that failed: how they found out, what they did, what changed afterwards. A precise answer can be recognised without being technical. For our part, we tell you what we read in their code and what remains to be checked.",
+    ],
+    [
+      "What do we pay if the search does not succeed?",
+      "Nothing. The fee, 20% of the gross annual salary, is invoiced only when you hire. There is no retainer to start, and no subscription. You can also keep searching on your own in the meantime: we do not ask for exclusivity.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-data-engineer", fr, en };
 
 export default role;

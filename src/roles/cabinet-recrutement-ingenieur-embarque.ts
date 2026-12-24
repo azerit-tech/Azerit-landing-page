@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-ingenieur-embarque",
+const fr: RoleText = {
   title: "Cabinet de recrutement ingénieur embarqué · Azerit",
   desc: "Cabinet de recrutement d'ingénieurs logiciel embarqué : Linux embarqué, C et C++, temps réel. Nous cherchons ceux qui ont déjà livré un produit.",
   h1: ["Cabinet de recrutement d'", "ingénieurs embarqués", "."],
@@ -116,5 +115,123 @@ La personne est embauchée en CDI, chez vous. Notre honoraire n'est dû qu'à ce
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "Embedded Engineer Recruitment Agency in France · Azerit",
+  desc: "Embedded engineer recruitment agency in France: embedded Linux, C and C++, real time. We look for people who have already shipped a product.",
+  h1: ["", "Embedded engineer", " recruitment agency."],
+  lede: "An embedded bug is not fixed with one click. We look for people who have already shipped a product that runs in the hands of its users.",
+  body: `
+## Which embedded engineer do you need?
+
+Embedded software runs inside an object: a sensor, a machine, a vehicle. Four roles share this work.
+
+| Role | Their work | Choose them if |
+|---|---|---|
+| **Firmware** | The program of a microcontroller, a chip with very little memory. Often with an RTOS, a small system that guarantees timing | Your product is a sensor, a motor control, a battery-powered device |
+| **Embedded Linux** | The Linux image, the kernel, the drivers, secure boot, updates in the field | Your board has a screen, a camera or a network connection, and runs Linux |
+| **Application** | The product's features in C or C++, the protocols, the exchanges with the sensors | The board works, features are missing |
+| **System architect** | The choice of chip, what is done in electronics and what is done in software | You are starting from scratch, or preparing the next generation |
+
+A single posting often asks for the first three. Very few people do them all well, and those people have their pick of jobs. It is better to decide which one you are missing.
+
+Not sure? Ask your electronics engineer or your subcontractor which chip is on the board, and whether it runs Linux. Their answer already separates the first two lines.
+
+## What employers ask for
+
+:: Share of embedded software postings that mention each topic, in the Paris region
+:: C++ | 53
+:: Linux | 53
+:: Python | 38
+:: Real time (RTOS) | 25
+:: Yocto | 13
+:: Rust | 10
+
+We read 68 postings from 51 employers for [our late 2026 survey](/blog/offres-emploi-tech-ile-de-france).
+
+- **Experience.** 28 postings put a number on it: a median of 5 years. Only three ask for two years or less.
+- **English.** 37% of the postings are written in English.
+- **On-call duty.** None of them mentions it.
+
+## What salary for an embedded engineer?
+
+Only eight of these postings display a salary: too few to draw a range from, and we would rather tell you so.
+
+The closest public benchmark comes from Michael Page. Its [2027 salary grids](https://www.michaelpage.fr/grilles-de-salaires/ing%C3%A9nieurs-techniciens/m%C3%A9tiers-p%C3%A9nuriques-ing%C3%A9nieur-%C3%A9lectronique-embarqu%C3%A9e) put the embedded electronics engineer between €35k and €75k gross a year in the Paris region, €55k on average, excluding variable pay. They take off 15% in Brittany, Occitanie or Nouvelle-Aquitaine. This is electronics, not software: treat it as an order of magnitude.
+
+## Four constraints to settle before you search
+
+- **The standard.** DO-178C for aircraft software, ISO 26262 for a car, IEC 62304 for a medical device. Someone who has worked under one of them knows how to write evidence as well as code. If your product has to be certified, this is the first criterion. If not, do not require it.
+- **Security clearance.** It opens access to classified information, and only for a job that requires it. The employer applies for it, the French state grants it, and it ends when the person leaves the job. A candidate who is "already cleared" will therefore need a new application, yours.
+- **Security updates.** A European regulation, the Cyber Resilience Act, already requires makers of connected devices to report an exploited flaw within 24 hours. From 11 December 2027, they will also have to deal with the flaws of a new product for at least five years, unless it is meant to last less. Medical devices, cars and aviation have their own rules.
+- **The place.** The board and the test bench are on your premises. Say how many days are spent on site, and whether a board can be taken home.
+
+## Little public code, but it counts
+
+In our embedded Linux search, 8 people out of 34 had a GitHub account. The rest of the work is inside closed products, and that is normal.
+
+So we start from their career: which product, how many units, which part was theirs and which part came from a supplier. And when a public trace exists, it is worth a lot: a fix accepted into the Linux kernel, Yocto, Buildroot or Zephyr has been reviewed by people who are hard to please.
+
+## Three questions to ask, even if you are not an engineer
+
+We ask them before we introduce anyone to you. Ask them again: the answer should be a story, not a lecture.
+
+| Your question | A good answer contains | Be wary if |
+|---|---|---|
+| Tell me about the first time you powered up a new board | What would not start, the measuring instrument used, the cause they found | Everything worked first time |
+| What happens when an update fails at a customer's site? | The product goes back to the previous version by itself, and a power cut halfway through has been tested | The product has to be sent back |
+| How many units are in service, and what came back faulty? | A number, a specific failure, what changed afterwards | The product never went beyond a prototype |
+
+## What makes the search fail
+
+- **Wanting the electronics engineer and the developer in one person.** Designing the board and writing the system are two different jobs.
+- **Requiring your exact chip.** Someone who has already worked with two families will learn the third. The type of product matters more.
+- **Keeping quiet about the site.** If it is far from a train station, the candidate must know it from the first message.
+- **Setting a web developer's test.** Show your product instead, and ask where they would start.
+
+## How it works
+
+1. **You show us the product.** The board, what works, what is stuck, the standard if there is one.
+2. **We draw up the list.** The companies that make devices close to yours, and the open source projects in the field.
+3. **We write to each person.** The message talks about the product they worked on, not about an "exciting role".
+4. **You meet them.** They already know about the board, the place and the days on site.
+
+The person is hired on a permanent contract (CDI, in France), as your own employee. Our fee is only due at that point: [our fees](/pricing).
+
+## Further reading
+
+- [How to hire a developer](/blog/comment-recruter-un-developpeur): define the role, search, run the interview.
+- [How long it takes to hire](/blog/delai-recrutement-developpeur): what takes time, and what can be shortened.
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit for, and their salaries.
+`,
+  faq: [
+    [
+      "How long does a search for an embedded engineer take?",
+      "Allow several months. In 2026, Apec, France's executive employment agency, counts 12 weeks on average to hire an engineer or manager-level employee, and the notice period comes on top: three months for an employee of that level under the Syntec agreement, the one many tech companies apply. A standard, a security clearance or an isolated site shortens the list of candidates, and so lengthens the search.",
+    ],
+    [
+      "Can a good C++ developer move to embedded software?",
+      "Yes for the application side, especially if the board runs Linux and a colleague already knows the hardware. Much less so for firmware: you have to know how to read a schematic, measure a signal and track down a failure that does not necessarily come from the code.",
+    ],
+    [
+      "Should we ask for C, C++ or Rust?",
+      "Ask for the language of your current code. C++ is mentioned in 53% of the postings we read, Rust in 10%. If you are starting a product and Rust appeals to you, write that the job is open to people who are learning it: requiring it shortens the list a great deal.",
+    ],
+    [
+      "Is it better to hire or to use an engineering design firm?",
+      "An engineering design firm suits a one-off board, with a clear end. Hire if the product has to live on: fixing it, updating it and preparing what comes next take someone who knows why each choice was made. The two can be combined, if the code and the schematics belong to you.",
+    ],
+    [
+      "Can an embedded engineer work remotely?",
+      "In part. Writing code can be done anywhere, trying out a new board or using a test bench is done on site. Much depends on your hardware: if it fits in a bag, a board can be taken home. Give a precise number of days in the posting itself.",
+    ],
+    [
+      "How do we judge a candidate if nobody here knows embedded software?",
+      "Stay with the product: what it did, how many units were sold, what broke down. Ask your electronics engineer or your subcontractor to join for thirty minutes. We check the rest beforehand, with the questions on this page.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-ingenieur-embarque", fr, en };
 
 export default role;

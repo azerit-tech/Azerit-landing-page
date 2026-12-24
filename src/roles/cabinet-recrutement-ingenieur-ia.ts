@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-ingenieur-ia",
+const fr: RoleText = {
   title: "Cabinet de recrutement ingénieur IA à Paris · Azerit",
   desc: "Cabinet de recrutement d'ingénieurs IA et machine learning à Paris. Nous lisons leur code et leurs modèles avant de vous les présenter. Honoraires au succès.",
   h1: ["Cabinet de recrutement d'", "ingénieurs IA", " à Paris."],
@@ -121,5 +120,128 @@ En CDI, chez vous. Vous payez un honoraire quand vous embauchez, rien avant : [n
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "AI Engineer Recruitment Agency in Paris, France · Azerit",
+  desc: "AI engineer recruitment agency in Paris, France. We read the code and models of AI and machine learning engineers before introducing them. No hire, no fee.",
+  h1: ["", "AI engineer", " recruitment agency in Paris."],
+  lede: "A demo with a model takes an afternoon. We look for those who have deployed an AI system to production, or trained a model themselves.",
+  body: `
+## Which AI engineer do you need?
+
+- **The applied AI engineer** builds your product on existing models: agents, search across your documents, extraction. This is first of all a good developer. They must know how to measure the quality of the answers, keep to a cost and plan for the day the model gets it wrong.
+- **The machine learning engineer** trains or adjusts models on your data. They must know how to prepare that data, check that a good score is not down to luck, then put the model into service.
+- **The MLOps engineer** runs other people's models: deployments, monitoring, GPU servers (the processors that do the calculations). They become useful when several models are already in service.
+- **The research engineer** moves the method forward: post-training (adjusting a model that is already trained), reinforcement learning, publications. They must be able to reproduce someone else's result before inventing. Set aside time and machines for them.
+- **The forward deployed engineer** installs your AI product at your customers' sites and writes the code that is missing.
+
+A posting often describes the research engineer for work that calls for the first one. It then turns away people who would do it very well. We check this with you on the first call.
+
+## What employers ask for
+
+:: Share of AI and machine learning postings that mention each topic, in the Paris region
+:: Python | 60
+:: Language models (LLM) | 48
+:: AI agents | 42
+:: Document retrieval (RAG) | 23
+:: PyTorch | 19
+:: MLOps | 15
+:: GPU | 14
+
+Language models and agents come far ahead of PyTorch, the tool of those who train models. These figures cover 596 postings from 311 employers, drawn from [our survey of late 2026](/blog/offres-emploi-tech-ile-de-france).
+
+You are not the only one looking: we counted 1,556 jobs in AI and machine learning in the Paris region, at 670 employers.
+
+Three points to settle before you publish:
+
+- **Experience.** Of the 232 postings that put a number on it, 128 ask for five years or more. 71 ask for three or four years, and 33 accept two years or less. If three years is enough for you, say so: fewer than half of the postings are open to these candidates.
+- **English.** 56% of the postings are written in English, twice as many as for a full-stack developer. Decide whether your team really works in that language. If not, you lose good candidates for nothing.
+- **Remote work.** Two days a week, most often: 53 postings out of the 87 that give a number. Fully remote remains rare, 9 postings out of the 204 whose arrangement is clear.
+
+## How much should you pay an AI engineer in Paris?
+
+Across all levels, the median range runs from €64k to €80k gross per year, on 70 postings that display a salary. By level, in fixed pay:
+
+| Level in the title | AI engineer | Backend developer |
+|---|---|---|
+| Not stated | €50k to €73k | too few postings |
+| Senior | €70k to €83k | €64k to €75k |
+| Lead | €75k to €88k | €70k to €93k |
+
+Half of the senior postings start at €70k or more. With a developer's budget, aim for someone less experienced who has already put an AI feature into service. For monthly net pay and the other roles: [our salary table](/blog/salaire-informatique-paris).
+
+At Michael Page, the 2027 salary grid runs from €45k to €90k for a machine learning engineer, with an average of €65k (Paris region, excluding variable pay).
+
+## A role where the work can be read
+
+Since October 2026, 329 people have entered our five searches for AI roles, in Paris and in London. 306 had a GitHub account. Training code, a published model, a fix in a library: a lot can be checked before the first interview.
+
+| What we check | Where we read it | What stops us |
+|---|---|---|
+| They measure their results | A test set, scores from one version to the next | "It works better", with nothing to show for it |
+| The work is their own | The history of the code, their exchanges with others | A repository copied from a tutorial |
+| It was used for real | Users, a cost, errors dealt with | A prototype that never left their computer |
+| Others have reviewed it | Fixes accepted into a well-known project | Only stars and views |
+| They may feel like moving | Their career so far, then our conversation | A job started a few weeks ago |
+
+If the code is private, we start from their career: what the product did, how many people used it, and what the person was responsible for themselves.
+
+## What makes a search for an AI engineer fail
+
+- **One job for four roles.** Training the model, deploying it, designing the screen and going to the customer: almost nobody does all of that well. Choose what will fill three days out of five.
+- **A vague subject.** "Structure our AI strategy" does not attract an engineer. "Sort 3,000 customer emails a day without losing one" does.
+- **Data that nobody has opened.** A good candidate will ask to see it. Know where it is, who has the right to it and what state it is in.
+- **A take-home exercise of several hours.** Someone who already has a job often refuses it, and an AI can do it in their place. One hour together on one of your own cases says more.
+- **An offer decided too late.** Set the maximum salary and the name of the person who decides before the first interview.
+
+## Search on your own, or hand us the search?
+
+If one of your engineers can read this code and can spend one or two days a week on it, search on your own: our guide to [hiring an AI engineer](/blog/recruter-un-ingenieur-ia) gives the job description and the interview questions. We are useful in two cases: nobody on your side can judge these candidates, or nobody has the time to read their work and write to them one by one.
+
+## How it works
+
+1. **A first call.** What the AI has to do in your company, and what already exists. By the end, the job comes down to a single role.
+2. **The search.** Projects, published models and papers first, then the people who wrote them.
+3. **The approach.** We write to each engineer about what they have built, and about the problem you want to solve.
+4. **The introduction.** You meet someone who is interested in your subject. You already know which part of the work was theirs.
+
+On a permanent contract (CDI, in France), in your company. You pay a fee when you hire, nothing before: [our fee](/pricing).
+
+## Further reading
+
+- [Forward deployed engineer](/blog/forward-deployed-engineer): the role, the salaries, how to hire one.
+- [Read the code, not the CV](/blog/read-the-code-not-the-cv): what code says about an engineer, and what it does not say.
+- [Data engineer recruitment agency](/cabinet-recrutement-data-engineer): without clean data, the AI will have to wait.
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit, and their salaries.
+`,
+  faq: [
+    [
+      "What is the difference between an AI engineer and a data scientist?",
+      "A data scientist analyses your data and tests hypotheses: the result is often a study or a trial model. An AI engineer delivers a feature that your customers or your teams use every day, and repairs it when it gets things wrong. If you expect a product, look for the second.",
+    ],
+    [
+      "Do we need someone with a PhD for an AI project?",
+      "Rarely. A PhD counts for inventing a method or training a new kind of model. To build a product on existing models, development experience counts for more. We look at what the person has put into service, then at their degree if the job really requires it.",
+    ],
+    [
+      "How do you judge an AI engineer whose code is private?",
+      "By their career and by our conversation. We ask them to describe a system they have built: who used it, how they spotted the errors, what they changed afterwards. Someone who has really done it gives details. Having no public code rules nobody out.",
+    ],
+    [
+      "What should we prepare before the first call?",
+      "Three things: the task the AI has to take on, the data you already have, and the person the engineer will report to. There is no need to choose a model or a library. If the right role is not clear yet, we look for it together during the call.",
+    ],
+    [
+      "Does our first AI engineer have to be senior?",
+      "Yes, if they will be alone on the subject: nobody will see their mistakes before your users do. If an experienced developer can review their work and help them put it into service, someone with two or three years of experience is suitable, provided they have already delivered something that people use.",
+    ],
+    [
+      "Do you offer freelancers or consultants in AI?",
+      "No, we recruit engineers whom you hire on a permanent contract. To check an idea in a few weeks, a freelancer may be enough. As soon as AI is part of your product, someone has to look after it over time: the models change, so does the data, and the errors change with them.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-ingenieur-ia", fr, en };
 
 export default role;

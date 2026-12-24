@@ -1,7 +1,6 @@
-import type { Role } from "../roles";
+import type { Role, RoleText } from "../roles";
 
-const role: Role = {
-  slug: "cabinet-recrutement-cto",
+const fr: RoleText = {
   title: "Cabinet de recrutement CTO pour startups à Paris · Azerit",
   desc: "Cabinet de recrutement de CTO pour startups à Paris. Nous cherchons ceux qui ont déjà construit et fait grandir un produit, et nous relisons leur code.",
   h1: ["Cabinet de recrutement de ", "CTO", " pour startups."],
@@ -116,5 +115,123 @@ Notre honoraire est de 20 % du salaire annuel, et vous ne le payez que si vous e
     ],
   ],
 };
+
+const en: RoleText = {
+  title: "Startup CTO Recruitment Agency in Paris, France · Azerit",
+  desc: "CTO recruitment agency for startups in Paris, France. We look for people who have already built a product and made it grow, and we read their code.",
+  h1: ["", "CTO", " recruitment agency for startups."],
+  lede: "A good CTO speaks well, and so does a bad one. We look for those who have already built a product, and we check what they really wrote.",
+  body: `
+## Which CTO for your startup?
+
+The title covers three different jobs. The first thing we do with you is choose which one.
+
+| Stage | The CTO you need | Gross annual fixed pay | Share of equity |
+|---|---|---|---|
+| Seed | A builder: they have already built a product end to end, and they code most of the time | €60k to €90k | 1% to 3% |
+| Series A | A builder who hires: they still code, but their job is to grow the team without breaking the product | €90k to €150k | 0.5% to 1.5% |
+| Series B | An executive: they manage managers, a budget, an organisation | €130k to €190k | 0.2% to 0.8% |
+
+Seed, Series A and Series B are the first funding rounds. The salaries and the equity come from the barometer of the recruitment agency mad, updated in June 2026 from 32 public sources. They hold for Paris, for a CTO you recruit: a cofounder is paid in founder equity. These are aggregated figures, to be adjusted to your case.
+
+## Do you need a CTO?
+
+Three other titles sometimes solve the problem better:
+
+- **A lead dev** writes most of the code and reviews everyone else's. If your team is three people, start with them, or with a [founding engineer](/cabinet-recrutement-founding-engineer).
+- **A VP of engineering** keeps the teams running: managers, hiring, pace of delivery. They are useful alongside a technical cofounder who wants to keep the architecture choices.
+- **A head of IT** looks after the IT your employees use: computers, network, purchased software. The CTO answers for the software you sell.
+
+If one of them is enough, we will tell you. A CTO title given too early is hard to take back.
+
+## What the postings ask for
+
+We read 38 postings for CTOs and heads of technology, from 36 employers in the Paris region, in [our survey of late 2026](/blog/offres-emploi-tech-ile-de-france).
+
+- **Experience:** 13 postings put a figure on it. 12 ask for five years or more, and the median is ten years.
+- **English:** 53% of the postings are written in English.
+- **On-call duty:** 11% mention it. If your CTO has to answer at night, say so before the offer.
+
+That is a small number of postings: take these figures as an indication. And ten years in the job do not tell you whether the person has already lived through your stage. Ask them instead how big the team was when they joined, and when they left.
+
+## A small pool, where everyone fishes
+
+For a cofounder CTO role in Paris, we started from more than 47,000 GitHub accounts in the Paris region and we screened 4,759 CVs. 24 people cleared the bar.
+
+The job title on the CV is not enough to spot them. What gives them away is their path: people who joined a startup early, and who made it grow. They are the ones we go and look for, along with former founders and contributors to specialised projects in your field.
+
+## We check what was built
+
+In our three CTO searches this autumn, reading the finalists' code changed the ranking of 24 candidates out of 82. Contributions credited to the wrong person, changes that were never accepted presented as delivered, a technical test mistaken for a product.
+
+Three things can be checked before you spend an hour with someone:
+
+- **The code:** who wrote it, when, and whether it served real users.
+- **The status:** the French company register is public. It says whether the person already runs a company.
+- **The path:** when they joined, how long they stayed, what grew in between.
+
+If you are not technical, this is the hardest part to do alone. We are engineers: [we read the code](/cabinet-recrutement-code-github) and we explain to you what we saw in it.
+
+## Three questions to ask them
+
+- **"Who did you hire first, and why in that order?"** A good answer starts from a precise gap in the team. It also mentions a hire that went wrong, and what they changed afterwards.
+- **"Here is a project from our roadmap. Why would it take three months?"** They should break it down, say what they do not know yet, and suggest a smaller version. If you do not understand their answer, your investors will not either.
+- **"Show me the last thing you coded."** One for a builder, less so for an executive. You are looking for recent work, and for someone who readily says what they would do differently.
+
+## What makes the search fail
+
+- **Cofounders who are not looking for the same person.** One wants a builder, the other an executive. The candidate soon notices, and it worries them.
+- **A product presented as healthy when it is not.** Your CTO will read the code in the first week. Technical debt (code that needs reworking) has to be disclosed before anyone signs.
+- **Authority that was never written down.** Who has the final say on the product, the hires, the budget? Answer before they ask.
+- **Equity kept for the last interview.** The candidate compares the whole package, fixed pay and equity. Give both on the first call.
+
+## How it works
+
+1. **The brief.** Your product, your team, and what this person will have to decide or build in the next 18 months.
+2. **The screening.** Career paths first, code next.
+3. **The approach.** We write to each person, starting from what they have built.
+4. **The meeting.** Your project already interests them, and you know what they have really done.
+
+Our fee is 20% of the gross annual salary. No hire, no fee: [how our fee works](/pricing).
+
+## Further reading
+
+- [Hiring a CTO for your startup](/blog/recruter-un-cto-startup): when, where to look, how to judge them.
+- [Read the code, not the CV](/blog/read-the-code-not-the-cv), for judging a technical candidate.
+- [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit for, and their salaries.
+`,
+  faq: [
+    [
+      "How do you hire a CTO without being technical?",
+      "Separate what you can judge from the rest. Their clarity, the way they decide, their honesty about their mistakes: that part is yours. Their code and their architecture choices: hand those to an engineer with no stake in the decision. In a search with us, that is our job.",
+    ],
+    [
+      "Should a CTO still write code?",
+      "Around the seed round, yes, most of the time: they are often the only one who can. At Series A, they write less of it and hire more. After that, they mostly need to know how to read other people's. State the share you expect from the first conversation.",
+    ],
+    [
+      "Is a fractional (part-time) CTO enough?",
+      "For one precise decision, yes: choosing an architecture, reviewing the work of a software agency, preparing a funding round. To move a product forward every week, no. A team needs someone who is there the day it is stuck, and who stays responsible for their choices.",
+    ],
+    [
+      "How long should you allow to hire a CTO?",
+      "We have no average specific to CTOs. For an engineer or manager-level employee, Apec, France's executive employment agency, counts 12 weeks in 2026. Add the notice period, three months under the Syntec agreement, the one many tech companies apply. So allow at least six months, and decide who holds the technical side in the meantime.",
+    ],
+    [
+      "What is the salary of a startup CTO?",
+      "In Paris, €60k to €90k in gross annual fixed pay at seed, €90k to €150k at Series A and €130k to €190k at Series B, according to the June 2026 barometer of the recruitment agency mad. On top comes a share of the equity: 1% to 3% at seed, less afterwards. These figures hold for a CTO you recruit, not for a cofounder.",
+    ],
+    [
+      "Can we give them BSPCE (French stock options)?",
+      "That depends on your company. With a BSPCE, they will be able to buy shares later, at the price set when you grant it. According to Bpifrance Création, the French public investment bank's service for founders, you must be a company limited by shares, such as a French SAS, and be less than fifteen years old. Other conditions exist: see your lawyer before you promise anything.",
+    ],
+    [
+      "Should we promote our lead dev or hire from outside?",
+      "Start by asking them whether they want it: the job has less code in it, more interviews and more budget. If they already hire well and explain their choices to the other teams, try it. If they prefer code, look outside, and tell them before they find out some other way.",
+    ],
+  ],
+};
+
+const role: Role = { slug: "cabinet-recrutement-cto", fr, en };
 
 export default role;
