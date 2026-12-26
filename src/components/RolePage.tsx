@@ -29,7 +29,7 @@ export function RolePage({ page, lang, cta, offers = [] }: { page: RoleText; lan
             </>
           }
         >
-          <p className="sub">{page.lede}</p>
+          <p className="sub">{typo(page.lede)}</p>
           <div className="hero-cta">{cta}</div>
         </Hero>
         <div className="story-wrap">

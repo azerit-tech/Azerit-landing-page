@@ -16,11 +16,11 @@ import { href as inLang } from "../lang";
 // **bold** and `code` (a search query to copy, kept as typed). Single line
 // breaks inside a paragraph are joined with a space.
 
-// French typography: keep "1 000", "68 %", "mot :" and « guillemets » from
-// breaking across lines. A no-op on English text, which has none of these.
+// French typography: keep "1 000", "68 %", "60 k€", "mot :" and « guillemets »
+// from breaking across lines. A no-op on English text, which has none of these.
 export function typo(text: string) {
   return text
-    .replace(/(\d) (?=\d{3}\b)/g, "$1\u00a0")
+    .replace(/(\d) (?=\d{3}\b|k?€)/g, "$1\u00a0")
     .replace(/ ([%:;?!»])/g, "\u00a0$1")
     .replace(/« /g, "«\u00a0");
 }
