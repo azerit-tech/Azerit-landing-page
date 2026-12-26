@@ -171,13 +171,13 @@ We recruit on permanent contracts (CDI, in France), for your own team, in Paris 
 
 ## How much does a developer earn in Paris?
 
-Here is what employers display in the Paris region, in gross annual fixed pay, by the level written in the title of the posting:
+Here is what employers display in the Paris region, in thousands of euros of gross annual fixed pay, by the level written in the title of the posting:
 
 | Role | No level stated | Senior | Lead |
 |---|---|---|---|
-| Full-stack | €50k to €60k | €60k to €75k | €73k to €88k |
-| Backend | too few postings | €64k to €75k | €70k to €93k |
-| All tech roles | €50k to €60k | €63k to €80k | €70k to €88k |
+| Full-stack | 50 to 60 | 60 to 75 | 73 to 88 |
+| Backend | too few postings | 64 to 75 | 70 to 93 |
+| All tech roles | 50 to 60 | 63 to 80 | 70 to 88 |
 
 The technology matters too. Here, all levels together:
 

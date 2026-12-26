@@ -12,26 +12,26 @@ import { Engineers } from "./pages/Engineers";
 import { Blog } from "./pages/Blog";
 import { BlogPost } from "./pages/BlogPost";
 import { Role } from "./pages/Role";
-import { Fiches } from "./pages/Fiches";
-import { Fiche } from "./pages/Fiche";
+import { SectionList } from "./pages/SectionList";
+import { SectionPage } from "./pages/SectionPage";
 import { Offers } from "./pages/Offers";
 import { Offer } from "./pages/Offer";
 import { Prose } from "./blog/Prose";
 import { POSTS } from "./blog/posts";
 import { EN_SLUGS } from "./blog/slugs";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
-import { BLOG_META, FICHES_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
+import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
 import { href, langOf, type Lang } from "./lang";
 import { FAQ } from "./faq";
 import { ROLES } from "./roles";
-import { FICHES } from "./fiches";
-import { FICHES_DIR } from "./ficheLinks";
+import { SECTIONS } from "./sections";
+import { SECTION_LINKS } from "./sectionLinks";
 import { OFFERS, OFFERS_META, offerDesc, offerTitle } from "./offers";
 
 // prerender.mjs reads the post list to emit one file per article, the pages'
 // titles and descriptions to write into each file's <head>, and where a
 // page's French twin lives
-export { POSTS, ROLES, FICHES, FICHES_META, OFFERS, OFFERS_META, offerDesc, offerTitle, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
+export { POSTS, ROLES, SECTIONS, SECTION_LINKS, OFFERS, OFFERS_META, offerDesc, offerTitle, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
 
 // the words of a piece of copy, without its markup
 function text(node: React.ReactNode): string {
@@ -96,15 +96,17 @@ export function render(path: string): string {
       </StaticRouter>
     );
   }
-  // the job descriptions and their list, in their section in each language
-  if (path.startsWith(href(langOf(path), "/fiches-metier/"))) {
+  // a section's list and pages, under its folder in each language
+  const section = SECTIONS.find((s) => path.startsWith(href(langOf(path), `/${s.dir}/`)));
+  if (section) {
+    const { dir } = section;
     return renderToString(
       <StaticRouter location={path}>
         <Routes>
-          <Route path={`/${FICHES_DIR.en}`} element={<Fiches />} />
-          <Route path={`/${FICHES_DIR.en}/:slug`} element={<Fiche />} />
-          <Route path={`/fr/${FICHES_DIR.fr}`} element={<Fiches />} />
-          <Route path={`/fr/${FICHES_DIR.fr}/:slug`} element={<Fiche />} />
+          <Route path={`/${SECTION_LINKS[dir].en}`} element={<SectionList dir={dir} />} />
+          <Route path={`/${SECTION_LINKS[dir].en}/:slug`} element={<SectionPage dir={dir} />} />
+          <Route path={`/fr/${dir}`} element={<SectionList dir={dir} />} />
+          <Route path={`/fr/${dir}/:slug`} element={<SectionPage dir={dir} />} />
         </Routes>
       </StaticRouter>
     );

@@ -12,8 +12,8 @@ import {
   render,
   POSTS,
   ROLES,
-  FICHES,
-  FICHES_META,
+  SECTIONS,
+  SECTION_LINKS,
   OFFERS,
   OFFERS_META,
   offerDesc,
@@ -47,8 +47,8 @@ const latest = (...dates) => dates.filter(Boolean).sort().at(-1);
 const LOCALE = { en: "en_US", fr: "fr_FR" };
 // "/blog/" or a post's URL in the given language, with its slug in that language (src/lang.ts)
 const blogPath = (lang, slug = "") => href(lang, `/blog/${slug}`);
-// the job descriptions' list or one of them (src/ficheLinks.ts), written with its French slug
-const fichePath = (slug = "") => `/fiches-metier/${slug}`;
+// a section's list or one of its pages (src/sectionLinks.ts), written with its French folder and slug
+const sectionPath = (dir, slug = "") => `/${dir}/${slug}`;
 // a page and its French twin under /fr (src/lang.ts; the home's is "/fr/", a
 // directory index; a role's page has a slug per language)
 const twins = (path) => ({ en: href("en", path), fr: href("fr", path) });
@@ -105,29 +105,32 @@ const ROUTES = [
       role,
     }))
   ),
-  // the job descriptions and their list, once per language (src/fiches.ts);
-  // the list is a directory index, like the blog's
-  ...["en", "fr"].map((lang) => ({
-    path: href(lang, fichePath()),
-    out: `${href(lang, fichePath()).slice(1)}index.html`,
-    ...FICHES_META[lang],
-    lang,
-    alternates: twins(fichePath()),
-    lastmod: lastCommit("src/fiches.ts", "src/fiches"),
-  })),
-  ...FICHES.flatMap((fiche) =>
-    ["en", "fr"].map((lang) => ({
-      path: href(lang, fichePath(fiche.slug)),
-      out: `${href(lang, fichePath(fiche.slug)).slice(1)}.html`,
-      title: fiche[lang].title,
-      desc: fiche[lang].desc,
+  // the sections (src/sections.ts): each one's list and pages, once per
+  // language; the list is a directory index, like the blog's
+  ...SECTIONS.flatMap(({ dir, pages, ...words }) => [
+    ...["en", "fr"].map((lang) => ({
+      path: href(lang, sectionPath(dir)),
+      out: `${href(lang, sectionPath(dir)).slice(1)}index.html`,
+      title: words[lang].title,
+      desc: words[lang].desc,
       lang,
-      alternates: twins(fichePath(fiche.slug)),
-      lastmod: lastCommit(`src/fiches/${fiche.slug}.ts`),
-      role: fiche,
-      list: { name: lang === "fr" ? "Fiches métier" : "Job descriptions", path: href(lang, fichePath()) },
-    }))
-  ),
+      alternates: twins(sectionPath(dir)),
+      lastmod: lastCommit(`src/${dir}.ts`, `src/${dir}`),
+    })),
+    ...pages.flatMap((page) =>
+      ["en", "fr"].map((lang) => ({
+        path: href(lang, sectionPath(dir, page.slug)),
+        out: `${href(lang, sectionPath(dir, page.slug)).slice(1)}.html`,
+        title: page[lang].title,
+        desc: page[lang].desc,
+        lang,
+        alternates: twins(sectionPath(dir, page.slug)),
+        lastmod: lastCommit(`src/${dir}/${page.slug}.ts`),
+        role: page,
+        list: { name: SECTION_LINKS[dir].name[lang], path: href(lang, sectionPath(dir)) },
+      }))
+    ),
+  ]),
   // the open jobs and their list, in French only (src/offers.ts)
   { path: href("fr", "/offres"), out: "fr/offres.html", ...OFFERS_META, lang: "fr", lastmod: lastCommit("src/offers.ts") },
   ...OFFERS.map((offer) => ({
@@ -267,7 +270,7 @@ function pageGraph({ url, path, lang, title, desc, post, blog, role, list, offer
   if (role) {
     const crumbs = [
       ["Azerit", `${SITE_URL}${href(lang, "/")}`],
-      // a job description sits under its section's list
+      // a section's page sits under its section's list
       ...(list ? [[list.name, `${SITE_URL}${list.path}`]] : []),
       [role[lang].h1.join("").replace(/\.$/, ""), url],
     ];
@@ -358,7 +361,8 @@ if (!base.includes(marker)) {
 }
 
 for (const dir of ["blog", "offres"]) mkdirSync(new URL(`../dist/fr/${dir}/`, import.meta.url), { recursive: true });
-for (const lang of ["en", "fr"]) mkdirSync(new URL(`../dist${href(lang, fichePath())}`, import.meta.url), { recursive: true });
+for (const { dir } of SECTIONS)
+  for (const lang of ["en", "fr"]) mkdirSync(new URL(`../dist${href(lang, sectionPath(dir))}`, import.meta.url), { recursive: true });
 
 // titles and descriptions land in HTML attributes: escape them, and pass the
 // replacements as functions so a "$" in the copy is never read as a pattern
@@ -472,6 +476,11 @@ console.log(`Sitemap with ${urls.length} URLs in dist/sitemap.xml`);
 // then sections of "- [title](url): description" links. Built from the same
 // page and post data as the sitemap, so it stays current.
 const llmsPage = (path, title, desc) => `- [${title}](${SITE_URL}${path}): ${desc}`;
+// every section's pages in a language, a line each
+const sectionPages = (lang) =>
+  SECTIONS.flatMap(({ dir, pages }) =>
+    pages.map((page) => llmsPage(href(lang, sectionPath(dir, page.slug)), page[lang].title, page[lang].desc))
+  ).join("\n");
 const llms = `# Azerit
 
 > Azerit is a recruiting service for software engineers. Tell it the role you're hiring for; it searches GitHub for the developers who have already built what you need, reads their code (commits, pull requests, reviews), contacts them about their own work, and sends you the one who fits and wants to talk, with skills proven by their work. Built by two engineers from Centrale, Paris. The fee is 20% of the gross annual salary (fixed pay), half when the person starts and half at the end of the trial period if they are still there: no hire, no fee, nothing to start a search.
@@ -486,7 +495,7 @@ ${Object.entries(PAGES)
   .map(([path, { title, desc }]) => llmsPage(path, title, desc))
   .join("\n")}
 ${ROLES.map((role) => llmsPage(href("en", `/${role.slug}`), role.en.title, role.en.desc)).join("\n")}
-${FICHES.map((fiche) => llmsPage(href("en", fichePath(fiche.slug)), fiche.en.title, fiche.en.desc)).join("\n")}
+${sectionPages("en")}
 ${llmsPage("/blog/", "Blog (English)", "Guides and notes on hiring engineers from their code.")}
 ${llmsPage("/fr/blog/", "Blog (French)", "The same articles in French.")}
 
@@ -503,7 +512,7 @@ ${Object.entries(PAGES_FR)
   .map(([path, { title, desc }]) => llmsPage(href("fr", path), title, desc))
   .join("\n")}
 ${ROLES.map((role) => llmsPage(href("fr", `/${role.slug}`), role.fr.title, role.fr.desc)).join("\n")}
-${FICHES.map((fiche) => llmsPage(href("fr", fichePath(fiche.slug)), fiche.fr.title, fiche.fr.desc)).join("\n")}
+${sectionPages("fr")}
 ${posts.map(({ post }) => llmsPage(blogPath("fr", post.slug), post.fr.title, post.fr.description)).join("\n")}
 `;
 writeFileSync(new URL("../dist/llms.txt", import.meta.url), llms);

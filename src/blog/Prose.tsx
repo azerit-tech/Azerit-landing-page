@@ -25,6 +25,10 @@ export function typo(text: string) {
     .replace(/« /g, "«\u00a0");
 }
 
+// a table cell that holds only an amount or a range of amounts ("50 à 60 k€",
+// "€50k to €60k", "3 930 €"): kept on one line, a figure cut in two reads badly
+const AMOUNT = /^€?\d[\d,. ]*k?(?: k?€)?(?: (?:à|to) €?\d[\d,. ]*k?(?: k?€)?)?$/;
+
 // a block's lines, and whether they are a heading: shared with `headings`
 const blocksOf = (source: string) => source.trim().split(/\n\s*\n/).map((block) => block.split("\n").map((l) => l.trim()));
 const isHeading = (lines: string[]) => lines[0].startsWith("## ");
@@ -129,7 +133,7 @@ export function Prose({ source, lang }: { source: string; lang: Lang }) {
                   {rows.map((r, k) => (
                     <tr key={k}>
                       {cells(r).map((c, j) => (
-                        <td key={j}>{inline(c, lang)}</td>
+                        <td key={j}>{inline(AMOUNT.test(c) ? c.replace(/ /g, "\u00a0") : c, lang)}</td>
                       ))}
                     </tr>
                   ))}

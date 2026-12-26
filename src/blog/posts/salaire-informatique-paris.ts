@@ -60,6 +60,8 @@ Each range runs from the median of the low ends to the median of the high ends: 
 
 The bottom row is the reliable one: other postings would move most of its figures by €5k at most. No cell rests on fewer than 10 postings, but some come close, such as lead DevOps (10) and lead backend (10): those can move by €10k or more. Read them as orders of magnitude.
 
+Each role has its own page, with what moves its range: [salaries role by role](/salaires/).
+
 For forward deployed engineers, who install an AI product at the customer's, too few postings give an amount to fill a row: [here is what we found](/blog/forward-deployed-engineer).
 
 CTO pay depends mostly on how much the company has raised: see [hiring a CTO](/blog/recruter-un-cto-startup).
@@ -160,6 +162,8 @@ En fixe brut annuel, en milliers d'euros :
 Chaque fourchette va de la médiane des bas à la médiane des hauts : la moitié des offres commencent plus bas, l'autre moitié plus haut. Le niveau est celui de l'intitulé : « senior » comprend « confirmé », et « lead » comprend « staff » et « manager ». La grille compte 77 offres de full-stack, 35 de backend, 53 de DevOps, 70 en IA et 29 de data engineer.
 
 La ligne « Ensemble » est la plus fiable : avec d'autres offres, la plupart de ses chiffres bougeraient de 5 k€ au plus. Aucune case ne repose sur moins de 10 offres, mais certaines en sont proches, comme le DevOps lead (10) ou le backend lead (10) : celles-là peuvent bouger de 10 k€ ou plus. Prenez-les comme des ordres de grandeur.
+
+Chaque métier a sa page, avec ce qui fait varier sa fourchette : [les salaires métier par métier](/salaires/).
 
 Pour le forward deployed engineer, qui installe un produit d'IA chez le client, trop peu d'offres donnent un montant pour remplir une ligne : [voici ce que nous avons relevé](/blog/forward-deployed-engineer).
 

@@ -11,7 +11,7 @@ import type { Lang } from "../lang";
 import type { Offer } from "../offers";
 import type { RoleText } from "../roles";
 
-// What a page by role (pages/Role) and a job description (pages/Fiche) share:
+// What a page by role (pages/Role) and a section's page (pages/SectionPage) share:
 // the home's stage with the promise and the page's own ways in, the words in
 // the blog's reading column with their contents beside it, the open jobs the
 // page is given, its questions in the home's tiles, then the home's page end.

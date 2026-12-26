@@ -87,18 +87,6 @@ export const BLOG_META = {
   },
 } as const;
 
-// the job descriptions' list (pages/Fiches): what the section is, said under its title too
-export const FICHES_META = {
-  en: {
-    title: "Tech Job Descriptions in France: Roles and Salaries · Azerit",
-    desc: "What each tech job title covers, what sets it apart from the titles next to it, and what job postings in the Paris region ask for and pay.",
-  },
-  fr: {
-    title: "Fiches métier de la tech : rôles, missions et salaires · Azerit",
-    desc: "Ce que recouvre chaque titre de la tech, ce qui le sépare des titres voisins, et ce que les offres d'Île-de-France demandent et paient.",
-  },
-} as const;
-
 export const postTitle = (title: string) => `${title} · Azerit`;
 
 // the tab title while the page is open, back to the home one when it leaves

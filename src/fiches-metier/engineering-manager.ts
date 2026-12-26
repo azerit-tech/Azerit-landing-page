@@ -132,7 +132,7 @@ Technical choices stay with the [tech lead](/fiches-metier/tech-lead). In many t
 | [Tech lead](/fiches-metier/tech-lead) | A team's technical choices | Yes | Rarely |
 | Engineering manager | A team's people, and what it ships | Little | One team |
 | [VP engineering](/fiches-metier/vp-engineering) | All the teams, their managers, the budget | No | Managers |
-| CTO | The company's technology, in front of the board and the investors | Depends on size | All of engineering |
+| CTO | The company's technology, in front of the board and the investors | Depends on size | All the teams |
 
 Tech lead and engineering manager share a team: one makes the calls on code, the other on people. When the team is small, one person carries both, and code is the first to suffer.
 
