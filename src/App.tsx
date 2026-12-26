@@ -5,7 +5,6 @@ import { SITE_URL } from "./meta";
 
 // Only the landing page is needed for the initial paint; split the rest.
 const Try = lazy(() => import("./pages/Try").then((m) => ({ default: m.Try })));
-const Admin = lazy(() => import("./pages/Admin").then((m) => ({ default: m.Admin })));
 const NotFound = lazy(() =>
   import("./pages/NotFound").then((m) => ({ default: m.NotFound }))
 );
@@ -70,7 +69,6 @@ export function App() {
           <Route path="/hiring" element={<Navigate to="/" replace />} />
           <Route path="/prospection" element={<Navigate to="/" replace />} />
           <Route path="/try" element={<Try />} />
-          <Route path="/admin" element={<Admin />} />
           <Route path="/legal" element={<Legal />} />
           <Route path="/terms" element={<Terms />} />
           <Route path="/pricing" element={<Pricing />} />

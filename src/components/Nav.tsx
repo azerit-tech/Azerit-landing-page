@@ -8,7 +8,7 @@ import { BLOG_GROUPS } from "../blog/links";
 import { OFFER_GROUPS } from "../offers";
 
 // The bar's and the footer's words. A page passes its language (useLang);
-// the pages with one URL, in English (legal, terms, admin), leave it out.
+// the pages with one URL, in English (legal, terms), leave it out.
 const T = {
   en: {
     home: "Home",

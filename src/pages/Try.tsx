@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { TopBar, Footer } from "../components/Nav";
-import { saveLead } from "../leads";
+import { sendLead } from "../leads";
+import { Email } from "../components/Email";
 import { pageTitle, usePageTitle } from "../meta";
 import { Hero } from "../components/Hero";
 import { Seam } from "../components/Seam";
@@ -24,6 +25,8 @@ const T = {
     roleHint: "senior backend eng, real-time systems",
     submit: "Find My Engineer",
     sending: "Sending Your Request…",
+    // before our address
+    failed: "Your request didn't go through. Try again, or write to us:",
     promises: [
       { lead: "No fee until you hire." },
       { lead: "Not the one?", text: "We keep searching." },
@@ -46,6 +49,7 @@ const T = {
     roleHint: "ingénieur backend senior, systèmes temps réel",
     submit: "Trouver mon ingénieur",
     sending: "Envoi de votre demande…",
+    failed: "Votre demande n'est pas partie. Réessayez, ou écrivez-nous\u00a0:",
     promises: [
       { lead: "Aucun honoraire avant l'embauche." },
       { lead: "Ce n'est pas le bon\u00a0?", text: "Nous continuons à chercher." },
@@ -67,14 +71,16 @@ export function Try() {
   const [role, setRole] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
+  const [failed, setFailed] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
     setSubmitting(true);
-    await saveLead({ email, phone, role, event: "try_requested" });
-    await new Promise((r) => setTimeout(r, 700));
-    setDone(true);
+    setFailed(false);
+    const sent = await sendLead({ email, phone, role });
+    setDone(sent);
+    setFailed(!sent);
     setSubmitting(false);
   };
 
@@ -164,6 +170,11 @@ export function Try() {
                     <button type="submit" className="btn-try" disabled={submitting}>
                       {submitting ? t.sending : t.submit}
                     </button>
+                    {failed && (
+                      <p className="try-failed" role="alert">
+                        {t.failed} <Email user="jacques" domain="azerit.tech" />
+                      </p>
+                    )}
                   </form>
                   <ul className="try-promises">
                     {t.promises.map((promise) => (

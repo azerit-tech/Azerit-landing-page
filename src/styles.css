@@ -2412,6 +2412,10 @@ a.pp-tag.active {
   margin-top: 6px;
   cursor: pointer;
 }
+.try-failed {
+  margin-top: 14px;
+  font-size: 14px;
+}
 .try-promises {
   list-style: none;
   display: grid;
@@ -2474,53 +2478,6 @@ a.pp-tag.active {
   font-size: 12.5px;
   color: var(--text-dim);
   margin-top: 5px;
-}
-
-/* ---- admin ---- */
-/* top and bottom only: the page is a .container, which holds the sides */
-.admin {
-  padding-top: 48px;
-  padding-bottom: 48px;
-}
-.admin h1 {
-  font-size: 24px;
-}
-.admin .meta {
-  color: var(--text-dim);
-  font-size: 14px;
-  margin-top: 4px;
-}
-.admin table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-  margin-top: 28px;
-}
-.admin th,
-.admin td {
-  text-align: left;
-  padding: 10px 14px;
-  border-bottom: 1px solid var(--border);
-}
-.admin th {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--text-dim);
-  font-weight: 500;
-}
-.admin .empty {
-  color: var(--text-dim);
-  margin-top: 26px;
-}
-.badge {
-  display: inline-block;
-  font-family: var(--font-mono);
-  font-size: 11.5px;
-  padding: 2px 10px;
-  border-radius: 6px;
-  color: var(--green);
-  border: 1px solid rgba(15, 118, 110, 0.4);
-  background: var(--green-soft);
 }
 
 /* ---- pricing page ---- */

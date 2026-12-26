@@ -36,7 +36,7 @@ export function Legal() {
           </p>
 
           <h2>Privacy policy</h2>
-          <p>Last updated: October 29, 2026.</p>
+          <p>Last updated: December 26, 2026.</p>
           <p>
             Two kinds of people give us, or get from us, personal data: the companies that hire
             through Azerit, and the engineers we contact for them. Each has its own section below.
@@ -48,8 +48,9 @@ export function Legal() {
           <h3>What we collect</h3>
           <p>
             When you send us a role on the <Link to="/try">find my engineer page</Link>, we collect
-            the work email address and the role description you submit, along with the date of your
-            request. We collect nothing else on the site: no account, no advertising trackers.
+            the work email address, the phone number and the role description you submit, along with
+            the date of your request. We collect nothing else on the site: no account, no
+            advertising trackers.
           </p>
           <p>
             When we work on a role together, we keep your name, email address, company, the job
@@ -67,8 +68,8 @@ export function Legal() {
 
           <h3>Where it goes</h3>
           <p>
-            Form submissions are transmitted to our form processing endpoint and stored there until
-            processed. Our hosting provider (GitHub Pages) may keep standard server logs, including
+            Your request goes to our own application, on a server we rent, and to our phones as a
+            notification. Our hosting provider (GitHub Pages) may keep standard server logs, including
             IP addresses. Fonts are served by Google Fonts, which receives your IP address when the
             page loads.
           </p>
@@ -141,8 +142,7 @@ export function Legal() {
 
           <h3>Cookies</h3>
           <p>
-            This site sets no advertising or analytics cookies. The find my engineer page uses your
-            browser's local storage only to confirm your submission on your own device.
+            This site sets no advertising or analytics cookies, and keeps nothing in your browser.
           </p>
         </div>
       </main>
