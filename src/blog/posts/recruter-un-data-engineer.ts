@@ -4,8 +4,8 @@ import type { Post } from "../posts";
 // funnel of the six engineering roles of the fall (1,141 contacted, 215
 // replied, 53 calls, 25 presented) comes from recruter-un-developpeur-senior;
 // the data role in Paris (1,244 accounts found through bios, 1,018 missed by
-// the location search) from how-to-source-engineers-on-github. No client or
-// candidate is named.
+// the location search) from how-to-source-engineers-on-github; the pay shown in
+// postings from salaire-informatique-paris. No client or candidate is named.
 const post: Post = {
   slug: "recruter-un-data-engineer",
   date: "2026-12-14",
@@ -63,9 +63,11 @@ const post: Post = {
   en: {
     title: "Hiring a data engineer: salary in Paris, timeline, method",
     description:
-      "How to hire a data engineer in France: what the role covers, what it costs in Paris in 2026, how long it takes, where to find one and what to read in their code.",
+      "How to hire a data engineer in France: what the role covers, a job description to copy, what it costs in Paris, where to find one and five interview questions.",
     body: `
 We hire engineers for startups and tech SMEs, mostly in Paris, and data is among the roles we run. It is also one where the job title misleads the most: the same words hide very different jobs. Here is how to hire a data engineer, with the public numbers and ours.
+
+The short answer: check first that you need someone to make the data arrive, not someone to analyse it. Then go to people who have already kept loads running, budget for an engineer, and allow six months until the first day.
 
 ## Data engineer, data scientist, analytics engineer: who does what?
 
@@ -77,6 +79,26 @@ In a twenty-person startup, one person often does all three. That can work, as l
 
 Define the role by what the person will own. "Get our production data into a warehouse, with loads that are reliable every morning, alone, within six months" says more than "Python, SQL, Spark, Airflow, 5+ years". Then write three must-haves, no more.
 
+## A data engineer job description to copy
+
+An example, for a made-up company. Replace each line with yours, and leave in what goes wrong.
+
+> **Data engineer, permanent contract, Paris.** We deliver meals to offices. Forty people, a PostgreSQL database, a BigQuery warehouse.
+
+> **What you will find.** A script that a developer wrote and that runs every night. One morning in five, yesterday's figures are missing, and the sales team rebuilds them in a spreadsheet.
+
+> **In six months.** The data is there every morning before 8, and we know before the teams do when it isn't. Every table has someone who answers for it.
+
+> **What you must already have done.** Kept loads running that other people were waiting for. Dealt with a source that changes format without warning. Written SQL and Python every day.
+
+> **What the job is not.** Neither dashboards on request, nor predictive models.
+
+> **Terms.** €60k to €70k gross a year depending on experience, two days a week from home.
+
+> **The steps.** A call, an hour on a load of ours that really failed, a meeting with the people who use the data. An answer within a week.
+
+The line people forget is "What the job is not". It turns away those who are after another trade, before the first call.
+
 ## How much does a data engineer earn in Paris?
 
 Three recent sources, which don't measure the same thing:
@@ -84,6 +106,8 @@ Three recent sources, which don't measure the same thing:
 - **The Product Crew, 2026 tech salary study** (a recruiting firm, 11,689 respondents, published in March 2026): a data engineer with 6 to 9 years of experience earns a median of €68k in Paris, against €48.5k outside Paris at the same level. That is a notch above data analysts, who start around €45k in Paris.
 - **Michael Page, 2027 salary grids**, read in December 2026: for the "data engineer - data scientist" line in the Paris region, €45k at the low end, €59k on average and €80k at the high end, in fixed gross annual salary excluding bonus.
 - **Hays, 2026 pay study**, for a freelance data engineer in Paris: €480 a day up to 3 years of experience, €590 from 3 to 5 years, €660 from 5 to 8 years, €700 beyond.
+
+Our own count points the same way. In the postings we read in late 2026, employers in the Paris region show €50k to €60k when no level is stated, and €63k to €83k for a senior. That is 29 postings in all, so take it as an order of magnitude. The other jobs are in [tech salaries in Paris](/blog/salaire-informatique-paris).
 
 What this means for you:
 
@@ -96,7 +120,7 @@ What this means for you:
 
 Apec puts the average length of the last executive hire at 12 weeks, stable for two years. For technical roles, Ashby (recruiting software, 54 million applications analysed, not only in France) measures a median of 75 days between opening the role and the first hire, of which only about 18 days go between the first and the last interview. The rest is finding the people.
 
-Then comes the notice period: under the Syntec agreement, the one many tech companies apply, an engineer or executive who resigns owes 3 months. Count on about six months between opening the role and the first day. The detail, step by step, is in [how long it takes to hire a developer](/blog/delai-recrutement-developpeur).
+Then comes the notice period: under the Syntec agreement, the one many tech companies apply, an engineer or executive who resigns owes 3 months. Count on about six months between opening the role and the first day.
 
 ## Where do you find a data engineer?
 
@@ -117,15 +141,25 @@ Not a checklist, but signals worth an hour of reading:
 - **Tests and error handling.** Anyone can write a pipeline that works on demo day. What sets people apart is what happens when a source sends incomplete data.
 - **Tools built for themselves.** A small side project that loads real data from a public API, runs every day and has held up for a year says more than a course notebook.
 
-What proves nothing: stars, the number of commits, a "data engineering project" copied from a tutorial. And many very good data engineers have nothing public, because their code lives in their employer's repositories. Having no public code is not a bad sign; having some is a good one. More in [read the code, not the CV](/blog/read-the-code-not-the-cv).
+What proves nothing: stars, the number of commits, a "data engineering project" copied from a tutorial. And many very good data engineers have nothing public, because their code lives in their employer's repositories. Having no public code is not a bad sign; having some is a good one.
 
 ## How do you assess a data engineer?
 
 - **Read what they built before the interview.** Their CV, and their public code when they have some. You'll ask better questions.
-- **Ask what broke.** "Tell me about the last time a nightly load failed: how did you find out, what did you do in the first hour, what did you change afterwards?" Someone who has run pipelines answers with details, others with principles. See [ask what breaks](/blog/ask-what-breaks).
+- **Ask what broke.** "Tell me about the last time a nightly load failed: how did you find out, what did you do in the first hour, what did you change afterwards?" Someone who has run pipelines answers with details, others with principles.
 - **Ask what it cost.** "How much did your warehouse cost a month, and what did you do to bring it down?" Whoever was in charge knows.
 - **Test on real work, kept short.** Apec says 29% of companies now use a job simulation. Take a real pipeline from your code with a real problem (duplicates, a delay, a cost that blows up) and discuss it together for an hour.
 - **Keep the process to three weeks.** The person is employed, has three months of notice ahead, and probably another process running.
+
+## The interview: five questions, and what to listen for
+
+| Question | A good answer | A warning sign |
+|---|---|---|
+| A source sends the same day twice. What happens? | Running the load again gives the same result, and they explain how | They delete the duplicates by hand |
+| How did you find out that data was wrong? | A check, an alert, and one time when that wasn't enough | Someone ended up complaining |
+| You have to reload two years of history. How do you go about it? | In pieces, away from production, with a check before switching over | They launch it all and wait |
+| A column is renamed in the production database. Who notices? | An agreement with the developers, or a check that stops the load | "They're supposed to tell us", and nothing else |
+| Which tool did you refuse to add? | The need, what already did the job, what the tool would have cost to maintain | They always took the newest one |
 
 ## The most common mistakes
 
@@ -144,17 +178,29 @@ What proves nothing: stars, the number of commits, a "data engineering project" 
 4. **Weeks 6 to 8:** an offer.
 5. **Then three months:** the notice period. Stay in touch, it's when counter-offers come.
 
+## Frequently asked questions
+
+**Data engineer or data analyst?** The data engineer makes sure the data arrives, correct and on time. The analyst uses it to answer a question. If your figures are wrong or late, start with the first.
+
+**Does a small startup need a data engineer?** Not always. As long as one database and a few exports answer your questions, a developer can take care of it. Hire when someone spends time every week rebuilding figures, or when a customer depends on that data.
+
+**Contractor or permanent hire?** A contractor suits setting up the warehouse and the first loads. Keeping them right is daily work: plan for someone who stays.
+
+**What does an agency charge for a data engineer?** Most take 20 to 25% of the gross annual salary. With us it's 20% of the fixed salary, paid only if you hire: €13,000 for a salary of €65,000.
+
 ## Azerit, a data recruitment agency that reads code
 
-That's the work we do at Azerit, a [data engineer recruitment agency](/cabinet-recrutement-data-engineer): we find on GitHub the data engineers who have already built what you're hiring for, read their code, write to them about their work, and only bring you people who are interested. You pay when you hire, nothing before. [Try it on your role](/try).
+That's the work we do at Azerit, a [data engineer recruitment agency](/cabinet-recrutement-data-engineer): we find on GitHub the data engineers who have already built what you're hiring for, read their code, write to them about their work, and only bring you people who are interested. You pay when you hire, nothing before.
 `,
   },
   fr: {
     title: "Recruter un data engineer : salaire à Paris, délais, méthode",
     description:
-      "Recruter un data engineer : ce que recouvre le poste, combien il coûte à Paris en 2026, combien de temps ça prend, où le trouver et ce qu'on lit dans son code.",
+      "Recruter un data engineer : ce que recouvre le poste, une fiche de poste à copier, combien il coûte à Paris, où le trouver et cinq questions d'entretien.",
     body: `
 On recrute des ingénieurs pour des startups et des PME tech, surtout à Paris, et la data fait partie des postes qu'on mène. C'est aussi l'un de ceux où l'intitulé trompe le plus : derrière les mêmes mots, il y a des métiers très différents. Voici comment recruter un data engineer, avec les chiffres publics et les nôtres.
+
+Réponse courte : vérifiez d'abord qu'il vous faut quelqu'un pour faire arriver les données, et pas pour les analyser. Cherchez ensuite des gens qui ont déjà tenu des chargements, prévoyez le budget d'un ingénieur, et comptez six mois jusqu'au premier jour.
 
 ## Data engineer, data scientist, analytics engineer : qui fait quoi ?
 
@@ -166,6 +212,26 @@ Dans une startup de vingt personnes, une seule personne fait souvent les trois. 
 
 Définissez le poste par ce que la personne va porter. « Sortir nos données de production vers un entrepôt, avec des chargements fiables tous les matins, seul, en six mois » en dit plus que « Python, SQL, Spark, Airflow, 5 ans minimum ». Puis écrivez trois critères obligatoires, pas plus.
 
+## Une fiche de poste de data engineer à copier
+
+Un exemple, pour une entreprise inventée. Remplacez chaque ligne par la vôtre, et laissez ce qui va mal.
+
+> **Data engineer, CDI, Paris.** Nous livrons des repas dans les bureaux. Quarante salariés, une base PostgreSQL, un entrepôt BigQuery.
+
+> **Ce que vous trouverez.** Un script écrit par un développeur, qui tourne chaque nuit. Un matin sur cinq, les chiffres de la veille manquent, et l'équipe commerciale les refait dans un tableur.
+
+> **Dans six mois.** Les données sont là chaque matin avant 8 heures, et nous savons avant les équipes quand elles n'y sont pas. Chaque table a quelqu'un qui en répond.
+
+> **Ce qu'il faut déjà avoir fait.** Tenu des chargements que d'autres attendaient. Encaissé une source qui change de format sans prévenir. Écrit du SQL et du Python tous les jours.
+
+> **Ce que le poste n'est pas.** Ni des tableaux de bord à la demande, ni des modèles prédictifs.
+
+> **Les conditions.** 60 à 70 k€ brut par an selon l'expérience, deux jours de télétravail par semaine.
+
+> **Les étapes.** Un appel, une heure sur un de nos chargements qui a vraiment planté, une rencontre avec ceux qui utilisent les données. Une réponse sous une semaine.
+
+La ligne qu'on oublie est « Ce que le poste n'est pas ». Elle écarte ceux qui cherchent un autre métier, avant le premier appel.
+
 ## Combien gagne un data engineer à Paris ?
 
 Trois sources récentes, qui ne mesurent pas la même chose :
@@ -173,6 +239,8 @@ Trois sources récentes, qui ne mesurent pas la même chose :
 - **The Product Crew, étude des salaires tech 2026** (cabinet de recrutement, 11 689 répondants, publiée en mars 2026) : un data engineer de 6 à 9 ans d'expérience touche 68 k€ en médiane à Paris, contre 48,5 k€ en région au même niveau. Un cran au-dessus des data analysts, qui démarrent autour de 45 k€ à Paris.
 - **Michael Page, grilles de salaires 2027**, consultées en décembre 2026 : pour la ligne « data engineer - data scientist » en région parisienne, 45 k€ en bas de fourchette, 59 k€ en moyenne et 80 k€ en haut, en fixe brut annuel hors variable.
 - **Hays, étude des rémunérations 2026**, pour un data engineer freelance à Paris : 480 € par jour jusqu'à 3 ans d'expérience, 590 € de 3 à 5 ans, 660 € de 5 à 8 ans, 700 € au-delà.
+
+Notre relevé va dans le même sens. Dans les offres que nous avons lues fin 2026, les employeurs d'Île-de-France affichent 50 à 60 k€ quand le niveau n'est pas précisé, et 63 à 83 k€ pour un senior. Cela fait 29 offres en tout : prenez-le comme un ordre de grandeur. Les autres métiers sont dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris).
 
 Ce que ça veut dire pour vous :
 
@@ -185,7 +253,7 @@ Ce que ça veut dire pour vous :
 
 L'Apec mesure 12 semaines en moyenne pour le dernier recrutement de cadre, un délai stable depuis deux ans. Pour les postes techniques, Ashby (un logiciel de recrutement, 54 millions de candidatures analysées, pas seulement en France) mesure 75 jours en médiane entre l'ouverture du poste et la première embauche, dont environ 18 jours seulement entre le premier et le dernier entretien. Le reste, c'est trouver les gens.
 
-Vient ensuite le préavis : dans la convention Syntec, celle de beaucoup d'entreprises du numérique, un ingénieur ou cadre qui démissionne doit 3 mois. Comptez environ six mois entre l'ouverture du poste et le premier jour. Le détail, étape par étape, est dans [combien de temps pour recruter un développeur](/blog/delai-recrutement-developpeur).
+Vient ensuite le préavis : dans la convention Syntec, celle de beaucoup d'entreprises du numérique, un ingénieur ou cadre qui démissionne doit 3 mois. Comptez environ six mois entre l'ouverture du poste et le premier jour.
 
 ## Où trouver un data engineer ?
 
@@ -206,15 +274,25 @@ Pas une liste à cocher, mais des signaux qui valent une heure de lecture :
 - **Les tests et la gestion d'erreur.** Un pipeline qui marche le jour de la démo, tout le monde sait l'écrire. Ce qui distingue, c'est ce qui se passe quand une source renvoie des données incomplètes.
 - **Des outils construits pour soi.** Un petit projet perso qui charge des données réelles depuis une API publique, tourne tous les jours et tient depuis un an en dit plus qu'un notebook de cours.
 
-Ce qui ne prouve rien : les étoiles, le nombre de commits, un « projet data engineering » recopié d'un tutoriel. Et beaucoup de très bons data engineers n'ont rien de public, parce que leur code vit dans les dépôts de leur employeur. Ne pas avoir de code public n'est pas un mauvais signe ; en avoir est un bon signe. La suite dans [lisez le code, pas le CV](/blog/read-the-code-not-the-cv).
+Ce qui ne prouve rien : les étoiles, le nombre de commits, un « projet data engineering » recopié d'un tutoriel. Et beaucoup de très bons data engineers n'ont rien de public, parce que leur code vit dans les dépôts de leur employeur. Ne pas avoir de code public n'est pas un mauvais signe ; en avoir est un bon signe.
 
 ## Comment évaluer un data engineer ?
 
 - **Lisez ce qu'il a construit avant l'entretien.** Son CV, et son code public quand il en a. Vous poserez de meilleures questions.
-- **Demandez ce qui a cassé.** « Racontez-moi la dernière fois qu'un chargement de nuit a planté : comment l'avez-vous su, qu'avez-vous fait dans la première heure, qu'avez-vous changé après ? » Qui a tenu des pipelines répond avec des détails, les autres avec des principes. Voir [demandez ce qui casse](/blog/ask-what-breaks).
+- **Demandez ce qui a cassé.** « Racontez-moi la dernière fois qu'un chargement de nuit a planté : comment l'avez-vous su, qu'avez-vous fait dans la première heure, qu'avez-vous changé après ? » Qui a tenu des pipelines répond avec des détails, les autres avec des principes.
 - **Demandez ce que ça coûtait.** « Combien coûtait votre entrepôt par mois, et qu'avez-vous fait pour baisser la facture ? » Celui qui en avait la charge le sait.
 - **Testez sur du vrai travail, court.** Selon l'Apec, 29 % des entreprises utilisent désormais une mise en situation. Prenez un vrai pipeline de votre code avec un vrai problème (des doublons, un retard, un coût qui explose) et discutez-en ensemble pendant une heure.
 - **Tenez le processus en trois semaines.** La personne est en poste, a trois mois de préavis devant elle, et a sans doute un autre processus en cours.
+
+## L'entretien : cinq questions, et ce qu'il faut entendre
+
+| Question | Une bonne réponse | Un signal d'alerte |
+|---|---|---|
+| Une source envoie deux fois la même journée. Que se passe-t-il ? | Relancer le chargement donne le même résultat, et il explique comment | Il supprime les doublons à la main |
+| Comment avez-vous su que des données étaient fausses ? | Un contrôle, une alerte, et une fois où ça n'a pas suffi | Quelqu'un finissait par se plaindre |
+| Il faut recharger deux ans d'historique. Comment vous y prenez-vous ? | Par morceaux, à côté de la production, avec une vérification avant de basculer | Il lance tout et attend |
+| Une colonne change de nom dans la base de production. Qui s'en aperçoit ? | Un accord avec les développeurs, ou un contrôle qui arrête le chargement | « Ils doivent nous prévenir », et rien d'autre |
+| Quel outil avez-vous refusé d'ajouter ? | Le besoin, ce qui suffisait déjà, ce que l'outil aurait coûté à entretenir | Il a toujours pris le plus récent |
 
 ## Les erreurs fréquentes
 
@@ -233,9 +311,19 @@ Ce qui ne prouve rien : les étoiles, le nombre de commits, un « projet data en
 4. **Semaines 6 à 8 :** une offre.
 5. **Puis trois mois :** le préavis. Restez en contact, c'est là que tombent les contre-offres.
 
+## Questions fréquentes
+
+**Data engineer ou data analyst ?** Le data engineer fait arriver des données justes, à l'heure. Le data analyst s'en sert pour répondre à une question. Si vos chiffres sont faux ou en retard, commencez par le premier.
+
+**Faut-il un data engineer dans une petite startup ?** Pas toujours. Tant qu'une base et quelques exports répondent à vos questions, un développeur peut s'en charger. Recrutez quand quelqu'un passe du temps chaque semaine à refaire des chiffres, ou quand un client dépend de ces données.
+
+**Freelance ou CDI ?** Un freelance convient pour installer l'entrepôt et les premiers chargements. Les garder justes est un travail de tous les jours : prévoyez quelqu'un qui reste.
+
+**Combien prend un cabinet pour un data engineer ?** La plupart prennent 20 à 25 % du salaire annuel brut. Chez nous, c'est 20 % du fixe, payés seulement si vous recrutez : 13 000 € pour un fixe de 65 000 €.
+
 ## Azerit, un cabinet de recrutement data qui lit le code
 
-C'est le travail qu'on fait chez Azerit, [cabinet de recrutement de data engineers](/cabinet-recrutement-data-engineer) : trouver sur GitHub les data engineers qui ont déjà construit ce que vous recrutez, lire leur code, leur écrire au sujet de leur travail, et ne vous présenter que des gens intéressés. Vous payez à l'embauche, rien avant. [Essayez sur votre poste](/try).
+C'est le travail qu'on fait chez Azerit, [cabinet de recrutement de data engineers](/cabinet-recrutement-data-engineer) : trouver sur GitHub les data engineers qui ont déjà construit ce que vous recrutez, lire leur code, leur écrire au sujet de leur travail, et ne vous présenter que des gens intéressés. Vous payez à l'embauche, rien avant.
 `,
   },
 };

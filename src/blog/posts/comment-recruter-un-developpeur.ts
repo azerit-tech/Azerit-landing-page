@@ -29,9 +29,21 @@ const post: Post = {
   en: {
     title: "How to hire a developer: the code-first method",
     description:
-      "How to hire a developer in Paris: define the role, salaries, where to look, examples of first messages, the interview and the timeline, with our numbers.",
+      "How to hire a developer: a job description to copy, salaries in Paris, where to look, first messages, five interview questions and the timeline.",
     body: `
-Hiring a developer usually starts with a job description and a keyword search. The method below starts somewhere else: with the code. You look for people who have already built something close to what you're hiring for, you read that work, and you talk to them about it. Each step has its own article on this blog; this page puts them in order.
+Hiring a developer usually starts with a job description and a keyword search. The method below starts somewhere else: with the code. You look for people who have already built something close to what you're hiring for, you read that work, and you talk to them about it.
+
+The short answer: write one sentence about what the person will own, set the pay range, write to about a hundred well-chosen people about their work, and allow six months until the first day.
+
+## Employee, freelancer or technical partner?
+
+| Your situation | What to look for | Keep in mind |
+|---|---|---|
+| A product to keep alive, every day, for years | An employee | About six months before their first day |
+| A project with an end, or a gap to cover | A freelancer | They leave with what they know, unless they write it down |
+| An idea, with no product yet and no money for a salary | A developer as a partner | They take the same risk as you, so they are paid in shares, earned over several years |
+
+Don't look for a partner the way you fill a job. Build something small together first, and talk about shares afterwards. What follows is about hiring an employee.
 
 ## Define the role
 
@@ -39,20 +51,39 @@ Write one sentence that says what the person will own. "Rebuild authentication a
 
 Then three required criteria, no more. Whatever you would put after "ideally" should rule nobody out: it helps you choose whom to read first.
 
+## A job description to copy
+
+An example, for a made-up company. Replace each line with yours, and leave in what goes wrong: it is the reason you are hiring.
+
+> **Senior full-stack developer, permanent contract, Paris.** We make scheduling software for medical practices. Five developers, React and Node, 300 customers.
+
+> **What you will find.** A product that works, and permissions written in a hurry three years ago. Every new customer asks for an exception, and nobody dares touch that code.
+
+> **In six months.** You have rebuilt authentication and permissions. Setting up a new customer takes no code.
+
+> **What you must already have done.** Taken a feature from the database to the screen. Taken over someone else's code without throwing it all away. Written TypeScript every day.
+
+> **What you will learn here.** The medical world, our tools, the rest of the stack.
+
+> **Terms.** €60k to €75k gross a year depending on experience, two days a week from home.
+
+> **The steps.** A call, an hour on our code with a developer, a meeting with the team. An answer within a week.
+
+Don't polish "What you will find". A good candidate will see the problem in the first week: better that they come to solve it.
+
 ## What does a developer earn in Paris?
 
-Gross base salary, per year:
+Gross base salary per year, in thousands of euros:
 
-| Level | Range | Where the figure comes from |
+| Level in the title | Full-stack | Backend |
 |---|---|---|
-| Junior | €40k to €45k | Fed IT study, 2025 |
-| Level not stated | €50k to €60k | 100 employers' postings, late 2026 |
-| Senior | €60k to €75k | 77 postings |
-| Lead, staff, manager | €70k to €85k | 93 postings |
+| Not stated | 50 to 60 | too few postings |
+| Senior | 60 to 75 | 64 to 75 |
+| Lead | 73 to 88 | 70 to 93 |
 
-The last three rows come from [our count of tech job postings in the Paris region](/blog/offres-emploi-tech-ile-de-france): the median of the low and high ends, among employers who show a salary. The detail by role and technology is in [tech salaries in Paris](/blog/salaire-informatique-paris). Two cases of their own: [what a data engineer earns](/blog/recruter-un-data-engineer) and [what a CTO earns](/blog/recruter-un-cto-startup).
+These are the medians of the low and high ends shown by employers in the Paris region in late 2026: 77 full-stack postings, 35 backend. The other jobs and the detail by technology are in [tech salaries in Paris](/blog/salaire-informatique-paris). For a beginner, the 2025 Fed IT study gives €40k to €45k.
 
-Set your range before you start looking, and give it in the first exchange. A bill would even [require it in the posting](/blog/transparence-salariale-offre-emploi). Someone happy in their job won't take a call to find out it is €15k short.
+Set your range before you start looking, and give it in the first exchange. Someone happy in their job won't take a call to find out it is €15k short.
 
 ## Where to look
 
@@ -62,7 +93,7 @@ Three places, which answer different questions.
 - **GitHub** is a record of work: repositories, pull requests, code reviews, issues. The population is smaller, and many of these people are invisible to a LinkedIn keyword search. Its strongest signal is a pull request merged on someone else's project: another maintainer read the code and accepted it.
 - **Referrals** from your own team and network come first when they exist. What follows is for when they run out.
 
-Start on LinkedIn when the role is mostly about managing people or when the work is private by nature. Start on GitHub when the stack relies on open source libraries, or when you keep seeing the same twenty names on LinkedIn. The combination we recommend: find on GitHub, check the career context on LinkedIn, write about the work. More in [GitHub or LinkedIn](/blog/github-vs-linkedin-for-hiring-engineers).
+Start on LinkedIn when the role is mostly about managing people or when the work is private by nature. Start on GitHub when the stack relies on open source libraries, or when you keep seeing the same twenty names on LinkedIn. The combination we recommend: find on GitHub, check the career context on LinkedIn, write about the work.
 
 ## Read a profile in five minutes
 
@@ -104,13 +135,21 @@ For a lead developer with no public code, from their career:
 
 > Hi Thomas, you took your team from 2 to 12 developers. There are three of us, we need to be ten in a year, and we're looking for the person who will carry that while still writing code. Does that speak to you?
 
-Details in [how to write a first email an engineer will answer](/blog/first-email-engineers-answer).
-
-## The interview
+## The interview: five questions, and what to listen for
 
 A candidate can have an AI answer a how-to question in 30 seconds. So don't ask how to do something: ask what broke. For an engineer, the right question is no longer "implement a cache", it's "tell me about the last time a cache failed on you in production". Only someone who has spent real hours on the problem can answer. The others recite.
 
-The reading you did earlier helps here: the answer is often already written down somewhere, in an issue, a pull request or a public post-mortem. More in [ask what breaks](/blog/ask-what-breaks).
+The reading you did earlier helps here: the answer is often already written down somewhere, in an issue, a pull request or a public post-mortem.
+
+Ask every candidate the same five, and write the answers down the same day.
+
+| Question | A good answer | A warning sign |
+|---|---|---|
+| Which bug took you the longest this year? | The false leads, then the cause, and what stops it from coming back | It was someone else's fault, or they can't remember one |
+| Which part of your code would you write differently today? | A precise choice, which had a reason at the time | Everything was fine, or everything was bad |
+| You take over code nobody understands. What do you do first? | They get it running, write a test, change one small thing | "I rewrite everything" |
+| When did you ship less than you were asked for, and why? | What they removed, who they discussed it with, what it saved | They never question a request |
+| A test passes on your machine and fails elsewhere. Where do you start? | They look for what differs: versions, data, the order of the tests | Running it again until it passes |
 
 If you want a test, use real work and keep it short. Reviewing a pull request from your own code together for an hour says more than a six-hour take-home exercise, which many employed developers turn down.
 
@@ -120,29 +159,39 @@ Done properly, it takes time. Expect 15 to 30 minutes per good candidate between
 
 Twenty won't always be enough. This autumn, on six roles for experienced engineers, we wrote to 1,141 people: 215 replied and 53 took a call, one call for every 22 people contacted.
 
-If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a [developer recruitment agency](/cabinet-recrutement-developpeur) makes sense. [Azerit](/) does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, 20% of the annual salary, and nothing is due before the hire is signed.
+If you have that time and someone on the team who can read code, do it yourself: you'll learn which searches work for your stack. If you don't, that's when a [developer recruitment agency](/cabinet-recrutement-developpeur) makes sense. Azerit does exactly this work: we find on GitHub the developers who have already built what you're hiring for, read their code, contact them and present the one who fits. Fees are on success, 20% of the annual salary, and nothing is due before the hire is signed.
 
 ## Frequently asked questions
 
-**How long does it take to hire a developer?** Allow about six months to the first day. Apec measures 12 weeks on average to hire a manager-level employee in France, and an engineer who resigns owes three months' notice under the Syntec agreement. Details in [how long it takes to hire a developer](/blog/delai-recrutement-developpeur).
+**How long does it take to hire a developer?** Allow about six months to the first day. Apec measures 12 weeks on average to hire a manager-level employee in France, and an engineer who resigns owes three months' notice under the Syntec agreement.
 
-**How much does a recruitment agency cost?** Most charge 20 to 25% of the gross annual salary, on success. What is included and what you can negotiate: [agency fees](/blog/prix-cabinet-recrutement-developpeur).
+**How much does a recruitment agency cost?** Most charge 20 to 25% of the gross annual salary, on success. With us it's 20% of the fixed salary, paid only if you hire: €12,000 for a salary of €60,000.
 
 **Can you hire a developer without being technical?** Yes, if you borrow someone's eyes. Have an engineer you trust read their code, an hour is enough, and ask the candidate what broke in their last project: vague answers are easy to hear, even if you don't code.
 
 **What if they have nothing on GitHub?** It isn't a bad sign: many very good developers work on private code. Start from their career, and ask them to walk you through a system they built.
 
-**Senior, CTO, data: does the method change?** The steps stay the same, the signals don't. See [hiring a senior developer](/blog/recruter-un-developpeur-senior), [hiring a CTO](/blog/recruter-un-cto-startup) and [hiring a data engineer](/blog/recruter-un-data-engineer).
-
-To start on one of your roles: [Find my engineer](/try).
+**Senior, CTO, data: does the method change?** The steps stay the same, the signals don't. For a senior, look at what they kept running in production. For a CTO, at what they decided and whom they hired. For a data engineer, at what happened when a load failed.
 `,
   },
   fr: {
     title: "Comment recruter un développeur : la méthode par le code",
     description:
-      "Comment recruter un développeur : définir le poste, salaire à Paris, où chercher, exemples de premiers messages, entretien et délais, avec nos chiffres.",
+      "Comment recruter un développeur : une fiche de poste à copier, le salaire à Paris, où chercher, le premier message, cinq questions d'entretien et les délais.",
     body: `
-Recruter un développeur commence en général par une fiche de poste et une recherche par mots-clés. La méthode ci-dessous part d'ailleurs : du code. On cherche les personnes qui ont déjà construit quelque chose de proche de ce que vous recrutez, on lit ce travail, et on leur en parle. Chaque étape a son article sur ce blog ; cette page les met dans l'ordre.
+Recruter un développeur commence en général par une fiche de poste et une recherche par mots-clés. La méthode ci-dessous part d'ailleurs : du code. On cherche les personnes qui ont déjà construit quelque chose de proche de ce que vous recrutez, on lit ce travail, et on leur en parle.
+
+Réponse courte : écrivez en une phrase ce que la personne va porter, fixez la fourchette, écrivez à une centaine de personnes bien choisies au sujet de leur travail, et comptez six mois jusqu'au premier jour.
+
+## Salarié, freelance ou associé ?
+
+| Votre situation | Qui chercher | À savoir |
+|---|---|---|
+| Un produit à faire vivre, chaque jour, pendant des années | Un salarié en CDI | Environ six mois avant son premier jour |
+| Un chantier qui a une fin, ou un trou à combler | Un freelance | Il part avec ce qu'il sait, sauf s'il l'écrit |
+| Une idée, pas encore de produit, et pas de quoi payer un salaire | Un développeur associé | Il prend le même risque que vous : il se paie en parts, acquises sur plusieurs années |
+
+Un associé ne se cherche pas comme on pourvoit un poste. Construisez d'abord une petite chose ensemble, et parlez des parts après. La suite de ce guide vaut pour un salarié.
 
 ## Définir le poste
 
@@ -150,20 +199,39 @@ Recruter un développeur commence en général par une fiche de poste et une rec
 
 Puis trois critères obligatoires, pas plus. Ce que vous mettriez après « idéalement » ne doit écarter personne : ça sert à choisir qui lire en premier.
 
+## Une fiche de poste de développeur à copier
+
+Un exemple, pour une entreprise inventée. Remplacez chaque ligne par la vôtre, et laissez ce qui va mal : c'est la raison pour laquelle vous recrutez.
+
+> **Développeur full-stack senior, CDI, Paris.** Nous éditons un logiciel de planning pour les cabinets médicaux. Cinq développeurs, React et Node, 300 clients.
+
+> **Ce que vous trouverez.** Un produit qui marche, et une gestion des droits écrite à la va-vite il y a trois ans. Chaque nouveau client demande une exception, et personne n'ose toucher à ce code.
+
+> **Dans six mois.** Vous avez refait l'authentification et les droits. Un nouveau client se règle sans écrire de code.
+
+> **Ce qu'il faut déjà avoir fait.** Porté une fonctionnalité de la base de données à l'écran. Repris le code de quelqu'un d'autre sans tout jeter. Écrit du TypeScript tous les jours.
+
+> **Ce qui s'apprend ici.** Le monde médical, nos outils, le reste de la stack.
+
+> **Les conditions.** 60 à 75 k€ brut par an selon l'expérience, deux jours de télétravail par semaine.
+
+> **Les étapes.** Un appel, une heure sur notre code avec un développeur, une rencontre avec l'équipe. Une réponse sous une semaine.
+
+Ne lissez pas « Ce que vous trouverez ». Un bon candidat verra le problème dès la première semaine : autant qu'il vienne pour le résoudre.
+
 ## Combien gagne un développeur à Paris ?
 
-En fixe brut annuel :
+En fixe brut annuel, en milliers d'euros :
 
-| Niveau | Fourchette | D'où vient le chiffre |
+| Niveau dans le titre | Full-stack | Backend |
 |---|---|---|
-| Junior | 40 à 45 k€ | Étude Fed IT, 2025 |
-| Niveau non précisé | 50 à 60 k€ | 100 offres d'employeurs, fin 2026 |
-| Senior | 60 à 75 k€ | 77 offres |
-| Lead, staff, manager | 70 à 85 k€ | 93 offres |
+| Non précisé | 50 à 60 | trop peu d'offres |
+| Senior | 60 à 75 | 64 à 75 |
+| Lead | 73 à 88 | 70 à 93 |
 
-Les trois dernières lignes viennent de [notre relevé des offres tech en Île-de-France](/blog/offres-emploi-tech-ile-de-france) : la médiane des bas et des hauts de fourchette, chez les employeurs qui affichent un salaire. Le détail par métier et par techno est dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris). Pour deux cas à part, voir [le salaire d'un data engineer](/blog/recruter-un-data-engineer) et [celui d'un CTO](/blog/recruter-un-cto-startup).
+Ce sont les médianes des bas et des hauts de fourchette affichés par les employeurs d'Île-de-France fin 2026 : 77 offres en full-stack, 35 en backend. Les autres métiers et le détail par techno sont dans [les salaires informatiques à Paris](/blog/salaire-informatique-paris). Pour un débutant, l'étude Fed IT de 2025 donne 40 à 45 k€.
 
-Fixez votre fourchette avant de chercher, et donnez-la dès le premier échange. Un projet de loi veut même [l'imposer dans l'offre](/blog/transparence-salariale-offre-emploi). Quelqu'un qui est bien dans son poste ne prendra pas un appel pour découvrir qu'il manque 15 k€.
+Fixez votre fourchette avant de chercher, et donnez-la dès le premier échange. Quelqu'un qui est bien dans son poste ne prendra pas un appel pour découvrir qu'il manque 15 k€.
 
 ## Où chercher
 
@@ -173,7 +241,7 @@ Trois endroits, qui répondent à des questions différentes.
 - **GitHub** est un historique de travail : dépôts, pull requests, code reviews, issues. La population est plus petite, et beaucoup de ces personnes sont invisibles pour une recherche par mots-clés sur LinkedIn. Son signal le plus fort est une pull request fusionnée sur le projet de quelqu'un d'autre : un autre mainteneur a lu le code et l'a accepté.
 - **La cooptation**, par votre équipe et votre réseau, passe en premier quand elle existe. Ce qui suit vaut pour le moment où elle ne suffit plus.
 
-Commencez par LinkedIn quand le poste consiste surtout à manager des personnes, ou quand le travail est privé par nature. Commencez par GitHub quand la stack repose sur des bibliothèques open source, ou quand vous voyez passer les vingt mêmes noms sur LinkedIn. La combinaison qu'on recommande : trouver sur GitHub, vérifier le contexte de carrière sur LinkedIn, écrire sur le travail. La suite dans [GitHub ou LinkedIn](/blog/github-vs-linkedin-for-hiring-engineers).
+Commencez par LinkedIn quand le poste consiste surtout à manager des personnes, ou quand le travail est privé par nature. Commencez par GitHub quand la stack repose sur des bibliothèques open source, ou quand vous voyez passer les vingt mêmes noms sur LinkedIn. La combinaison qu'on recommande : trouver sur GitHub, vérifier le contexte de carrière sur LinkedIn, écrire sur le travail.
 
 ## Lire un profil en cinq minutes
 
@@ -215,13 +283,21 @@ Pour un lead dev qui n'a pas de code public, à partir de son parcours :
 
 > Bonjour Thomas, tu as fait passer ton équipe de 2 à 12 développeurs. On est trois, on doit être dix dans un an, et on cherche la personne qui portera ça en continuant à coder. Ça te parle ?
 
-Le détail dans [écrire un premier email auquel un ingénieur répond](/blog/first-email-engineers-answer).
-
-## L'entretien
+## L'entretien : cinq questions, et ce qu'il faut entendre
 
 Un candidat fait répondre une IA à une question de procédure en 30 secondes. Ne demandez donc plus comment faire : demandez ce qui a cassé. Pour un ingénieur, la bonne question n'est plus « implémente un cache », c'est « raconte-moi la dernière fois qu'un cache t'a lâché en prod ». Seul quelqu'un qui a passé de vraies heures sur le problème sait répondre. Les autres récitent.
 
-La lecture faite plus tôt sert ici : la réponse est souvent déjà écrite quelque part, dans une issue, une pull request ou un post-mortem public. La suite dans [demandez ce qui casse](/blog/ask-what-breaks).
+La lecture faite plus tôt sert ici : la réponse est souvent déjà écrite quelque part, dans une issue, une pull request ou un post-mortem public.
+
+Posez les cinq mêmes à tous les candidats, et notez les réponses le jour même.
+
+| Question | Une bonne réponse | Un signal d'alerte |
+|---|---|---|
+| Quel bug vous a pris le plus de temps cette année ? | Les fausses pistes, puis la cause, et ce qui l'empêche de revenir | C'était la faute d'un autre, ou aucun souvenir |
+| Quelle partie de votre code écririez-vous autrement aujourd'hui ? | Un choix précis, qui avait une raison à l'époque | Tout était bien, ou tout était mauvais |
+| Vous reprenez du code que personne ne comprend. Par quoi commencez-vous ? | Il le fait tourner, écrit un test, change une petite chose | « Je réécris tout » |
+| Quand avez-vous livré moins que ce qu'on vous demandait, et pourquoi ? | Ce qu'il a enlevé, avec qui il en a parlé, ce que ça a fait gagner | Il ne discute jamais une demande |
+| Un test passe chez vous et échoue ailleurs. Où cherchez-vous ? | Dans ce qui diffère : les versions, les données, l'ordre des tests | Il relance jusqu'à ce que ça passe |
 
 Si vous voulez un test, prenez du vrai travail, et court. Relire ensemble une pull request de votre code pendant une heure en dit plus qu'un exercice de six heures à la maison, que beaucoup de développeurs en poste refusent.
 
@@ -231,21 +307,19 @@ Bien fait, c'est long. Comptez 15 à 30 minutes par bon candidat entre la recher
 
 Vingt ne suffiront pas toujours. Cet automne, sur six postes d'ingénieurs expérimentés, nous avons écrit à 1 141 personnes : 215 ont répondu et 53 ont pris un appel, soit un appel pour 22 personnes contactées.
 
-Si vous avez ce temps et quelqu'un dans l'équipe qui sait lire du code, faites-le vous-même : vous saurez vite quelles recherches marchent pour votre stack. Sinon, c'est le moment de passer par un [cabinet de recrutement de développeurs](/cabinet-recrutement-developpeur). [Azerit](/) fait exactement ce travail : on trouve sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, on lit leur code, on les contacte et on vous présente celui qui correspond. Les honoraires sont au succès, 20 % du salaire annuel, et rien n'est dû avant la signature.
+Si vous avez ce temps et quelqu'un dans l'équipe qui sait lire du code, faites-le vous-même : vous saurez vite quelles recherches marchent pour votre stack. Sinon, c'est le moment de passer par un [cabinet de recrutement de développeurs](/cabinet-recrutement-developpeur). Azerit fait exactement ce travail : on trouve sur GitHub les développeurs qui ont déjà construit ce que vous recrutez, on lit leur code, on les contacte et on vous présente celui qui correspond. Les honoraires sont au succès, 20 % du salaire annuel, et rien n'est dû avant la signature.
 
 ## Questions fréquentes
 
-**Combien de temps faut-il pour recruter un développeur ?** Comptez environ six mois jusqu'au premier jour. L'Apec mesure 12 semaines en moyenne pour recruter un cadre, et un ingénieur ou cadre qui démissionne doit trois mois de préavis dans la convention Syntec. Le détail dans [combien de temps pour recruter un développeur](/blog/delai-recrutement-developpeur).
+**Combien de temps faut-il pour recruter un développeur ?** Comptez environ six mois jusqu'au premier jour. L'Apec mesure 12 semaines en moyenne pour recruter un cadre, et un ingénieur ou cadre qui démissionne doit trois mois de préavis dans la convention Syntec.
 
-**Combien coûte un cabinet de recrutement ?** La plupart facturent 20 à 25 % du salaire annuel brut, au succès. Ce qui est inclus et ce qui se négocie : [le prix d'un cabinet](/blog/prix-cabinet-recrutement-developpeur).
+**Combien coûte un cabinet de recrutement ?** La plupart facturent 20 à 25 % du salaire annuel brut, au succès. Chez nous, c'est 20 % du fixe, payés seulement si vous recrutez : 12 000 € pour un fixe de 60 000 €.
 
 **Peut-on recruter un développeur sans être technique ?** Oui, à condition d'emprunter des yeux. Faites lire son code par un ingénieur de confiance, une heure suffit, et demandez au candidat ce qui a cassé dans son dernier projet : les réponses vagues s'entendent, même sans savoir coder.
 
 **Et s'il n'a rien sur GitHub ?** Ce n'est pas un mauvais signe : beaucoup de très bons développeurs travaillent sur du code privé. Partez de son parcours, et demandez-lui de raconter un système qu'il a construit.
 
-**Senior, CTO, data : la méthode change-t-elle ?** Les étapes restent les mêmes, pas les signaux. Voir [recruter un développeur senior](/blog/recruter-un-developpeur-senior), [recruter un CTO](/blog/recruter-un-cto-startup) et [recruter un data engineer](/blog/recruter-un-data-engineer).
-
-Pour commencer sur un de vos postes : [Trouver mon ingénieur](/try).
+**Senior, CTO, data : la méthode change-t-elle ?** Les étapes restent les mêmes, pas les signaux. Pour un senior, regardez ce qu'il a fait tenir en production. Pour un CTO, ce qu'il a décidé et qui il a recruté. Pour un data engineer, ce qui se passait quand un chargement tombait.
 `,
   },
 };
