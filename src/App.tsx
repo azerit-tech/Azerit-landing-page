@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect } from "react";
 import { Routes, Route, Navigate, useLocation, useNavigationType } from "react-router-dom";
 import { Landing } from "./pages/Landing";
 import { SITE_URL } from "./meta";
+import { FICHES_DIR } from "./ficheLinks";
 
 // Only the landing page is needed for the initial paint; split the rest.
 const Try = lazy(() => import("./pages/Try").then((m) => ({ default: m.Try })));
@@ -23,6 +24,8 @@ const BlogPost = lazy(() =>
 );
 
 const Role = lazy(() => import("./pages/Role").then((m) => ({ default: m.Role })));
+const Fiches = lazy(() => import("./pages/Fiches").then((m) => ({ default: m.Fiches })));
+const Fiche = lazy(() => import("./pages/Fiche").then((m) => ({ default: m.Fiche })));
 const Offers = lazy(() => import("./pages/Offers").then((m) => ({ default: m.Offers })));
 const Offer = lazy(() => import("./pages/Offer").then((m) => ({ default: m.Offer })));
 
@@ -76,6 +79,10 @@ export function App() {
           <Route path="/engineers" element={<Engineers />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
+          {/* the job descriptions (src/fiches.ts) and their list, in a section
+              named in each language (src/ficheLinks.ts) */}
+          <Route path={`/${FICHES_DIR.en}`} element={<Fiches />} />
+          <Route path={`/${FICHES_DIR.en}/:slug`} element={<Fiche />} />
           {/* the pages by role (src/roles.ts), each at its English slug */}
           <Route path="/:slug" element={<Role />} />
           {/* the same pages in French, see src/lang.ts: each reads its
@@ -87,6 +94,8 @@ export function App() {
           <Route path="/fr/engineers" element={<Engineers />} />
           <Route path="/fr/blog" element={<Blog />} />
           <Route path="/fr/blog/:slug" element={<BlogPost />} />
+          <Route path={`/fr/${FICHES_DIR.fr}`} element={<Fiches />} />
+          <Route path={`/fr/${FICHES_DIR.fr}/:slug`} element={<Fiche />} />
           {/* the open jobs, in French only (src/offers.ts) */}
           <Route path="/fr/offres" element={<Offers />} />
           <Route path="/fr/offres/:slug" element={<Offer />} />

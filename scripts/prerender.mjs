@@ -12,6 +12,8 @@ import {
   render,
   POSTS,
   ROLES,
+  FICHES,
+  FICHES_META,
   OFFERS,
   OFFERS_META,
   offerDesc,
@@ -45,6 +47,8 @@ const latest = (...dates) => dates.filter(Boolean).sort().at(-1);
 const LOCALE = { en: "en_US", fr: "fr_FR" };
 // "/blog/" or a post's URL in the given language, with its slug in that language (src/lang.ts)
 const blogPath = (lang, slug = "") => href(lang, `/blog/${slug}`);
+// the job descriptions' list or one of them (src/ficheLinks.ts), written with its French slug
+const fichePath = (slug = "") => `/fiches-metier/${slug}`;
 // a page and its French twin under /fr (src/lang.ts; the home's is "/fr/", a
 // directory index; a role's page has a slug per language)
 const twins = (path) => ({ en: href("en", path), fr: href("fr", path) });
@@ -99,6 +103,29 @@ const ROUTES = [
       alternates: twins(`/${role.slug}`),
       lastmod: lastCommit(`src/roles/${role.slug}.ts`),
       role,
+    }))
+  ),
+  // the job descriptions and their list, once per language (src/fiches.ts);
+  // the list is a directory index, like the blog's
+  ...["en", "fr"].map((lang) => ({
+    path: href(lang, fichePath()),
+    out: `${href(lang, fichePath()).slice(1)}index.html`,
+    ...FICHES_META[lang],
+    lang,
+    alternates: twins(fichePath()),
+    lastmod: lastCommit("src/fiches.ts", "src/fiches"),
+  })),
+  ...FICHES.flatMap((fiche) =>
+    ["en", "fr"].map((lang) => ({
+      path: href(lang, fichePath(fiche.slug)),
+      out: `${href(lang, fichePath(fiche.slug)).slice(1)}.html`,
+      title: fiche[lang].title,
+      desc: fiche[lang].desc,
+      lang,
+      alternates: twins(fichePath(fiche.slug)),
+      lastmod: lastCommit(`src/fiches/${fiche.slug}.ts`),
+      role: fiche,
+      list: { name: lang === "fr" ? "Fiches métier" : "Job descriptions", path: href(lang, fichePath()) },
     }))
   ),
   // the open jobs and their list, in French only (src/offers.ts)
@@ -231,19 +258,22 @@ const faqPage = (items) => ({
   })),
 });
 
-function pageGraph({ url, path, lang, title, desc, post, blog, role, offer, lastmod }) {
+function pageGraph({ url, path, lang, title, desc, post, blog, role, list, offer, lastmod }) {
   const graph = siteGraph(lang);
   if (path === "/" || path === "/fr/") {
     // the home's questions, word for word (src/faq.tsx)
     graph.push(faqPage(faqText(lang)));
   }
   if (role) {
+    const crumbs = [
+      ["Azerit", `${SITE_URL}${href(lang, "/")}`],
+      // a job description sits under its section's list
+      ...(list ? [[list.name, `${SITE_URL}${list.path}`]] : []),
+      [role[lang].h1.join("").replace(/\.$/, ""), url],
+    ];
     graph.push(faqPage(role[lang].faq.map(([q, a]) => ({ q, a }))), {
       "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}${href(lang, "/")}` },
-        { "@type": "ListItem", position: 2, name: role[lang].h1.join("").replace(/\.$/, ""), item: url },
-      ],
+      itemListElement: crumbs.map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
     });
   }
   if (blog) {
@@ -328,6 +358,7 @@ if (!base.includes(marker)) {
 }
 
 for (const dir of ["blog", "offres"]) mkdirSync(new URL(`../dist/fr/${dir}/`, import.meta.url), { recursive: true });
+for (const lang of ["en", "fr"]) mkdirSync(new URL(`../dist${href(lang, fichePath())}`, import.meta.url), { recursive: true });
 
 // titles and descriptions land in HTML attributes: escape them, and pass the
 // replacements as functions so a "$" in the copy is never read as a pattern
@@ -455,6 +486,7 @@ ${Object.entries(PAGES)
   .map(([path, { title, desc }]) => llmsPage(path, title, desc))
   .join("\n")}
 ${ROLES.map((role) => llmsPage(href("en", `/${role.slug}`), role.en.title, role.en.desc)).join("\n")}
+${FICHES.map((fiche) => llmsPage(href("en", fichePath(fiche.slug)), fiche.en.title, fiche.en.desc)).join("\n")}
 ${llmsPage("/blog/", "Blog (English)", "Guides and notes on hiring engineers from their code.")}
 ${llmsPage("/fr/blog/", "Blog (French)", "The same articles in French.")}
 
@@ -471,6 +503,7 @@ ${Object.entries(PAGES_FR)
   .map(([path, { title, desc }]) => llmsPage(href("fr", path), title, desc))
   .join("\n")}
 ${ROLES.map((role) => llmsPage(href("fr", `/${role.slug}`), role.fr.title, role.fr.desc)).join("\n")}
+${FICHES.map((fiche) => llmsPage(href("fr", fichePath(fiche.slug)), fiche.fr.title, fiche.fr.desc)).join("\n")}
 ${posts.map(({ post }) => llmsPage(blogPath("fr", post.slug), post.fr.title, post.fr.description)).join("\n")}
 `;
 writeFileSync(new URL("../dist/llms.txt", import.meta.url), llms);

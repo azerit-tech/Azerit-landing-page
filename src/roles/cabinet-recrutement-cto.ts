@@ -82,6 +82,7 @@ Notre honoraire est de 20 % du salaire annuel, et vous ne le payez que si vous e
 
 - [Recruter un CTO en startup](/blog/recruter-un-cto-startup) : à quel moment, où chercher, comment le juger.
 - [Lisez le code, pas le CV](/blog/read-the-code-not-the-cv), pour juger un profil technique.
+- [VP engineering](/fiches-metier/vp-engineering) et [engineering manager](/fiches-metier/engineering-manager) : les postes qui dirigent les équipes, à côté du CTO ou sous lui.
 - [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
@@ -198,6 +199,7 @@ Our fee is 20% of the gross annual salary. No hire, no fee: [how our fee works](
 
 - [Hiring a CTO for your startup](/blog/recruter-un-cto-startup): when, where to look, how to judge them.
 - [Read the code, not the CV](/blog/read-the-code-not-the-cv), for judging a technical candidate.
+- [VP engineering](/fiches-metier/vp-engineering) and [engineering manager](/fiches-metier/engineering-manager): the jobs that run the teams, next to the CTO or under them.
 - [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit for, and their salaries.
 `,
   faq: [

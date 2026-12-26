@@ -2,12 +2,14 @@ import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { slugIn } from "./blog/slugs";
 import { ROLE_EN_SLUGS } from "./roleLinks";
+import { FICHES_DIR, FICHE_EN_SLUGS } from "./ficheLinks";
 
 // The site is bilingual: every page exists in English at its own URL ("/",
 // "/about", "/blog/<slug>") and in French under /fr ("/fr/", "/fr/about",
 // "/fr/blog/<slug>"; an article may have its own slug in each language,
 // see src/blog/slugs.ts, and a page by role always has, see
-// src/roleLinks.ts), but for the open jobs, in French only (src/offers.ts).
+// src/roleLinks.ts; the job descriptions' section has a name per language,
+// see src/ficheLinks.ts), but for the open jobs, in French only (src/offers.ts).
 // Each version has its own URL so search engines index
 // both (they read one language per URL). No switch on the page: the
 // visitor's browser picks the version (see useLang), and every internal link
@@ -18,6 +20,10 @@ export type Lang = "en" | "fr";
 // URL, in English, with the English bar and footer, and never redirect.
 const ENGLISH_ONLY = ["/legal", "/terms"];
 
+// the job descriptions' section, under either of its names: its root, with or
+// without its last slash, or one of its pages
+const FICHES_PATH = new RegExp(`^/(?:${FICHES_DIR.en}|${FICHES_DIR.fr})(?:/([^/?#]*))?(?=[?#]|$)`);
+
 // "/fr" and "/fr/" are the French home
 export function langOf(pathname: string): Lang {
   return /^\/fr(\/|$)/.test(pathname) ? "fr" : "en";
@@ -25,10 +31,12 @@ export function langOf(pathname: string): Lang {
 
 // An internal link in the given language: href("fr", "/about") is
 // "/fr/about", href("fr", "/") is "/fr/". Write the English path, with its
-// query or hash if it has one; a post or a role's page by either of its slugs.
+// query or hash if it has one; a post, a role's page or a job description by
+// either of its slugs.
 export function href(lang: Lang, path: string) {
   path = path
     .replace(/^\/blog\/([^/?#]+)/, (_, slug: string) => `/blog/${slugIn(lang, slug)}`)
+    .replace(FICHES_PATH, (_, slug?: string) => `/${FICHES_DIR[lang]}${slug === undefined ? "" : `/${slugIn(lang, slug, FICHE_EN_SLUGS)}`}`)
     .replace(/^\/([^/?#]+)/, (_, slug: string) => `/${slugIn(lang, slug, ROLE_EN_SLUGS)}`);
   if (lang === "en" || ENGLISH_ONLY.includes(path.split(/[?#]/)[0])) return path;
   return path === "/" ? "/fr/" : `/fr${path}`;

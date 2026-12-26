@@ -12,22 +12,26 @@ import { Engineers } from "./pages/Engineers";
 import { Blog } from "./pages/Blog";
 import { BlogPost } from "./pages/BlogPost";
 import { Role } from "./pages/Role";
+import { Fiches } from "./pages/Fiches";
+import { Fiche } from "./pages/Fiche";
 import { Offers } from "./pages/Offers";
 import { Offer } from "./pages/Offer";
 import { Prose } from "./blog/Prose";
 import { POSTS } from "./blog/posts";
 import { EN_SLUGS } from "./blog/slugs";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
-import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
+import { BLOG_META, FICHES_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
 import { href, langOf, type Lang } from "./lang";
 import { FAQ } from "./faq";
 import { ROLES } from "./roles";
+import { FICHES } from "./fiches";
+import { FICHES_DIR } from "./ficheLinks";
 import { OFFERS, OFFERS_META, offerDesc, offerTitle } from "./offers";
 
 // prerender.mjs reads the post list to emit one file per article, the pages'
 // titles and descriptions to write into each file's <head>, and where a
 // page's French twin lives
-export { POSTS, ROLES, OFFERS, OFFERS_META, offerDesc, offerTitle, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
+export { POSTS, ROLES, FICHES, FICHES_META, OFFERS, OFFERS_META, offerDesc, offerTitle, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
 
 // the words of a piece of copy, without its markup
 function text(node: React.ReactNode): string {
@@ -88,6 +92,19 @@ export function render(path: string): string {
         <Routes>
           <Route path="/fr/offres" element={<Offers />} />
           <Route path="/fr/offres/:slug" element={<Offer />} />
+        </Routes>
+      </StaticRouter>
+    );
+  }
+  // the job descriptions and their list, in their section in each language
+  if (path.startsWith(href(langOf(path), "/fiches-metier/"))) {
+    return renderToString(
+      <StaticRouter location={path}>
+        <Routes>
+          <Route path={`/${FICHES_DIR.en}`} element={<Fiches />} />
+          <Route path={`/${FICHES_DIR.en}/:slug`} element={<Fiche />} />
+          <Route path={`/fr/${FICHES_DIR.fr}`} element={<Fiches />} />
+          <Route path={`/fr/${FICHES_DIR.fr}/:slug`} element={<Fiche />} />
         </Routes>
       </StaticRouter>
     );

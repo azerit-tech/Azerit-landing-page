@@ -21,6 +21,7 @@ const T = {
     footAbout: "about",
     footBlog: "blog",
     footEngineers: "for engineers",
+    footFiches: "job descriptions",
     footTerms: "terms",
     footLegal: "legal & privacy",
   },
@@ -35,6 +36,7 @@ const T = {
     footAbout: "à propos",
     footBlog: "blog",
     footEngineers: "pour les ingénieurs",
+    footFiches: "fiches métier",
     footOffers: "offres",
     footTerms: "conditions",
     footLegal: "mentions légales, vie privée",
@@ -200,6 +202,7 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
           <Link to={href(lang, "/about")}>{t.footAbout}</Link>
           <Link to={href(lang, "/blog/")}>{t.footBlog}</Link>
           <Link to={href(lang, "/engineers")}>{t.footEngineers}</Link>
+          <Link to={href(lang, "/fiches-metier/")}>{t.footFiches}</Link>
           {"footOffers" in t && <Link to={href(lang, "/offres")}>{t.footOffers}</Link>}
           <Link to={href(lang, "/terms")}>{t.footTerms}</Link>
           <Link to={href(lang, "/legal")}>{t.footLegal}</Link>

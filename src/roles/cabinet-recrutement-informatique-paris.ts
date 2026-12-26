@@ -31,6 +31,8 @@ Partez de ce qui se passe chez vous, pas de l'intitulé.
 
 Vous hésitez entre deux lignes ? Racontez-nous le problème. Le métier se choisit au premier appel.
 
+Un intitulé vous échappe ? Nos [fiches métier](/fiches-metier/) disent ce que chacun recouvre : [tech lead](/fiches-metier/tech-lead), [staff engineer](/fiches-metier/staff-engineer), [engineering manager](/fiches-metier/engineering-manager), [VP engineering](/fiches-metier/vp-engineering), [ingénieur QA](/fiches-metier/ingenieur-qa).
+
 ## Les salaires à Paris et en Île-de-France
 
 | Métier | Niveau non précisé | Senior |
@@ -151,6 +153,8 @@ Start from what is happening in your company, not from a job title.
 | The team is growing, and nobody makes the calls | [CTO](/cabinet-recrutement-cto) |
 
 Torn between two lines? Tell us the problem. The role gets chosen on the first call.
+
+Not sure what a title means? Our [job descriptions](/fiches-metier/) say what each one covers: [tech lead](/fiches-metier/tech-lead), [staff engineer](/fiches-metier/staff-engineer), [engineering manager](/fiches-metier/engineering-manager), [VP engineering](/fiches-metier/vp-engineering), [QA engineer](/fiches-metier/ingenieur-qa).
 
 ## Salaries in Paris and the Paris region
 

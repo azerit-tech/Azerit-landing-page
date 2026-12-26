@@ -115,6 +115,7 @@ Vous payez un honoraire quand vous embauchez, rien avant. C'est 20 % du salaire 
 - [Recruter un développeur senior](/blog/recruter-un-developpeur-senior) : où le trouver, comment le faire répondre.
 - [Les salaires informatiques à Paris](/blog/salaire-informatique-paris), par métier, par niveau et par techno.
 - [Le prix d'un cabinet de recrutement](/blog/prix-cabinet-recrutement-developpeur) : ce que facture le marché, et ce qui se négocie.
+- [Tech lead](/fiches-metier/tech-lead) et [staff engineer](/fiches-metier/staff-engineer) : ce que ces titres recouvrent, et ce que les annonces en demandent.
 - [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
@@ -264,6 +265,7 @@ You pay a fee when you hire, nothing before. It is 20% of the gross annual salar
 - [Hiring a senior developer](/blog/recruter-un-developpeur-senior): where to find them, how to get them to reply.
 - [Tech salaries in Paris](/blog/salaire-informatique-paris), by role, by level and by technology.
 - [The price of a recruitment agency](/blog/prix-cabinet-recrutement-developpeur): what the market charges, and what can be negotiated.
+- [Tech lead](/fiches-metier/tech-lead) and [staff engineer](/fiches-metier/staff-engineer): what these titles cover, and what the postings ask for.
 - [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit, and their salaries.
 `,
   faq: [
