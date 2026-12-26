@@ -35,6 +35,11 @@ const post: Post = {
       en: "PayFit, notice period on resignation under the Syntec agreement",
       fr: "PayFit, le préavis de démission dans la convention Syntec",
     },
+    {
+      url: "https://www.welcometothejungle.com/fr/articles/questions-entretiens-candidat",
+      en: "Welcome to the Jungle, the questions a developer should ask in an interview (in French)",
+      fr: "Welcome to the Jungle, les questions qu'un développeur doit poser en entretien",
+    },
   ],
   en: {
     title: "Hiring a senior developer: method and real numbers",
@@ -109,6 +114,8 @@ For the method, read [how to hire a developer](/blog/comment-recruter-un-develop
 
 A senior gets recruiter messages every week, and they all look alike. The one that gets answered talks about their work: a project, a technical choice, something they shipped. Then the company's name, the role in one sentence, the range, and a 15-minute request.
 
+Have a page ready for those who say yes: what the product does, your technical choices, including the one you regret, and who is on the team. They will read it before the call, and you will spend the call on them.
+
 ## Who is actually hireable?
 
 When we sort profiles by hand, we rarely set someone aside because they're not good enough. We set them aside because they won't move: the creator of a well-known project, someone who joined three months ago, a staff engineer settled in a healthy company, a team just acquired with a retention package.
@@ -120,7 +127,7 @@ Conversely, a few signals open a window: an employer that's slowing down or bein
 - **Read what they built before the interview.** The descriptions in their CV, and their public code when they have some. You'll ask better questions, and you won't spend the first half hour on the CV.
 - **Ask what broke.** "Implement a cache" can be answered by an AI in thirty seconds. "Tell me about the last time a cache failed you in production" can only be answered by someone who has lived it.
 - **Test on real work, kept short.** Apec says 29% of companies now use a job simulation. For a senior who already has a job, a six-hour take-home is often a no. Reviewing a real pull request from your codebase together, for an hour, says more.
-- **Keep the process to three weeks.** The person is employed, has three months of notice ahead, and probably another process running.
+- **Keep the process to three weeks.** The person is employed, has three months of notice ahead, and probably another process running. Book the slots before you start, and answer within a day after each step.
 
 ## The interview: five questions, and what to listen for
 
@@ -133,6 +140,20 @@ Conversely, a few signals open a window: an employer that's slowing down or bein
 | What would you do in your first week with us? | Read, get the project running, ask questions, ship something small | They already have a list of what must be rebuilt |
 
 Follow up with "and then?". Someone who was there always has a next step to tell.
+
+## What a senior will ask you
+
+They are choosing too. Prepare your answers as carefully as your questions.
+
+| Their question | What they want to know | What to prepare |
+|---|---|---|
+| Why is this job open? | Whether someone left, and why | The real reason, even when it isn't flattering |
+| Who decides what gets built? | Whether they will have a say | A recent example, and who made the call |
+| What breaks at the moment? | Whether they will spend their days putting out fires | Your last three incidents, and what you changed |
+| How does someone become a lead here? | Whether they will have to leave to move up | The last person promoted, and why them |
+| What happens next? | Whether you know where you are going | The dates, and the names of the people they will meet |
+
+Ask your colleagues the same questions first. If the answers differ, the candidate will hear it. And leave them fifteen minutes with the team, without you.
 
 ## The mistakes that cost the most
 
@@ -239,6 +260,8 @@ Pour la méthode, lisez [comment recruter un développeur](/blog/comment-recrute
 
 Un senior reçoit des messages de recruteurs chaque semaine, et ils se ressemblent tous. Celui qui obtient une réponse parle de son travail : un projet, un choix technique, quelque chose qu'il a livré. Ensuite le nom de l'entreprise, le poste en une phrase, la fourchette, et une demande de 15 minutes.
 
+Préparez une page pour ceux qui disent oui : ce que fait le produit, vos choix techniques, y compris celui que vous regrettez, et qui compose l'équipe. Ils la liront avant l'appel, et l'appel servira à parler d'eux.
+
 ## Qui est vraiment recrutable ?
 
 Quand on trie des profils à la main, on écarte rarement quelqu'un parce qu'il n'est pas assez bon. On l'écarte parce qu'il ne bougera pas : le créateur d'un projet connu, quelqu'un arrivé il y a trois mois, un staff engineer installé dans une boîte en bonne santé, une équipe tout juste rachetée avec une prime de rétention.
@@ -250,7 +273,7 @@ Quand on trie des profils à la main, on écarte rarement quelqu'un parce qu'il 
 - **Lisez ce qu'il a construit avant l'entretien.** Les descriptions de son CV, et son code public quand il en a. Vous poserez de meilleures questions, et vous ne passerez pas la première demi-heure à relire le CV avec lui.
 - **Demandez ce qui a cassé.** « Implémente un cache », une IA y répond en trente secondes. « Raconte-moi la dernière fois qu'un cache t'a lâché en prod », seul quelqu'un qui l'a vécu y répond.
 - **Testez sur du vrai travail, court.** Selon l'Apec, 29 % des entreprises utilisent désormais une mise en situation. Pour un senior déjà en poste, un exercice de six heures à la maison, c'est souvent non. Relire ensemble une vraie pull request de votre code, pendant une heure, en dit plus.
-- **Tenez le processus en trois semaines.** La personne est en poste, a trois mois de préavis devant elle, et a sans doute un autre processus en cours.
+- **Tenez le processus en trois semaines.** La personne est en poste, a trois mois de préavis devant elle, et a sans doute un autre processus en cours. Bloquez les créneaux avant de commencer, et répondez dans la journée après chaque étape.
 
 ## L'entretien : cinq questions, et ce qu'il faut entendre
 
@@ -263,6 +286,20 @@ Quand on trie des profils à la main, on écarte rarement quelqu'un parce qu'il 
 | Que feriez-vous la première semaine chez nous ? | Lire, lancer le projet, poser des questions, livrer une petite chose | Il a déjà la liste de ce qu'il faut refaire |
 
 Relancez avec « et ensuite ? ». Celui qui y était a toujours une suite à raconter.
+
+## Ce qu'un senior va vous demander
+
+Lui aussi choisit. Préparez vos réponses avec autant de soin que vos questions.
+
+| Sa question | Ce qu'il veut savoir | À préparer |
+|---|---|---|
+| Pourquoi ce poste est-il ouvert ? | Si quelqu'un est parti, et pourquoi | La vraie raison, même si elle n'est pas flatteuse |
+| Qui décide de ce qu'on construit ? | S'il aura son mot à dire | Un exemple récent, et qui a tranché |
+| Qu'est-ce qui casse en ce moment ? | S'il passera ses journées à éteindre des incendies | Vos trois derniers incidents, et ce que vous avez changé |
+| Comment devient-on lead chez vous ? | S'il devra partir pour évoluer | La dernière personne promue, et pourquoi elle |
+| Quelle est la suite ? | Si vous savez où vous allez | Les dates, et le nom de ceux qu'il verra |
+
+Posez d'abord ces questions à vos collègues. Si les réponses diffèrent, le candidat l'entendra. Et laissez-lui un quart d'heure avec l'équipe, sans vous.
 
 ## Les erreurs qui coûtent le plus
 

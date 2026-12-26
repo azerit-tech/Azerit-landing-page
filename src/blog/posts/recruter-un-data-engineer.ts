@@ -83,7 +83,7 @@ Define the role by what the person will own. "Get our production data into a war
 
 An example, for a made-up company. Replace each line with yours, and leave in what goes wrong.
 
-> **Data engineer, permanent contract, Paris.** We deliver meals to offices. Forty people, a PostgreSQL database, a BigQuery warehouse.
+> **Data engineer, permanent contract, Paris.** We deliver meals to offices. Forty people, a PostgreSQL database, a BigQuery warehouse, eight sources, 50 GB of new data a day.
 
 > **What you will find.** A script that a developer wrote and that runs every night. One morning in five, yesterday's figures are missing, and the sales team rebuilds them in a spreadsheet.
 
@@ -97,7 +97,7 @@ An example, for a made-up company. Replace each line with yours, and leave in wh
 
 > **The steps.** A call, an hour on a load of ours that really failed, a meeting with the people who use the data. An answer within a week.
 
-The line people forget is "What the job is not". It turns away those who are after another trade, before the first call.
+The line people forget is "What the job is not". It turns away those who are after another trade, before the first call. Give the number of sources and the volume too: that is how an experienced data engineer tells whether the job is the right size.
 
 ## How much does a data engineer earn in Paris?
 
@@ -156,7 +156,7 @@ What proves nothing: stars, the number of commits, a "data engineering project" 
 | Question | A good answer | A warning sign |
 |---|---|---|
 | A source sends the same day twice. What happens? | Running the load again gives the same result, and they explain how | They delete the duplicates by hand |
-| How did you find out that data was wrong? | A check, an alert, and one time when that wasn't enough | Someone ended up complaining |
+| Two teams want a different definition of the same figure. What do you do? | They get them in a room, write the definition down, and use two names if there are two needs | They give each team its own figure and say nothing |
 | You have to reload two years of history. How do you go about it? | In pieces, away from production, with a check before switching over | They launch it all and wait |
 | A column is renamed in the production database. Who notices? | An agreement with the developers, or a check that stops the load | "They're supposed to tell us", and nothing else |
 | Which tool did you refuse to add? | The need, what already did the job, what the tool would have cost to maintain | They always took the newest one |
@@ -183,6 +183,8 @@ What proves nothing: stars, the number of commits, a "data engineering project" 
 **Data engineer or data analyst?** The data engineer makes sure the data arrives, correct and on time. The analyst uses it to answer a question. If your figures are wrong or late, start with the first.
 
 **Does a small startup need a data engineer?** Not always. As long as one database and a few exports answer your questions, a developer can take care of it. Hire when someone spends time every week rebuilding figures, or when a customer depends on that data.
+
+**Can a backend developer do the job?** Often, yes. They already know testing, releases and production, and will have to learn how to model a warehouse. A junior data engineer is the reverse: they know the tools, and need someone to review their work.
 
 **Contractor or permanent hire?** A contractor suits setting up the warehouse and the first loads. Keeping them right is daily work: plan for someone who stays.
 
@@ -216,7 +218,7 @@ Définissez le poste par ce que la personne va porter. « Sortir nos données de
 
 Un exemple, pour une entreprise inventée. Remplacez chaque ligne par la vôtre, et laissez ce qui va mal.
 
-> **Data engineer, CDI, Paris.** Nous livrons des repas dans les bureaux. Quarante salariés, une base PostgreSQL, un entrepôt BigQuery.
+> **Data engineer, CDI, Paris.** Nous livrons des repas dans les bureaux. Quarante salariés, une base PostgreSQL, un entrepôt BigQuery, huit sources, 50 Go de nouvelles données par jour.
 
 > **Ce que vous trouverez.** Un script écrit par un développeur, qui tourne chaque nuit. Un matin sur cinq, les chiffres de la veille manquent, et l'équipe commerciale les refait dans un tableur.
 
@@ -230,7 +232,7 @@ Un exemple, pour une entreprise inventée. Remplacez chaque ligne par la vôtre,
 
 > **Les étapes.** Un appel, une heure sur un de nos chargements qui a vraiment planté, une rencontre avec ceux qui utilisent les données. Une réponse sous une semaine.
 
-La ligne qu'on oublie est « Ce que le poste n'est pas ». Elle écarte ceux qui cherchent un autre métier, avant le premier appel.
+La ligne qu'on oublie est « Ce que le poste n'est pas ». Elle écarte ceux qui cherchent un autre métier, avant le premier appel. Donnez aussi le nombre de sources et le volume : c'est à ça qu'un data engineer expérimenté voit si le poste est à sa taille.
 
 ## Combien gagne un data engineer à Paris ?
 
@@ -289,7 +291,7 @@ Ce qui ne prouve rien : les étoiles, le nombre de commits, un « projet data en
 | Question | Une bonne réponse | Un signal d'alerte |
 |---|---|---|
 | Une source envoie deux fois la même journée. Que se passe-t-il ? | Relancer le chargement donne le même résultat, et il explique comment | Il supprime les doublons à la main |
-| Comment avez-vous su que des données étaient fausses ? | Un contrôle, une alerte, et une fois où ça n'a pas suffi | Quelqu'un finissait par se plaindre |
+| Deux équipes veulent une définition différente du même chiffre. Que faites-vous ? | Il les réunit, écrit la définition, et prend deux noms s'il y a deux besoins | Il donne à chacune le sien, sans le dire |
 | Il faut recharger deux ans d'historique. Comment vous y prenez-vous ? | Par morceaux, à côté de la production, avec une vérification avant de basculer | Il lance tout et attend |
 | Une colonne change de nom dans la base de production. Qui s'en aperçoit ? | Un accord avec les développeurs, ou un contrôle qui arrête le chargement | « Ils doivent nous prévenir », et rien d'autre |
 | Quel outil avez-vous refusé d'ajouter ? | Le besoin, ce qui suffisait déjà, ce que l'outil aurait coûté à entretenir | Il a toujours pris le plus récent |
@@ -316,6 +318,8 @@ Ce qui ne prouve rien : les étoiles, le nombre de commits, un « projet data en
 **Data engineer ou data analyst ?** Le data engineer fait arriver des données justes, à l'heure. Le data analyst s'en sert pour répondre à une question. Si vos chiffres sont faux ou en retard, commencez par le premier.
 
 **Faut-il un data engineer dans une petite startup ?** Pas toujours. Tant qu'une base et quelques exports répondent à vos questions, un développeur peut s'en charger. Recrutez quand quelqu'un passe du temps chaque semaine à refaire des chiffres, ou quand un client dépend de ces données.
+
+**Un développeur backend peut-il faire l'affaire ?** Souvent, oui. Il connaît déjà les tests, les mises en production et les pannes, et devra apprendre à modéliser un entrepôt. Un data engineer débutant, c'est l'inverse : il connaît les outils, et il lui faut quelqu'un pour relire son travail.
 
 **Freelance ou CDI ?** Un freelance convient pour installer l'entrepôt et les premiers chargements. Les garder justes est un travail de tous les jours : prévoyez quelqu'un qui reste.
 

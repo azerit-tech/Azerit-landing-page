@@ -87,11 +87,12 @@ Set your range before you start looking, and give it in the first exchange. Some
 
 ## Where to look
 
-Three places, which answer different questions.
+Four places, which answer different questions.
 
+- **People you already know** come first: those your team recommends, the finalists of an earlier search, a colleague who wants to move into the job.
 - **LinkedIn** is a career summary written by its owner. Almost every engineer with a few years of experience has one. Its strongest signals are the companies and the trajectory; its weakest is the skills list.
 - **GitHub** is a record of work: repositories, pull requests, code reviews, issues. The population is smaller, and many of these people are invisible to a LinkedIn keyword search. Its strongest signal is a pull request merged on someone else's project: another maintainer read the code and accepted it.
-- **Referrals** from your own team and network come first when they exist. What follows is for when they run out.
+- **Your job posting.** Publish it even if you plan to do the searching: the people you write to will go and read it. Give it a precise title, "Python backend developer" rather than "developer", the pay range, and the problem to solve.
 
 Start on LinkedIn when the role is mostly about managing people or when the work is private by nature. Start on GitHub when the stack relies on open source libraries, or when you keep seeing the same twenty names on LinkedIn. The combination we recommend: find on GitHub, check the career context on LinkedIn, write about the work.
 
@@ -116,6 +117,8 @@ Most recruiting messages get archived unread. Five rules for one that gets a rep
 3. **Keep it short:** three or four sentences, no company history, no list of benefits.
 4. **Ask one easy question,** one that takes five seconds to answer.
 5. **Skip the patterns that get archived:** "exciting opportunity", "I came across your profile" with nothing specific after it, your funding round in the first line.
+
+Have it signed by the person they will work with, not by a department: that person can answer the first technical question, and should be on the first call.
 
 Put together, it looks like this:
 
@@ -151,7 +154,17 @@ Ask every candidate the same five, and write the answers down the same day.
 | When did you ship less than you were asked for, and why? | What they removed, who they discussed it with, what it saved | They never question a request |
 | A test passes on your machine and fails elsewhere. Where do you start? | They look for what differs: versions, data, the order of the tests | Running it again until it passes |
 
+When the candidate says "we", ask what they did themselves. It is the simplest follow-up question, and the one that teaches you the most.
+
 If you want a test, use real work and keep it short. Reviewing a pull request from your own code together for an hour says more than a six-hour take-home exercise, which many employed developers turn down.
+
+## From yes to the first day
+
+1. **Send the offer in writing within two days:** the salary, the start date, days from home, and the name of the person they will work with.
+2. **Stay in touch during the notice period.** Lunch with the team, news of the project. This is when counter-offers arrive.
+3. **Have everything ready on the first day:** the computer, the accounts, and a project that runs when they follow your documentation.
+4. **Get something small shipped in the first week,** with one named person to ask questions.
+5. **Take stock every month until the trial period ends.** Say what is going well and what isn't, while there is still time to fix it.
 
 ## How long it takes
 
@@ -235,11 +248,12 @@ Fixez votre fourchette avant de chercher, et donnez-la dès le premier échange.
 
 ## Où chercher
 
-Trois endroits, qui répondent à des questions différentes.
+Quatre endroits, qui répondent à des questions différentes.
 
+- **Ceux que vous connaissez déjà** passent en premier : les gens que votre équipe recommande, les finalistes d'une recherche passée, un collègue qui veut changer de métier.
 - **LinkedIn** est un résumé de carrière écrit par son auteur. Presque tout ingénieur avec quelques années d'expérience en a un. Ses signaux les plus forts sont les entreprises et la trajectoire ; le plus faible est la liste de compétences.
 - **GitHub** est un historique de travail : dépôts, pull requests, code reviews, issues. La population est plus petite, et beaucoup de ces personnes sont invisibles pour une recherche par mots-clés sur LinkedIn. Son signal le plus fort est une pull request fusionnée sur le projet de quelqu'un d'autre : un autre mainteneur a lu le code et l'a accepté.
-- **La cooptation**, par votre équipe et votre réseau, passe en premier quand elle existe. Ce qui suit vaut pour le moment où elle ne suffit plus.
+- **Votre annonce.** Publiez-la même si vous comptez chercher vous-même : les gens à qui vous écrivez iront la lire. Donnez-lui un titre précis, « développeur backend Python » plutôt que « développeur », la fourchette, et le problème à résoudre.
 
 Commencez par LinkedIn quand le poste consiste surtout à manager des personnes, ou quand le travail est privé par nature. Commencez par GitHub quand la stack repose sur des bibliothèques open source, ou quand vous voyez passer les vingt mêmes noms sur LinkedIn. La combinaison qu'on recommande : trouver sur GitHub, vérifier le contexte de carrière sur LinkedIn, écrire sur le travail.
 
@@ -264,6 +278,8 @@ La plupart des messages de recrutement sont archivés sans être lus. Cinq règl
 3. **Faites court :** trois ou quatre phrases, pas d'historique de l'entreprise, pas de liste d'avantages.
 4. **Posez une seule question, facile,** à laquelle on répond en cinq secondes.
 5. **Évitez ce qui finit archivé :** « opportunité passionnante », « je suis tombé sur ton profil » sans rien de précis derrière, votre levée de fonds en première ligne.
+
+Faites-le signer par la personne avec qui il travaillera, pas par un service : elle saura répondre à la première question technique, et elle doit être là dès le premier appel.
 
 Tout ensemble, ça donne :
 
@@ -299,7 +315,17 @@ Posez les cinq mêmes à tous les candidats, et notez les réponses le jour mêm
 | Quand avez-vous livré moins que ce qu'on vous demandait, et pourquoi ? | Ce qu'il a enlevé, avec qui il en a parlé, ce que ça a fait gagner | Il ne discute jamais une demande |
 | Un test passe chez vous et échoue ailleurs. Où cherchez-vous ? | Dans ce qui diffère : les versions, les données, l'ordre des tests | Il relance jusqu'à ce que ça passe |
 
+Quand le candidat dit « nous », demandez ce que lui a fait. C'est la relance la plus simple, et celle qui vous en apprend le plus.
+
 Si vous voulez un test, prenez du vrai travail, et court. Relire ensemble une pull request de votre code pendant une heure en dit plus qu'un exercice de six heures à la maison, que beaucoup de développeurs en poste refusent.
+
+## Du oui au premier jour
+
+1. **Envoyez l'offre par écrit sous deux jours :** le fixe, la date d'arrivée, le télétravail, et le nom de la personne avec qui il travaillera.
+2. **Gardez le contact pendant le préavis.** Un déjeuner avec l'équipe, des nouvelles du projet. C'est là que tombent les contre-offres.
+3. **Préparez le premier jour :** l'ordinateur, les accès, et un projet qui se lance en suivant votre documentation.
+4. **Faites-lui livrer une petite chose la première semaine,** avec une personne désignée pour ses questions.
+5. **Faites le point chaque mois jusqu'à la fin de l'essai.** Dites ce qui va et ce qui ne va pas, tant qu'il est temps de corriger.
 
 ## Le temps que ça prend
 
