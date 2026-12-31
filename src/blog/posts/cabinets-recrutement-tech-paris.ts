@@ -4,7 +4,8 @@ import type { Post } from "../posts";
 // Dec 23, 2026). One ranking, for hiring a developer: a point for each of five
 // criteria a reader can check. Factoriel and we have all five; in a tie we go
 // second (Jacques, 2026-12-23), and the page says we wrote it. A fee or a guarantee is quoted from the page named in the sources; "not
-// shown" means we did not find it there. Re-read every page before changing the date.
+// shown" means we did not find it there. What each says about testing code was
+// read on Dec 31, 2026. Re-read every page before changing the date.
 const post: Post = {
   slug: "cabinets-recrutement-tech-paris",
   date: "2026-12-23",
@@ -19,6 +20,7 @@ const post: Post = {
   },
   sources: [
     { url: "https://www.anakine.io/tarifs/", en: "Anakine, fees and FAQ", fr: "Anakine, tarifs et questions fréquentes" },
+    { url: "https://www.anakine.io/faq/", en: "Anakine, technical tests", fr: "Anakine, tests techniques" },
     { url: "https://www.beyondskillsit.com/tarifs", en: "Beyond Skills, fees", fr: "Beyond Skills, tarifs" },
     {
       url: "https://www.bluecoders.com/recrutement-au-succes",
@@ -42,6 +44,11 @@ const post: Post = {
       en: "Factoriel, hiring a developer",
       fr: "Factoriel, recrutement de développeurs",
     },
+    {
+      url: "https://www.factoriel.fr/evaluation-candidat/",
+      en: "Factoriel, technical tests",
+      fr: "Factoriel, tests techniques",
+    },
     { url: "https://www.licornesociety.com/", en: "Licorne Society, home page and FAQ", fr: "Licorne Society, accueil et questions fréquentes" },
     { url: "https://www.lity.so/entreprises/", en: "Lity, for employers", fr: "Lity, page entreprises" },
     {
@@ -49,7 +56,7 @@ const post: Post = {
       en: "Muzzo, how it works and its guarantee",
       fr: "Muzzo, fonctionnement et garantie",
     },
-    { url: "https://www.seyos.fr/tarifs/", en: "Seyos, fees", fr: "Seyos, tarifs" },
+    { url: "https://www.seyos.fr/tarifs/", en: "Seyos, fees and technical tests", fr: "Seyos, tarifs et tests techniques" },
     { url: "https://urbanlinker.com/fr", en: "Urban Linker, home page", fr: "Urban Linker, accueil" },
   ],
   en: {
@@ -107,6 +114,21 @@ Percentages are of the gross annual salary. "Not shown" means we did not find it
 
 One yardstick: in France a manager-level hire can have a four-month trial period, and up to eight with its renewal. Three months of guarantee end before that.
 
+## Which firms have the most demanding coding tests?
+
+Nobody can tell from outside. On the pages we read on December 31, 2026, no firm shows its exercises, or how many candidates pass them. Here is what six of them say they do:
+
+| Firm | How it judges the technical level |
+|---|---|
+| Anakine | A technical interview for everyone, and a test for some jobs: theirs or yours |
+| Azerit | No exercise: we read the code the person has already written |
+| CO-CTO | A technical interview run by a CTO, with a written report |
+| Cybermatch | A custom test, as an option |
+| Factoriel | An interview with a former IT professional, and an optional test, on CodinGame or HackerRank for example |
+| Seyos | An assessment on offer, with CodinGame or Central Test |
+
+For the other seven, we found nothing about a coding test. And a hard test is not always a good one: someone who already has a job will not spend their weekend on it. Ask to see the exercise, and who marks it.
+
 ## The thirteen, in alphabetical order
 
 - **Anakine.** In Paris since 2016. Developers and other tech profiles across France, on permanent contracts or for freelance work of three months and more. The price does not follow the salary.
@@ -130,7 +152,7 @@ One yardstick: in France a manager-level hire can have a four-month trial period
 - **You want reviews and a long record.** We are young, and have no online reviews yet.
 - **You have ten jobs to fill at once.** We are a small team, and present few people for each job.
 
-Call us when the job is technical, when the level matters more than the number of CVs, and when nobody on your side has time to read code. Here is [how we read it](/cabinet-recrutement-code-github).
+Call us when the job is technical, when the level matters more than the number of CVs, and when nobody on your side has time to read code. The jobs we recruit for, and their salaries, are on the page of [our IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris).
 
 ## Five questions to ask before you sign
 
@@ -204,6 +226,21 @@ Les pourcentages portent sur le salaire brut annuel. « Non affiché » veut dir
 
 Un repère : la période d'essai d'un cadre peut durer quatre mois, et jusqu'à huit avec son renouvellement. Trois mois de garantie s'arrêtent avant.
 
+## Quels cabinets ont les tests de code les plus exigeants ?
+
+Personne ne peut le dire de l'extérieur. Sur les pages que nous avons lues le 31 décembre 2026, aucun cabinet ne montre ses exercices, ni combien de candidats les réussissent. Voici ce que six d'entre eux disent faire :
+
+| Cabinet | Comment il juge le niveau technique |
+|---|---|
+| Anakine | Un entretien technique pour chacun, et un test selon le poste : le sien ou le vôtre |
+| Azerit | Pas d'exercice : nous lisons le code que la personne a déjà écrit |
+| CO-CTO | Un entretien technique mené par un CTO, avec un rapport écrit |
+| Cybermatch | Un test sur mesure, en option |
+| Factoriel | Un entretien avec un ancien de l'informatique, et un test en option, sur CodinGame ou HackerRank par exemple |
+| Seyos | Une évaluation proposée avec CodinGame ou Central Test |
+
+Pour les sept autres, nous n'avons rien trouvé sur un test de code. Et un test difficile n'est pas toujours un bon test : quelqu'un qui a déjà un emploi n'y passera pas son week-end. Demandez à voir l'exercice, et qui le corrige.
+
 ## Les treize, par ordre alphabétique
 
 - **Anakine.** À Paris, depuis 2016. Des développeurs et d'autres profils tech dans toute la France, en CDI ou en freelance pour trois mois et plus. Le prix ne suit pas le salaire.
@@ -227,7 +264,7 @@ Un repère : la période d'essai d'un cadre peut durer quatre mois, et jusqu'à 
 - **Vous voulez des avis et un long passé.** Nous sommes récents, et nous n'avons pas encore d'avis en ligne.
 - **Vous ouvrez dix postes d'un coup.** Nous sommes une petite équipe, et nous présentons peu de personnes par poste.
 
-Appelez-nous quand le poste est technique, que le niveau compte plus que le nombre de CV, et que personne chez vous n'a le temps de lire du code. Voici [comment nous le lisons](/cabinet-recrutement-code-github).
+Appelez-nous quand le poste est technique, que le niveau compte plus que le nombre de CV, et que personne chez vous n'a le temps de lire du code. Les métiers que nous recrutons, et leurs salaires, sont sur la page de [notre cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris).
 
 ## Cinq questions à poser avant de signer
 

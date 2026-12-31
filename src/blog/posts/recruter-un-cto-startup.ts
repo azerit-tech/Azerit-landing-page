@@ -187,10 +187,11 @@ Decide now who holds the technical side during those six months.
 3. **Mixing up partner and employee.** A partner doesn't negotiate a market salary, an employee doesn't take a founder's risk. Mixing the two ends in conflict.
 4. **Judging alone.** If you aren't technical, borrow someone's eyes: the CTO of another startup, a senior engineer you know. One hour with someone who knows is worth every online test.
 5. **Waiting for them to come.** Good CTOs don't apply. You have to go and find them, with something to say to them.
+6. **Not agreeing between cofounders.** One wants a builder, the other an executive. The candidate soon notices, and it worries them.
+7. **Hiding the state of the product.** Your CTO will read the code in the first week. Code that needs reworking is something you say before anyone signs.
+8. **Never writing down who decides.** Who has the final say on the product, the hires, the budget? Answer before they ask.
 
 ## Frequently asked questions
-
-**What does an agency charge to hire a CTO?** Most often, a percentage of the annual salary. With us, it's 20% of the gross base, paid only if you hire: €18,000 for a base of €90,000.
 
 **How long is a CTO's trial period in France?** Four months at most for a cadre, under article L1221-19 of the French Labour Code. It can be renewed once if an extended industry agreement allows it, the contract says so and the person agrees in writing.
 
@@ -346,10 +347,11 @@ Décidez dès maintenant qui tient la technique pendant ces six mois.
 3. **Confondre associé et salarié.** Un associé ne négocie pas un salaire de marché, un salarié ne prend pas un risque de fondateur. Mélanger les deux finit en conflit.
 4. **Juger seul.** Si vous n'êtes pas technique, empruntez des yeux : le CTO d'une autre startup, un ingénieur senior de votre entourage. Une heure avec quelqu'un qui sait vaut tous les tests en ligne.
 5. **Attendre qu'ils viennent.** Les bons CTO ne postulent pas. Il faut aller les chercher, avec quelque chose à leur dire.
+6. **Ne pas être d'accord entre associés.** L'un veut un bâtisseur, l'autre un dirigeant. Le candidat s'en aperçoit vite, et il s'inquiète.
+7. **Cacher l'état du produit.** Votre CTO lira le code dès la première semaine. Du code à reprendre s'annonce avant la signature.
+8. **Ne jamais écrire qui décide.** Qui tranche sur le produit, les embauches, le budget ? Répondez avant qu'il ne pose la question.
 
 ## Questions fréquentes
-
-**Combien coûte un cabinet pour recruter un CTO ?** Le plus souvent, un pourcentage du salaire annuel. Chez nous, c'est 20 % du fixe brut, payés seulement si vous recrutez : 18 000 € pour un fixe de 90 000 €.
 
 **Quelle période d'essai pour un CTO ?** Quatre mois au plus pour un cadre, selon l'article L1221-19 du Code du travail. Elle se renouvelle une fois si un accord de branche étendu le permet, si le contrat le prévoit et si la personne l'accepte par écrit.
 

@@ -56,19 +56,6 @@ Trois choses se contrôlent avant que vous ne passiez une heure avec quelqu'un :
 
 Si vous n'êtes pas technique, c'est la partie la plus difficile à faire seul. Nous sommes ingénieurs : [nous lisons le code](/cabinet-recrutement-code-github) et nous vous expliquons ce que nous y avons vu.
 
-## Trois questions à lui poser
-
-- **« Qui avez-vous recruté en premier, et pourquoi dans cet ordre ? »** Une bonne réponse part d'un manque précis de l'équipe. Elle parle aussi d'un recrutement raté, et de ce qu'il a changé ensuite.
-- **« Voici un projet de notre feuille de route. Pourquoi prendrait-il trois mois ? »** Il doit le découper, dire ce qu'il ignore encore, et proposer une version plus petite. Si vous ne comprenez pas sa réponse, vos investisseurs non plus.
-- **« Montrez-moi la dernière chose que vous avez codée. »** À poser à un bâtisseur, moins à un dirigeant. Vous cherchez un travail récent, et quelqu'un qui dit volontiers ce qu'il referait.
-
-## Ce qui fait échouer la recherche
-
-- **Des associés qui ne cherchent pas la même personne.** L'un veut un bâtisseur, l'autre un dirigeant. Le candidat s'en aperçoit vite, et il s'inquiète.
-- **Un produit présenté comme sain quand il ne l'est pas.** Votre CTO lira le code dès la première semaine. Une dette technique (du code à reprendre) s'annonce avant la signature.
-- **Un pouvoir jamais écrit.** Qui tranche sur le produit, les embauches, le budget ? Répondez avant qu'il ne pose la question.
-- **Les parts gardées pour le dernier entretien.** Le candidat compare un tout, le fixe et le capital. Donnez les deux dès le premier appel.
-
 ## Comment ça se passe
 
 1. **Le cadrage.** Votre produit, votre équipe, et ce que cette personne devra décider ou construire dans les 18 prochains mois.
@@ -80,15 +67,15 @@ Notre honoraire est de 20 % du salaire annuel, et vous ne le payez que si vous e
 
 ## Pour aller plus loin
 
-- [Recruter un CTO en startup](/blog/recruter-un-cto-startup) : à quel moment, où chercher, comment le juger.
+- [Comment recruter un CTO](/blog/recruter-un-cto-startup) : à quel moment, où chercher, les questions d'entretien, les erreurs classiques.
 - [Lisez le code, pas le CV](/blog/read-the-code-not-the-cv), pour juger un profil technique.
 - [VP engineering](/fiches-metier/vp-engineering) et [engineering manager](/fiches-metier/engineering-manager) : les postes qui dirigent les équipes, à côté du CTO ou sous lui.
 - [Cabinet de recrutement informatique à Paris](/cabinet-recrutement-informatique-paris) : tous les métiers que nous recrutons, et leurs salaires.
 `,
   faq: [
     [
-      "Comment recruter un CTO sans être technique ?",
-      "Séparez ce que vous pouvez juger du reste. Sa clarté, sa façon de décider, sa franchise sur ses erreurs : c'est à vous. Son code et ses choix d'architecture : confiez-les à un ingénieur sans intérêt dans la décision. Dans une recherche avec nous, c'est notre travail.",
+      "Combien coûte un cabinet pour recruter un CTO ?",
+      "Le plus souvent, un pourcentage du salaire annuel. Chez nous, c'est 20 % du fixe brut, payés seulement si vous recrutez : 18 000 € pour un fixe de 90 000 €. La moitié à l'arrivée de la personne, l'autre à la fin de sa période d'essai si elle est encore là.",
     ],
     [
       "Un CTO doit-il encore écrire du code ?",
@@ -173,19 +160,6 @@ Three things can be checked before you spend an hour with someone:
 
 If you are not technical, this is the hardest part to do alone. We are engineers: [we read the code](/cabinet-recrutement-code-github) and we explain to you what we saw in it.
 
-## Three questions to ask them
-
-- **"Who did you hire first, and why in that order?"** A good answer starts from a precise gap in the team. It also mentions a hire that went wrong, and what they changed afterwards.
-- **"Here is a project from our roadmap. Why would it take three months?"** They should break it down, say what they do not know yet, and suggest a smaller version. If you do not understand their answer, your investors will not either.
-- **"Show me the last thing you coded."** One for a builder, less so for an executive. You are looking for recent work, and for someone who readily says what they would do differently.
-
-## What makes the search fail
-
-- **Cofounders who are not looking for the same person.** One wants a builder, the other an executive. The candidate soon notices, and it worries them.
-- **A product presented as healthy when it is not.** Your CTO will read the code in the first week. Technical debt (code that needs reworking) has to be disclosed before anyone signs.
-- **Authority that was never written down.** Who has the final say on the product, the hires, the budget? Answer before they ask.
-- **Equity kept for the last interview.** The candidate compares the whole package, fixed pay and equity. Give both on the first call.
-
 ## How it works
 
 1. **The brief.** Your product, your team, and what this person will have to decide or build in the next 18 months.
@@ -197,15 +171,15 @@ Our fee is 20% of the gross annual salary. No hire, no fee: [how our fee works](
 
 ## Further reading
 
-- [Hiring a CTO for your startup](/blog/recruter-un-cto-startup): when, where to look, how to judge them.
+- [How to hire a CTO](/blog/recruter-un-cto-startup): when, where to look, the interview questions, the classic mistakes.
 - [Read the code, not the CV](/blog/read-the-code-not-the-cv), for judging a technical candidate.
 - [VP engineering](/fiches-metier/vp-engineering) and [engineering manager](/fiches-metier/engineering-manager): the jobs that run the teams, next to the CTO or under them.
 - [IT recruitment agency in Paris](/cabinet-recrutement-informatique-paris): all the roles we recruit for, and their salaries.
 `,
   faq: [
     [
-      "How do you hire a CTO without being technical?",
-      "Separate what you can judge from the rest. Their clarity, the way they decide, their honesty about their mistakes: that part is yours. Their code and their architecture choices: hand those to an engineer with no stake in the decision. In a search with us, that is our job.",
+      "What does an agency charge to hire a CTO?",
+      "Most often, a percentage of the annual salary. With us, it is 20% of the gross base, paid only if you hire: €18,000 for a base of €90,000. Half when the person starts, the other half at the end of their trial period if they are still there.",
     ],
     [
       "Should a CTO still write code?",
