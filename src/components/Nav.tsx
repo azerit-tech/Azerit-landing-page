@@ -128,8 +128,9 @@ function Menu(props: {
 }
 
 // `sky` (the landing): a thin frosted-glass bar laid over the hero picture,
-// Apple-style, so bar and picture read as one.
-export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lang }) {
+// Apple-style, so bar and picture read as one. `blog={false}` (the landing
+// too): no blog in the bar, the footer has it.
+export function TopBar({ sky = false, lang = "en", blog = true }: { sky?: boolean; lang?: Lang; blog?: boolean }) {
   const t = T[lang];
   return (
     <div className={sky ? "topbar topbar-sky" : "topbar"}>
@@ -155,9 +156,11 @@ export function TopBar({ sky = false, lang = "en" }: { sky?: boolean; lang?: Lan
           {lang === "fr" ? (
             <>
               <Menu lang={lang} label="Nos offres" base="/offres" groups={OFFER_GROUPS} all={["Toutes nos offres", "/offres"]} className="nav-offers" />
-              <Menu lang={lang} label={t.blog} base="/blog/" groups={BLOG_GROUPS} all={["Tous les articles", "/blog/"]} className="nav-blog" />
+              {blog && (
+                <Menu lang={lang} label={t.blog} base="/blog/" groups={BLOG_GROUPS} all={["Tous les articles", "/blog/"]} className="nav-blog" />
+              )}
             </>
-          ) : (
+          ) : blog && (
             <NavLink
               to={href(lang, "/blog/")}
               className={({ isActive }) => `nav-link nav-secondary${isActive ? " active" : ""}`}

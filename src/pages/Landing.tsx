@@ -169,7 +169,7 @@ export function Landing() {
 
   return (
     <>
-      <TopBar sky lang={lang} />
+      <TopBar sky lang={lang} blog={false} />
 
       <main>
       {/* hero: one full-width picture under the bar, the promise written
