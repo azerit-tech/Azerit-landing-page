@@ -6,6 +6,10 @@
   --page: #fdfcfa;
   --bg-soft: #f6f8fa;
   --border: #d0d7de;
+  /* the lines that frame the page's sections: the finest the screen draws,
+     and see-through, so they stay as faint on the washes as on the white
+     (Jacques, 2026-12-31) */
+  --rule: 0.5px solid rgba(31, 35, 40, 0.08);
   --text: #1f2328;
   --text-dim: #59636e;
   --green: #0f766e; /* 5.5:1 on white — WCAG AA */
@@ -1130,8 +1134,8 @@ button {
    no margins so the verticals read as one continuous line. */
 .band {
   position: relative;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  border-top: var(--rule);
+  border-bottom: var(--rule);
 }
 /* each band is a panel between two page-wide hairlines. Panels never touch:
    a `.seam` (see below) sits between them and carries the rails across the
@@ -1160,8 +1164,8 @@ button {
     position: relative;
     /* always inset from the viewport so the rails never touch the screen edge */
     width: min(100% - 48px, 1400px);
-    border-left: 1px solid var(--border);
-    border-right: 1px solid var(--border);
+    border-left: var(--rule);
+    border-right: var(--rule);
     /* extra air so content never sits against the rules */
     padding-left: 36px;
     padding-right: 36px;
@@ -1178,21 +1182,6 @@ button {
   .read-next + .seam > .container,
   .story-wrap + .seam > .container {
     border-color: transparent;
-  }
-  /* the solid part of each hairline: the container redraws the band's dashed
-     rule as a solid one over its own width (negative margins keep it on the
-     same pixel, so the layout doesn't move) */
-  .band > .container {
-    border-top: 1px solid var(--border);
-    border-bottom: 1px solid var(--border);
-    margin: -1px auto;
-  }
-  .band.band-head > .container,
-  .band.band-bleed > .container,
-  .band:has(+ .band) > .container,
-  .footer.band > .container {
-    border-bottom: none;
-    margin-bottom: 0;
   }
 }
 @media (max-width: 800px) {
@@ -1270,8 +1259,7 @@ button {
 }
 /* glued to its title above: no hairline and no rail crossings between
    them, the picture rises out of the title cell's white instead */
-.band-head + .how-band,
-.band-head + .how-band > .container {
+.band-head + .how-band {
   border-top: none;
 }
 .band-head + .how-band > .container::before,
@@ -1293,13 +1281,7 @@ button {
 /* the panel above the section keeps its own bottom rule: the section draws
    none, so the shared rule would vanish and the rails end in the air */
 .band:has(+ .band.how-head) {
-  border-bottom: 1px solid var(--border);
-}
-@media (min-width: 801px) {
-  .band:has(+ .band.how-head) > .container {
-    border-bottom: 1px solid var(--border);
-    margin-bottom: -1px;
-  }
+  border-bottom: var(--rule);
 }
 /* beats the panel rule further down (`.band > .container`), which paints
    a green wash under every panel */
