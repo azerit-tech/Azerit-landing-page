@@ -2238,6 +2238,60 @@ a.pp-tag.active {
   }
 }
 
+/* ---- the logo's character (mascot/Mascot) ---- */
+/* the box is the character standing still, feet on its lower edge; the view
+   reaches past it, over the page, for the shadow and the jump: 6 by 5.2 of
+   the model's units (VIEW in mascot/stage.ts) around a box of 3.2 by 2.6 */
+.mascot {
+  position: relative;
+  display: block;
+  aspect-ratio: 3.2 / 2.6;
+}
+.mascot-view {
+  position: absolute;
+  left: 50%;
+  bottom: -20%;
+  width: 187.5%;
+  aspect-ratio: 6 / 5.2;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+.mascot-view img,
+.mascot-view canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.mascot-view canvas {
+  opacity: 0;
+}
+.mascot-view canvas.is-on {
+  opacity: 1;
+}
+.mascot-view img:has(+ .is-on) {
+  visibility: hidden;
+}
+/* a page not found: asleep over the words, all of it centred */
+.hero-narrow:has(.lost) {
+  /* the shadow may run past a phone's edge */
+  overflow-x: clip;
+}
+.lost {
+  text-align: center;
+}
+.lost-mascot {
+  width: min(320px, 78%);
+  margin: 0 auto 44px;
+}
+.lost .sub {
+  max-width: 46ch;
+  margin: 0 auto 26px;
+}
+.lost .hero-cta {
+  justify-content: center;
+}
+
 /* ---- try page ---- */
 /* /try in the home's language (pages/Try): in the bridge panel, the form in
    a white tile and, beside it, what we promise in the home's own tiles */
@@ -2250,6 +2304,43 @@ a.pp-tag.active {
 }
 .try-form {
   padding: 32px;
+}
+/* the character stands on the panel's edge, at the right. Beside the hero's
+   words on a wide screen, which leave it the room; under them on a narrow
+   one, where the panel comes a little lower for it */
+.try-panel {
+  position: relative;
+  /* no bento to clip here */
+  overflow: visible;
+}
+.try-panel .mascot {
+  position: absolute;
+  right: 40px;
+  bottom: calc(100% - 12px);
+  width: 270px;
+}
+.bridge:has(.try-panel) {
+  /* its shadow may run past the page's edge */
+  overflow-x: clip;
+}
+@media (min-width: 901px) {
+  .hero-stage:has(+ .bridge .try-panel) .hero-stage-side {
+    max-width: 640px;
+    padding-right: 280px;
+  }
+}
+@media (max-width: 900px) {
+  .bridge:has(.try-panel) {
+    padding-top: 104px;
+  }
+  /* and lower still once sent: room for the jump under the words */
+  .bridge:has(.try-done) {
+    padding-top: 164px;
+  }
+  .try-panel .mascot {
+    right: 14px;
+    width: 172px;
+  }
 }
 .try-form .field input {
   background: var(--bg);
