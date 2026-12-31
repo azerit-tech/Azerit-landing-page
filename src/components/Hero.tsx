@@ -8,9 +8,10 @@ import type { ReactNode } from "react";
 // - without one (the blog's index, /about): the same box and the same title
 //   on a flat wash of the picture's two colours, its sky coming down to the
 //   sage floor;
+// - with a `label` (the home): a small line over the title;
 // - `narrow` (an article): the same wash over one reading column, melting
 //   into the page's white; the page passes everything that goes in it.
-type Wide = { narrow?: false; picture?: ReactNode; title: ReactNode; children: ReactNode };
+type Wide = { narrow?: false; picture?: ReactNode; label?: string; title: ReactNode; children: ReactNode };
 type Narrow = { narrow: true; children: ReactNode };
 
 export function Hero(props: Wide | Narrow) {
@@ -21,12 +22,15 @@ export function Hero(props: Wide | Narrow) {
       </header>
     );
   }
-  const { picture, title, children } = props;
+  const { picture, label, title, children } = props;
   return (
     <header className={picture ? "hero-stage" : "hero-stage hero-flat"}>
       {picture}
       <div className="hero-stage-text">
-        <h1>{title}</h1>
+        <div className="hero-titles">
+          {label && <p className="hero-label">{label}</p>}
+          <h1>{title}</h1>
+        </div>
         <div className="hero-stage-side">{children}</div>
       </div>
     </header>

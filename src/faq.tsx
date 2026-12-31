@@ -30,9 +30,8 @@ export const FAQ: Record<Lang, { title: string; items: { q: string; a: ReactNode
         q: "How long until the first profile?",
         a: (
           <>
-            It depends on the role. <a href="#hire">The hire at Auditoo</a>, further up this page, shows one search
-            day by day, and{" "}
-            <Link to={href("en", "/blog/delai-recrutement-developpeur")}>our guide to hiring timelines</Link> gives
+            It depends on the role.{" "}
+            <Link to={href("en", "/blog/delai-recrutement-developpeur")}>Our guide to hiring timelines</Link> gives
             the usual delays.
           </>
         ),
@@ -80,9 +79,8 @@ export const FAQ: Record<Lang, { title: string; items: { q: string; a: ReactNode
         q: "En combien de temps arrive le premier profil ?",
         a: (
           <>
-            Cela dépend du poste. <a href="#hire">Le recrutement chez Auditoo</a>, plus haut sur cette page, montre
-            une recherche jour par jour, et{" "}
-            <Link to={href("fr", "/blog/delai-recrutement-developpeur")}>notre guide des délais</Link> donne les
+            Cela dépend du poste.{" "}
+            <Link to={href("fr", "/blog/delai-recrutement-developpeur")}>Notre guide des délais</Link> donne les
             durées habituelles.
           </>
         ),

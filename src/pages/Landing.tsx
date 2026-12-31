@@ -18,18 +18,15 @@ import { FEES } from "../fees";
 // The page's words, in its two languages. Under each key the notes say what
 // the piece is for; the French says the same thing, not more.
 type Words = {
+  label: string;
   title: ReactNode;
   sub: string;
   cta: string;
   talk: string;
   bridge: string;
   why: { lead: string; text: string; href?: string; more?: string }[];
-  quote: string;
-  quoteRole: string;
   how: string;
   steps: { title: string; text: string }[];
-  hireTitle: string;
-  hire: { day: string; text: string }[];
   teamAlt: string;
   team: string;
   // the sales sections (Jacques's SEO audit, 2026-12-09): who we work for,
@@ -45,6 +42,7 @@ type Words = {
 
 const T: Record<Lang, Words> = {
   en: {
+    label: "The AI lab for tech hiring",
     title: (
       <>
         A company is the people who build it. We find <em>yours</em>.
@@ -63,10 +61,6 @@ const T: Record<Lang, Words> = {
       { lead: "We've done the job.", text: "Shipped products, reviewed pull requests, run technical interviews." },
       { lead: "You pay when you hire.", text: "20% of the annual salary, with a guarantee during the trial period.", href: "/pricing", more: "how the fee works" },
     ],
-    // DRAFT: the sentence is our suggestion, to be validated or rewritten by
-    // Gauthier Favier (CEO, Auditoo) before it ships
-    quote: "They didn't send us a pile of CVs. They sent us one engineer, and we hired him.",
-    quoteRole: "CEO, Auditoo",
     how: "How it works",
     // The four steps of a search, the four stations of the picture: an
     // explicit title, one line on what it means for the hire. Azerit does the
@@ -77,15 +71,6 @@ const T: Record<Lang, Words> = {
       { title: "Read their code", text: "Commits, pull requests and reviews." },
       { title: "Match them to the role", text: "Their work against what you're hiring for, skill by skill." },
       { title: "Reach out about their work", text: "The kind of message engineers answer." },
-    ],
-    hireTitle: "A hire at Auditoo",
-    // One real hire, told in three dates: the proof between the people we find
-    // and the two of us. DRAFT: the role and the days are invented, filled in to
-    // see the section, until Jacques gives Auditoo's real ones.
-    hire: [
-      { day: "Day 0", text: "Gauthier briefs us on the role: a senior full-stack engineer." },
-      { day: "Day 6", text: "First call with the engineer we found on GitHub." },
-      { day: "Day 21", text: "The offer is signed." },
     ],
     teamAlt: "The two founders as voxel figures, reviewing code on a laptop",
     team: "Who we are",
@@ -111,6 +96,9 @@ const T: Record<Lang, Words> = {
     feesAlt: "Voxel figures: a recruiter and a founder shake hands beside an engineer at a laptop",
   },
   fr: {
+    // how we present ourselves (Jacques, 2026-12-31), small: the title keeps
+    // the words a buyer searches for
+    label: "Le labo d'IA du recrutement tech",
     // not the English title in French: the words a French buyer searches for
     // (Jacques's SEO audit, 2026-12-09)
     title: (
@@ -127,25 +115,12 @@ const T: Record<Lang, Words> = {
       { lead: "Ce métier, nous l'avons fait.", text: "Produits livrés, pull requests relues, entretiens techniques menés." },
       { lead: "Vous payez quand vous recrutez.", text: "20 % du salaire annuel, avec une garantie pendant la période d'essai.", href: "/pricing", more: "comment fonctionnent nos honoraires" },
     ],
-    // HELD: no words under Gauthier Favier's name in French until he has
-    // validated them (the English sentence is a draft of ours, see T.en.quote).
-    // An empty quote leaves the whole section out. The draft, for the day he
-    // says yes: "Ils ne nous ont pas envoyé une pile de CV. Ils nous ont
-    // envoyé un seul ingénieur, et nous l'avons recruté."
-    quote: "",
-    quoteRole: "CEO, Auditoo",
     how: "Notre méthode",
     steps: [
       { title: "Les trouver sur GitHub", text: "Les développeurs qui construisent déjà ce pour quoi vous recrutez." },
       { title: "Lire leur code", text: "Commits, pull requests et relectures de code." },
       { title: "Les comparer au poste", text: "Leur travail face à ce que vous cherchez, compétence par compétence." },
       { title: "Leur parler de leur travail", text: "Le genre de message auquel un ingénieur répond." },
-    ],
-    hireTitle: "Un recrutement chez Auditoo",
-    hire: [
-      { day: "Jour 0", text: "Gauthier nous présente le poste\u00a0: un ingénieur full-stack senior." },
-      { day: "Jour 6", text: "Premier appel avec l'ingénieur que nous avons trouvé sur GitHub." },
-      { day: "Jour 21", text: "L'offre est signée." },
     ],
     teamAlt: "Les deux fondateurs en personnages voxels, en train de relire du code sur un ordinateur portable",
     team: "Qui nous sommes",
@@ -175,14 +150,13 @@ const T: Record<Lang, Words> = {
 // Local brand assets. Aurel source: https://www.agilitesolutions.com/projects/a-multi-purpose-space-for-aurel-bgc/
 // Iterate and Auditoo marks come from https://iterate.inc/ and https://www.auditoo.eco/.
 // Doctrine and GoCanopy marks come from https://www.doctrine.fr/ and https://www.gocanopy.tech/.
-// Auditoo's tile points down to its hire, like Clay's case-study tiles.
 // Doctrine is the row's big tile, GoCanopy a small one (Jacques, 2026-12-10);
 // Doctrine arrives at the right edge, to cross the whole row (2026-12-14).
 const CLIENTS = [
   { name: "Doctrine", logo: "/clients/doctrine.svg", id: "doctrine", width: 206, height: 44, wordmark: true },
   { name: "Aurel BGC", logo: "/clients/aurel-bgc.png", id: "aurel", width: 140, height: 50, wordmark: true },
   { name: "Iterate.inc", logo: "/clients/iterate.png", id: "iterate", width: 48, height: 21, wordmark: false },
-  { name: "Auditoo", logo: "/clients/auditoo.svg", id: "auditoo", width: 103, height: 23, wordmark: true, href: "#hire" },
+  { name: "Auditoo", logo: "/clients/auditoo.svg", id: "auditoo", width: 103, height: 23, wordmark: true },
   { name: "GoCanopy", logo: "/clients/gocanopy.svg", id: "gocanopy", width: 110, height: 20, wordmark: true },
 ];
 
@@ -211,6 +185,7 @@ export function Landing() {
             <div className="hero-stage-shade" aria-hidden />
           </>
         }
+        label={t.label}
         title={t.title}
       >
         <p className="sub">{t.sub}</p>
@@ -247,12 +222,7 @@ export function Landing() {
                     );
                     const className = `bento-tile bento-logo client-${client.id}`;
                     const key = `${copy}-${client.id}`;
-                    return client.href ? (
-                      <a key={key} href={client.href} className={className} aria-hidden={copy > 0 || undefined} tabIndex={copy > 0 ? -1 : undefined}>
-                        {mark}
-                        <span className="bento-arrow" aria-hidden>↗</span>
-                      </a>
-                    ) : (
+                    return (
                       <div key={key} className={className} aria-hidden={copy > 0 || undefined}>
                         {mark}
                       </div>
@@ -278,28 +248,6 @@ export function Landing() {
           </div>
         </div>
       </section>
-
-      {/* a client's own words, alone on the white: the air between the
-          bridge panel and How it works (inside the panel it was cramped,
-          2026-11-04). DRAFT, see T.quote */}
-      {t.quote && (
-      <section className="quote">
-        <figure className="container quote-inner">
-          <img src="/clients/auditoo.svg" alt="Auditoo" width={103} height={23} />
-          <blockquote>
-            <p>{t.quote}</p>
-          </blockquote>
-          <figcaption>
-            {/* DRAFT: initials until the CEO's portrait comes in */}
-            <span className="quote-face" aria-hidden>GF</span>
-            <span className="quote-who">
-              <b>Gauthier Favier</b>
-              <span>{t.quoteRole}</span>
-            </span>
-          </figcaption>
-        </figure>
-      </section>
-      )}
 
       {/* the rule grid starts here: from the first panel down the rails run
           unbroken to the footer. The only seam of the home: below it the
@@ -344,8 +292,7 @@ export function Landing() {
         </div>
       </section>
 
-      {/* how it works: a hire, from the code up. No lede: the Auditoo
-          timeline below tells the days (2026-11-04) */}
+      {/* how it works: a hire, from the code up */}
       <section className="band band-head how-head">
         <div className="container how-title">
           <h2>{t.how}</h2>
@@ -357,22 +304,6 @@ export function Landing() {
               github towers, read in the ring, set in the wall's one gap, on
               to the post office (HowLoop) */}
           <HowLoop steps={t.steps} />
-        </div>
-      </section>
-
-      {/* one hire, start to finish: words and dates only, the break
-          between the two sections of figures */}
-      <section className="band" id="hire">
-        <div className="container hire">
-          <h2>{t.hireTitle}</h2>
-          <ol className="hire-days">
-            {t.hire.map((step, i) => (
-              <li key={i}>
-                <b>{step.day}</b>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
         </div>
       </section>
 
