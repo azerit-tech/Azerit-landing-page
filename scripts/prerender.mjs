@@ -7,10 +7,13 @@
 // anything beyond "/". 404.html (copied from index.html in CI) keeps
 // handling genuinely unknown paths.
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync, rmSync, mkdirSync } from "node:fs";
 import {
   render,
   POSTS,
+  PICTURE,
+  artOf,
+  pictureOf,
   ROLES,
   SECTIONS,
   SECTION_LINKS,
@@ -69,6 +72,12 @@ const posts = POSTS.map((post) => ({
   post,
   modified: latest(post.date, lastCommit(`src/blog/posts/${post.slug}.ts`)),
 }));
+
+for (const { slug } of POSTS) {
+  if (!artOf(slug) || !existsSync(`public${pictureOf(slug)}`)) {
+    throw new Error(`No illustration for the post ${slug}: see src/blog/art.ts`);
+  }
+}
 
 const ROUTES = [
   { path: "/", out: "index.html", lang: "en", alternates: twins("/"), lastmod: lastCommit(...SOURCES["/"]) },
@@ -309,7 +318,7 @@ function pageGraph({ url, path, lang, title, desc, post, blog, role, list, offer
           ? { "@id": personId(author.name), "@type": "Person", name: author.name, url: `${SITE_URL}/about` }
           : { "@type": "Person", name: post.author },
         publisher: { "@id": ORG_ID },
-        image: post.image ? `${SITE_URL}${post.image.src}` : `${SITE_URL}/og.png?v=5`,
+        image: `${SITE_URL}${pictureOf(post.slug)}`,
         mainEntityOfPage: url,
         isPartOf: { "@id": `${blogUrl}#blog` },
         articleSection: post.category,
@@ -395,16 +404,14 @@ for (const route of ROUTES) {
       .replace(/<meta\s+property="og:description"\s+content="[^"]*"/, () => `<meta property="og:description" content="${desc}"`)
       .replace(/<meta\s+name="twitter:description"\s+content="[^"]*"/, () => `<meta name="twitter:description" content="${desc}"`);
   }
-  if (post?.image) {
+  if (post) {
     // share previews show the article's own picture instead of the site card
-    const img = `${SITE_URL}${post.image.src}`;
+    const img = `${SITE_URL}${pictureOf(post.slug)}`;
     html = html
       .replace(/<meta property="og:image" content="[^"]*"/, () => `<meta property="og:image" content="${img}"`)
-      .replace(/<meta property="og:image:width" content="[^"]*"/, () => `<meta property="og:image:width" content="${post.image.width}"`)
-      .replace(/<meta property="og:image:height" content="[^"]*"/, () => `<meta property="og:image:height" content="${post.image.height}"`)
+      .replace(/<meta property="og:image:width" content="[^"]*"/, () => `<meta property="og:image:width" content="${PICTURE.width}"`)
+      .replace(/<meta property="og:image:height" content="[^"]*"/, () => `<meta property="og:image:height" content="${PICTURE.height}"`)
       .replace(/<meta name="twitter:image" content="[^"]*"/, () => `<meta name="twitter:image" content="${img}"`);
-  }
-  if (post) {
     html = html.replace('<meta property="og:type" content="website"', '<meta property="og:type" content="article"');
   }
 

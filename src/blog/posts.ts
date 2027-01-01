@@ -59,16 +59,6 @@ export type Post = {
   date: string; // YYYY-MM-DD
   author: string;
   category: CategoryId;
-  // a picture from the original source, shown with its credit at the top of
-  // the article; posts without one have no figure
-  image?: {
-    src: string; // under public/blog/img/
-    width: number;
-    height: number;
-    alt: { en: string; fr: string };
-    credit: string;
-    href: string; // the source page the picture comes from
-  };
   // the key figure and what it counts. No longer displayed (the drawn cover
   // tile is gone); kept so the post files stay as they are
   cover: {

@@ -8,7 +8,7 @@ import { slugIn } from "../blog/slugs";
 import { useLang } from "../lang";
 import { Story } from "../blog/Story";
 import { Prose, readingMinutes, typo } from "../blog/Prose";
-import { PostVisual } from "../blog/PostVisual";
+import { PICTURE, pictureOf } from "../blog/art";
 import { Toc } from "../blog/Toc";
 import { NotFound } from "./NotFound";
 import { NOT_FOUND_TITLE, postTitle, usePageTitle } from "../meta";
@@ -64,7 +64,8 @@ export function BlogPost() {
           <div className="story-wrap">
             <Toc source={v.body} lang={lang} />
             <div className="story-col">
-              <PostVisual post={post} lang={lang} />
+              {/* decorative: the title above says what the post is */}
+              <img className="story-picture" src={pictureOf(post.slug)} alt="" {...PICTURE} fetchPriority="high" />
               <div className="story-body">
                 <Prose source={v.body} lang={lang} />
                 {post.sources.length > 0 && (

@@ -2854,15 +2854,6 @@ a.pp-tag.active {
   line-height: 1.55;
   color: var(--text-dim);
 }
-/* a post without a picture: a tile of words alone, the title a size up,
-   centred in the height its neighbours' pictures give the row */
-.post-tile:not(:has(img)) {
-  justify-content: center;
-}
-.post-tile:not(:has(img)) .post-tile-title {
-  font-size: 25px;
-  line-height: 1.18;
-}
 @media (max-width: 1000px) {
   .post-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2958,8 +2949,8 @@ a.pp-tag.active {
 /* ---- the article page ---- */
 /* on the narrow stage (.hero-narrow): the way back and the rubrique as a
    tag, the serif title, the standfirst, the byline. Then on white, in the
-   same 720px column: the source's picture with its credit when there is
-   one, the body in serif, the sources as a footnote */
+   same 720px column: the post's picture, the body in serif, the sources as
+   a footnote */
 .hero-narrow-col,
 .story-col {
   max-width: 768px;
@@ -3073,27 +3064,12 @@ a.pp-tag.active {
     color: var(--green);
   }
 }
-.story-figure {
-  margin-bottom: 34px;
-}
-.story-figure img {
+.story-picture {
   display: block;
   width: 100%;
   height: auto;
-  background: var(--bg-soft);
-}
-.story-figure figcaption {
-  margin-top: 8px;
-  font-size: 12.5px;
-  line-height: 1.5;
-  color: var(--text-dim);
-}
-.story-figure figcaption a {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-.story-figure figcaption a:hover {
-  color: var(--green);
+  margin-bottom: 34px;
+  border-radius: 20px;
 }
 .story-body {
   font-family: var(--font-serif);

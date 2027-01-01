@@ -5,6 +5,7 @@ import { StaticRouter } from "react-router";
 import { App } from "./App";
 import { Prose } from "./blog/Prose";
 import { POSTS } from "./blog/posts";
+import { PICTURE, artOf, pictureOf } from "./blog/art";
 import { EN_SLUGS } from "./blog/slugs";
 import { COMPANY_LINKEDIN, FOUNDERS } from "./links";
 import { BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle } from "./meta";
@@ -18,7 +19,7 @@ import { OFFERS, OFFERS_META, offerDesc, offerFacts, offerTitle } from "./offers
 // prerender.mjs reads the post list to emit one file per article, the pages'
 // titles and descriptions to write into each file's <head>, and where a
 // page's French twin lives
-export { POSTS, ROLES, SECTIONS, SECTION_LINKS, OFFERS, OFFERS_META, offerDesc, offerFacts, offerTitle, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
+export { POSTS, PICTURE, artOf, pictureOf, ROLES, SECTIONS, SECTION_LINKS, OFFERS, OFFERS_META, offerDesc, offerFacts, offerTitle, EN_SLUGS, COMPANY_LINKEDIN, FOUNDERS, BLOG_META, HOME_FR, HOME_TITLE, PAGES, PAGES_FR, SITE_URL, postTitle, href };
 
 // the words of a piece of copy, without its markup
 function text(node: React.ReactNode): string {
