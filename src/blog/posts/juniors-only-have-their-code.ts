@@ -15,7 +15,7 @@ const post: Post = {
     height: 675,
     alt: { en: "Chart: the decline of entry-level technical hiring at Anthropic", fr: "Graphique : le déclin des embauches techniques juniors chez Anthropic" },
     credit: "© Anthropic, How employment is changing at Anthropic",
-    href: "https://mindandmachineweekly.substack.com/p/the-six-to-one-workplace-what-anthropics",
+    href: "https://www.anthropic.com/research/employment-at-anthropic",
   },
   sources: [
     {

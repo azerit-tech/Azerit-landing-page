@@ -13,11 +13,10 @@ const app = (
   </React.StrictMode>
 );
 
-// index.html ships with the landing page prerendered into #root — hydrate it,
-// and its French twin, fr/index.html, the same way.
-// 404.html is a copy of index.html, so an unknown path also arrives with that
-// markup; there it doesn't match the route, so discard it and render fresh.
-if (root.hasChildNodes() && ["/", "/fr/"].includes(window.location.pathname)) {
+// Every page ships prerendered into #root, with its address on it
+// (scripts/prerender.mjs): hydrate it there. 404.html is a copy of index.html,
+// so an unknown path arrives with the home's markup: discard it, render fresh.
+if (root.dataset.path === window.location.pathname) {
   ReactDOM.hydrateRoot(root, app);
 } else {
   root.innerHTML = "";

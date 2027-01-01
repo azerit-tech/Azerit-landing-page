@@ -6,7 +6,7 @@ import { Prose, typo } from "../blog/Prose";
 import { NotFound } from "./NotFound";
 import { NOT_FOUND_TITLE, usePageTitle } from "../meta";
 import { href, useLang } from "../lang";
-import { OFFERS, offerName, offerTitle } from "../offers";
+import { OFFERS, offerFacts, offerName, offerTitle } from "../offers";
 
 // One job (src/offers.ts), in French only: the home's stage with what the job
 // is and the way to apply, its facts on one sheet, its text in the blog's
@@ -20,12 +20,6 @@ export function Offer() {
 
   if (!offer) return <NotFound />;
 
-  const facts = [
-    ["Entreprise", offer.employer],
-    ["Lieu", offer.place],
-    ["Contrat", "CDI"],
-    ...(offer.remote ? [["Télétravail", offer.remote]] : []),
-  ];
   const apply = (words: string, className?: string) => (
     <Email user="lumine" domain="azerit.tech" subject={`Candidature · ${offer.title}, ${offer.place}`} className={className}>
       {words}
@@ -41,7 +35,7 @@ export function Offer() {
         </Hero>
         <div className="story-col story-end">
           <dl className="offer-facts">
-            {facts.map(([name, value]) => (
+            {offerFacts(offer).map(([name, value]) => (
               <div key={name}>
                 <dt>{name}</dt>
                 <dd>{typo(value)}</dd>

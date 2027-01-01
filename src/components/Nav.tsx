@@ -195,7 +195,8 @@ export function Footer({ lang = "en" }: { lang?: Lang }) {
   return (
     <footer className="footer band">
       <div className="container">
-        <span className="footer-id">
+        {/* the year may have turned since the build */}
+        <span className="footer-id" suppressHydrationWarning>
           <LogoMark size={13} /> azerit © {new Date().getFullYear()}
           <span className="footer-proof">· {t.proof}</span>
         </span>

@@ -15,9 +15,10 @@ const post: Post = {
     height: 750,
     alt: { en: "Chart: reading what Claude produces becomes a full-time job", fr: "Graphique : lire ce que produit Claude devient un temps plein" },
     credit: "© Anthropic, How employment is changing at Anthropic",
-    href: "https://mindandmachineweekly.substack.com/p/the-six-to-one-workplace-what-anthropics",
+    href: "https://www.anthropic.com/research/employment-at-anthropic",
   },
   sources: [
+    { url: "https://www.anthropic.com/research/employment-at-anthropic", en: "Anthropic, How employment is changing at Anthropic", fr: "Anthropic, « How employment is changing at Anthropic »" },
     {
       url: "https://mindandmachineweekly.substack.com/p/the-six-to-one-workplace-what-anthropics",
       en: "Anthropic's two internal reports, summarized (with their limits) by Mind & Machine Weekly",
@@ -31,7 +32,7 @@ const post: Post = {
     body: `
 At Anthropic, agent sessions spend 80% of their time waiting for a human. The bottleneck is no longer writing the code. It's reviewing it.
 
-The report Anthropic published on its own teams is pretty clear. Agents there log six times more working hours than employees. "Meta-work" (writing instructions, having one agent check another, monitoring all of it) went from 10% to 22% of sessions. And reading everything their agents produce would take more than half the week.
+The report Anthropic published on its own teams is pretty clear. Agents there log six times more working hours than employees. "Meta-work" (writing instructions, having one agent check another, monitoring all of it) went from 10% to 22% of sessions. And even outside engineering, reading everything their agents produce would take more than half the week.
 
 In their interview rubrics, judgment and autonomy weigh more. Narrow expertise, less.
 
@@ -53,7 +54,7 @@ If your technical interview doesn't include a single code review, you're assessi
     body: `
 Chez Anthropic, les sessions d'agents passent 80 % de leur temps à attendre un humain. Le goulot n'est plus d'écrire le code. C'est de le relire.
 
-Le rapport publié par Anthropic sur ses propres équipes est assez net. Les agents y cumulent six fois plus d'heures de travail que les salariés. Le « méta-travail » (écrire des instructions, faire vérifier un agent par un autre, surveiller tout ça) est passé de 10 % à 22 % des sessions. Et lire tout ce que produisent leurs agents prendrait plus de la moitié de la semaine.
+Le rapport publié par Anthropic sur ses propres équipes est assez net. Les agents y cumulent six fois plus d'heures de travail que les salariés. Le « méta-travail » (écrire des instructions, faire vérifier un agent par un autre, surveiller tout ça) est passé de 10 % à 22 % des sessions. Et même dans les équipes non techniques, lire tout ce que produisent leurs agents prendrait plus de la moitié de la semaine.
 
 Dans leurs grilles d'entretien, le jugement et l'autonomie pèsent plus. L'expertise étroite, moins.
 

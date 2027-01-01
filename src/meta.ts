@@ -29,7 +29,7 @@ export const PAGES = {
   },
   "/engineers": {
     title: "Got a Message from Azerit? · For Engineers",
-    desc: "Why Azerit wrote to you about your code, what we looked at on GitHub, what happens if you answer, and how to never hear from us again.",
+    desc: "Why Azerit wrote to you about your work, what we looked at on GitHub and LinkedIn, what happens if you answer, and how to never hear from us again.",
   },
   "/about": {
     title: "About · Azerit",
@@ -59,7 +59,7 @@ export const PAGES_FR = {
   },
   "/engineers": {
     title: "Vous avez reçu un message d'Azerit ? · Pour les ingénieurs",
-    desc: "Pourquoi Azerit vous a écrit à propos de votre code, ce que nous avons regardé sur GitHub, la suite si vous répondez, et comment ne plus recevoir de message.",
+    desc: "Pourquoi Azerit vous a écrit à propos de votre travail, ce que nous avons regardé sur GitHub et LinkedIn, la suite si vous répondez, et comment ne plus recevoir de message.",
   },
   "/about": {
     title: "À propos · Azerit",

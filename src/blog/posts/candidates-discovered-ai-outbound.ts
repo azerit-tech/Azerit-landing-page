@@ -44,7 +44,7 @@ Same mistake on both sides: confusing personalization with specificity. Picking 
 
 What still gets a reply, according to Nikunj: a message sent to the 3 to 5 people actually hiring for the role, the week it opens, with a single concrete proof. A repo, a product, a number.
 
-We see the same thing on our side. A generic InMail tops out at a 1 to 3% response rate. An email that cites a real project of the developer's goes above 30%. That's why the messages Azerit drafts always start from a specific project of the candidate, never from their profile.
+We see the same thing on our side. Across six of our engineering campaigns, 21% of people replied when the first message opened on their code, 11% when it opened on their career history. That's why we start from a specific project whenever there is one to cite. The numbers are detailed in [our guide to sourcing on GitHub](/blog/how-to-source-engineers-on-github).
 
 Volume has become free. Relevance hasn't.
 
@@ -66,7 +66,7 @@ Même erreur des deux côtés : on confond personnalisation et spécificité. Re
 
 Ce qui obtient encore une réponse, selon Nikunj : un message envoyé aux 3 à 5 personnes qui recrutent vraiment pour ce poste, la semaine où il s'ouvre, avec une seule preuve concrète. Un repo, un produit, un chiffre.
 
-On voit la même chose de notre côté. Un InMail générique plafonne à 1 à 3 % de réponse. Un email qui cite un vrai projet du dev dépasse les 30 %. C'est pour ça que les messages rédigés par Azerit partent toujours d'un projet précis du candidat, jamais de son profil.
+On voit la même chose de notre côté. Sur six de nos campagnes pour des postes d'ingénieurs, 21 % des personnes ont répondu quand le premier message ouvrait sur leur code, 11 % quand il ouvrait sur leur parcours. C'est pour ça qu'on part d'un projet précis dès qu'il y en a un à citer. Le détail des chiffres est dans [notre guide du sourcing sur GitHub](/blog/how-to-source-engineers-on-github).
 
 Le volume est devenu gratuit. La pertinence, non.
 

@@ -40,9 +40,9 @@ That's the choice an AWS team made to rebuild a critical part of Bedrock's infer
 
 The conventional estimate said 30 engineers, 12 to 18 months. Six experienced engineers did it in 76 days with coding agents, and AWS talks about individual productivity multiplied by 20, achieved by changing how they work, not just the tools.
 
-What interests me isn't the productivity figure. It's what disappears along with the 24 roles.
+What interests me isn't the productivity figure. It's what a team that small changes.
 
-Thirty people means several teams, managers, meetings, coordination. Six people is a group assembled around a problem, who solve it and move on to the next. Amazon has been working on this since 2024: Andy Jassy asked to raise the ratio of individual contributors per manager by at least 15%.
+Thirty people means several teams, managers, meetings, coordination. Six people is a group assembled around a problem. AWS says this isn't about replacing engineers, and the team has since grown to eleven. Amazon has been working on this since 2024: Andy Jassy asked to raise the ratio of individual contributors per manager by at least 15%.
 
 For hiring, it changes the equation.
 
@@ -62,9 +62,9 @@ C'est le choix qu'a fait une équipe d'AWS pour reconstruire une partie critique
 
 L'estimation classique disait 30 ingénieurs, 12 à 18 mois. Six ingénieurs expérimentés l'ont fait en 76 jours avec des agents de code, et AWS parle d'une productivité individuelle multipliée par 20, obtenue en changeant la façon de travailler, pas seulement les outils.
 
-Ce qui m'intéresse n'est pas le chiffre de productivité. C'est ce qui disparaît avec les 24 postes.
+Ce qui m'intéresse n'est pas le chiffre de productivité. C'est ce que change une équipe aussi petite.
 
-Trente personnes, c'est plusieurs équipes, des managers, des réunions, de la coordination. Six personnes, c'est un groupe assemblé autour d'un problème, qui le règle et passe au suivant. Amazon y travaille depuis 2024 : Andy Jassy a demandé d'augmenter d'au moins 15 % le ratio de contributeurs individuels par manager.
+Trente personnes, c'est plusieurs équipes, des managers, des réunions, de la coordination. Six personnes, c'est un groupe assemblé autour d'un problème. AWS précise qu'il ne s'agit pas de remplacer des ingénieurs, et l'équipe est passée depuis à onze. Amazon y travaille depuis 2024 : Andy Jassy a demandé d'augmenter d'au moins 15 % le ratio de contributeurs individuels par manager.
 
 Côté recrutement, ça change l'équation.
 

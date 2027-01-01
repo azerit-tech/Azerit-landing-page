@@ -36,7 +36,7 @@ export function Legal() {
           </p>
 
           <h2>Privacy policy</h2>
-          <p>Last updated: December 26, 2026.</p>
+          <p>Last updated: January 1, 2027.</p>
           <p>
             Two kinds of people give us, or get from us, personal data: the companies that hire
             through Azerit, and the engineers we contact for them. Each has its own section below.
@@ -91,9 +91,10 @@ export function Legal() {
           <h3>What we hold and where it comes from</h3>
           <p>
             Your public GitHub profile (name, handle, bio, location, links), the public repositories
-            you contributed to, your public commits, pull requests and code reviews on them, and a
-            professional email address taken from your public profile or commits, or supplied by a
-            professional-contact data provider. We also keep our own reading of that work: which
+            you contributed to, your public commits, pull requests and code reviews on them, your
+            public LinkedIn profile (the jobs you have held, your skills), and a professional email
+            address taken from your public profile or commits, or supplied by a professional-contact
+            data provider. We also keep our own reading of that work: which
             projects match the role and why. We never access private repositories or any
             non-public account.
           </p>
@@ -101,15 +102,15 @@ export function Legal() {
           <h3>Why we hold it</h3>
           <p>
             To find, for one open role at a client company, the engineers whose public work shows
-            they have built something close to it, and to write to them once about that work. Legal
+            they have built something close to it, and to write to them about it. Legal
             basis: our legitimate interest, and our client's, in recruiting for the role, balanced
-            against yours by using only public, professional data, by writing once, and by stopping
-            as soon as you say so.
+            against yours by using only public, professional data, by writing only a few times, and by
+            stopping as soon as you say so.
           </p>
 
           <h3>Who sees it</h3>
           <p>
-            The two founders of Azerit. The hiring company sees your profile only after you have
+            The Azerit team. The hiring company sees your profile only after you have
             told us you are interested in the role. Our tools run on hosted services (email
             delivery, data storage, AI models that help us search and read code), each bound by
             contract to process the data only for us. Some of these providers are in the United
@@ -126,7 +127,7 @@ export function Legal() {
           <h3>How long we keep it</h3>
           <p>
             While the role is open, and for 12 months at most after we last contacted you, so that
-            we don't write to you twice about the same role. If you tell us you're not interested,
+            we don't come back to you about the same role. If you tell us you're not interested,
             or ask us to, we delete your profile within 30 days and keep only your email address on
             a do-not-contact list.
           </p>

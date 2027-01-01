@@ -39,7 +39,7 @@ const post: Post = {
   en: {
     title: "Tech salaries in Paris in 2027: the pay table by role",
     description:
-      "Developer, DevOps, data, AI, security: the salaries employers show in the Paris region, from 449 job postings, by role and level, gross and net.",
+      "Developer, DevOps, data, AI: the salaries employers show in the Paris region, from 449 job postings, by role and level, gross and net.",
     body: `
 In the Paris region, a tech job posting usually shows €50k to €60k gross a year when it states no level, €63k to €80k for a senior and €70k to €88k for a lead. These figures come from 449 postings by 225 employers, seen online between October and December 2026: the salaries that 2027 starts with.
 
@@ -142,7 +142,7 @@ The next steps are in [how to hire a developer](/blog/comment-recruter-un-develo
   fr: {
     title: "Salaire informatique à Paris en 2027 : la grille par métier",
     description:
-      "Développeur, DevOps, data, IA, cybersécurité : les salaires affichés en Île-de-France dans 449 offres d'employeurs, par métier et par niveau, en brut et en net.",
+      "Développeur, DevOps, data, IA : les salaires affichés en Île-de-France dans 449 offres d'employeurs, par métier et par niveau, en brut et en net.",
     body: `
 À Paris et en Île-de-France, une offre d'emploi tech affiche en général 50 à 60 k€ brut par an quand elle ne précise pas de niveau, 63 à 80 k€ pour un senior et 70 à 88 k€ pour un lead. Ces chiffres viennent de 449 offres de 225 employeurs, vues en ligne entre octobre et décembre 2026 : les salaires avec lesquels commence 2027.
 

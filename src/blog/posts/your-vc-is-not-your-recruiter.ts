@@ -37,9 +37,9 @@ Brian Fink, twenty years of recruiting at Twitter, AWS and Apple, did the math: 
 
 It's not an isolated case. Sequoia had already cut its portfolio talent team by about a third in 2023.
 
-What I take from it, as a founder: your fund is not your recruiting function. It never really was.
+Fink's conclusion: the best founders built their own talent engine early, and kept their investors for a few intros. I agree, and our own numbers show why.
 
-The founders who hire well had understood that. They built their own machine early, and kept their investors for the two or three intros that really change the game.
+On our six searches this autumn, we had to contact 46 people to present one. At 30 companies per person, with one job each, that makes 1,380 people to contact to present a single candidate to each company. One person can't keep that up. A fund can open a door. It can't run the search.
 `,
   },
   fr: {
@@ -55,9 +55,9 @@ Brian Fink, vingt ans de recrutement chez Twitter, AWS et Apple, a fait le calcu
 
 Ce n'est pas un cas isolé. Sequoia avait déjà réduit d'environ un tiers son équipe talent portefeuille en 2023.
 
-Ce que j'en retiens, côté fondateur : votre fonds n'est pas votre fonction recrutement. Il ne l'a jamais vraiment été.
+Fink en conclut que les meilleurs fondateurs ont monté tôt leur propre recrutement, et gardé leurs investisseurs pour quelques intros. Je suis d'accord, et nos chiffres montrent pourquoi.
 
-Les fondateurs qui recrutent bien l'avaient compris. Ils ont monté leur propre machine tôt, et gardé leurs investisseurs pour les deux ou trois intros qui changent vraiment la donne.
+Sur nos six recherches de l'automne, il a fallu contacter 46 personnes pour en présenter une. À 30 boîtes par personne, avec un poste chacune, cela fait 1 380 personnes à contacter pour présenter un seul candidat à chaque boîte. Une personne seule ne tient pas ce rythme. Un fonds peut ouvrir une porte. Il ne peut pas mener la recherche.
 `,
   },
 };

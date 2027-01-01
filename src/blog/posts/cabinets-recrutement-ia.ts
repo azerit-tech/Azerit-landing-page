@@ -1,9 +1,10 @@
 import type { Post } from "../posts";
 
 // Eight firms, us included, ranked on what their own sites say their AI does
-// (read on Dec 23, 2026): one point per step of a search handed to it. Ties:
-// tech specialists first, then those who show a fee. We are second by that rule
-// (Jacques, 2026-12-23), and the page says we wrote it. The funnel is from
+// (read on Dec 23, 2026; OpenSourcing, Leonar and Hunteed again on Jan 1,
+// 2027): one point per step of a search handed to it, following up included.
+// Ties: tech specialists first, then those who show a fee. We are third by that
+// rule (Jacques, 2027-01-01), and the page says we wrote it. The funnel is from
 // recruter-un-developpeur-senior.
 const post: Post = {
   slug: "cabinets-recrutement-ia",
@@ -53,24 +54,24 @@ const post: Post = {
     description:
       "Eight French recruitment firms ranked on what they really hand to AI, us included, and Azerit's approach: an AI that starts from developers' code.",
     body: `
-Many recruitment firms say they use AI. Few say what for. We read their sites on December 23, 2026 and ranked eight of them on one question: which steps of a search do they hand to AI?
+Many recruitment firms say they use AI. Few say what for. We read their sites on December 23, 2026 (three of them again on January 1, 2027) and ranked eight of them on one question: which steps of a search do they hand to AI?
 
-We are Azerit, one of the eight. We counted ourselves by the same rule as the others, and it puts us second.
+We are Azerit, one of the eight. We counted ourselves by the same rule as the others, and it puts us third.
 
 ## The ranking
 
 | Firm | What the AI does | What stays human |
 |---|---|---|
 | 1. Factoriel | Studies the job, targets, sorts CVs, checks code, prepares interviews | First contact and the decision |
-| 2. Azerit | Searches, compares careers, reads code, drafts first messages | Approval before sending, calls, choice |
-| 3. OpenSourcing | Searches, sorts, writes first messages, prequalifies | Steering and the final choice |
-| 4. Licorne Society | Searches, scores profiles, drafts messages | Approval before anything is sent |
-| 5. Abbeal | Spots the people who fit | Contact, meeting, choice |
-| 6. Muzzo | Picks the headhunter for your job | The whole search |
-| 7. Hunteed | Checks that a candidate fits the job | The search and the interviews |
+| 2. OpenSourcing | Searches, sorts, writes first messages, follows up, prequalifies | Steering and the final choice |
+| 3. Azerit | Searches, compares careers, reads code, drafts first messages | Approval before sending, calls, choice |
+| 4. Licorne Society | Searches, scores profiles, drafts messages and follow-ups | Approval before anything is sent |
+| 5. Hunteed | Picks the firms for your job, checks that a candidate fits it | The search and the interviews |
+| 6. Abbeal | Spots the people who fit | Contact, meeting, choice |
+| 7. Muzzo | Picks the headhunter for your job | The whole search |
 | 8. Anakine | Not detailed: "in-house AI tools" | Finding, assessing and presenting |
 
-**How we counted.** One point for each step the site says it hands to AI. In a tie, firms that only recruit in tech come first, then those that show a fee. Muzzo and Hunteed are platforms: they hand your job to headhunters or firms. Factoriel has five points, the next two have four. This ranks what each firm explains, not how good it is: we have used none of the other seven.
+**How we counted.** One point for each step the site says it hands to AI. In a tie, firms that only recruit in tech come first, then those that show a fee. Muzzo and Hunteed are platforms: they hand your job to headhunters or firms. The first two have five points, the next two four, Hunteed two, Abbeal and Muzzo one. This ranks what each firm explains, not how good it is: we have used none of the other seven.
 
 ## What sets the others at the top apart
 
@@ -117,24 +118,24 @@ Do you work at one of these firms, and is a line wrong? Write to us at the addre
     description:
       "Huit cabinets de recrutement classés sur ce qu'ils confient vraiment à l'IA, le nôtre compris, et l'approche d'Azerit : une IA qui part du code.",
     body: `
-Beaucoup de cabinets de recrutement disent utiliser l'IA. Peu disent pour quoi faire. Nous avons lu leurs sites le 23 décembre 2026, et nous en avons classé huit sur une seule question : quelles étapes d'une recherche confient-ils à l'IA ?
+Beaucoup de cabinets de recrutement disent utiliser l'IA. Peu disent pour quoi faire. Nous avons lu leurs sites le 23 décembre 2026 (trois d'entre eux à nouveau le 1er janvier 2027), et nous en avons classé huit sur une seule question : quelles étapes d'une recherche confient-ils à l'IA ?
 
-Nous sommes Azerit, l'un des huit. Nous nous sommes comptés avec la même règle que les autres, et elle nous place deuxièmes.
+Nous sommes Azerit, l'un des huit. Nous nous sommes comptés avec la même règle que les autres, et elle nous place troisièmes.
 
 ## Le classement
 
 | Cabinet | Ce que fait l'IA | Ce qui reste humain |
 |---|---|---|
 | 1. Factoriel | Étudie le poste, cible, trie les CV, contrôle le code, prépare les entretiens | Le premier contact et la décision |
-| 2. Azerit | Cherche, compare les parcours, lit le code, rédige les premiers messages | L'accord avant l'envoi, les appels, le choix |
-| 3. OpenSourcing | Cherche, trie, écrit les premiers messages, préqualifie | Le pilotage et le choix final |
-| 4. Licorne Society | Cherche, note les profils, rédige les messages | L'accord avant chaque envoi |
-| 5. Abbeal | Repère les personnes qui correspondent | Le contact, la rencontre, le choix |
-| 6. Muzzo | Choisit le chasseur de tête pour votre poste | Toute la recherche |
-| 7. Hunteed | Vérifie qu'un candidat correspond au poste | La recherche et les entretiens |
+| 2. OpenSourcing | Cherche, trie, écrit les premiers messages, relance, préqualifie | Le pilotage et le choix final |
+| 3. Azerit | Cherche, compare les parcours, lit le code, rédige les premiers messages | L'accord avant l'envoi, les appels, le choix |
+| 4. Licorne Society | Cherche, note les profils, rédige les messages et les relances | L'accord avant chaque envoi |
+| 5. Hunteed | Choisit les cabinets pour votre poste, vérifie qu'un candidat y correspond | La recherche et les entretiens |
+| 6. Abbeal | Repère les personnes qui correspondent | Le contact, la rencontre, le choix |
+| 7. Muzzo | Choisit le chasseur de tête pour votre poste | Toute la recherche |
 | 8. Anakine | Non détaillé : des « outils IA propriétaires » | Trouver, évaluer et présenter |
 
-**Comment nous avons compté.** Un point par étape que le site dit confier à l'IA. À égalité, ceux qui ne recrutent que dans la tech passent devant, puis ceux qui affichent un prix. Muzzo et Hunteed sont des plateformes : elles confient votre poste à des chasseurs ou à des cabinets. Factoriel a cinq points, les deux suivants quatre. Ce classement note ce que chacun explique, pas sa qualité : nous n'avons fait appel à aucun des sept autres.
+**Comment nous avons compté.** Un point par étape que le site dit confier à l'IA. À égalité, ceux qui ne recrutent que dans la tech passent devant, puis ceux qui affichent un prix. Muzzo et Hunteed sont des plateformes : elles confient votre poste à des chasseurs ou à des cabinets. Les deux premiers ont cinq points, les deux suivants quatre, Hunteed deux, Abbeal et Muzzo un. Ce classement note ce que chacun explique, pas sa qualité : nous n'avons fait appel à aucun des sept autres.
 
 ## Ce qui distingue les autres en tête
 

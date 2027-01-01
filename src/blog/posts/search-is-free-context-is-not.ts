@@ -9,14 +9,6 @@ const post: Post = {
     figure: { en: "500", fr: "500" },
     caption: { en: "plausible engineers before your coffee cools", fr: "ingénieurs plausibles avant que le café refroidisse" },
   },
-  image: {
-    src: "/blog/img/search-is-free-context-is-not.jpg",
-    width: 1200,
-    height: 675,
-    alt: { en: "The Context Economy", fr: "The Context Economy" },
-    credit: "FWD Motion (Brian Fink)",
-    href: "https://fwdmotion.substack.com/p/the-context-economy",
-  },
   sources: [
     {
       url: "https://fwdmotion.substack.com/p/the-context-economy",
@@ -49,7 +41,7 @@ Two bottlenecks, two tools.
 `,
   },
   fr: {
-    title: "La recherche de candidats est gratuite, le contexte ne l'est pas, mais il n'est pas que humain",
+    title: "La recherche de candidats est gratuite, le contexte ne l'est pas, mais il n'est pas qu'humain",
     description:
       "Un agent sort 500 ingénieurs plausibles avant que votre café refroidisse. Le goulot n'a jamais été de trouver mais de savoir, et une partie de ce savoir est écrite dans le code public.",
     body: `

@@ -51,7 +51,7 @@ Un bon candidat vous en parlera avant que vous posiez la question.
 - **La reprise des données.** Clients en double, articles sans unité, stocks faux : l'ERP neuf reprend tout. Demandez qui a nettoyé, et combien d'essais à blanc ont eu lieu avant le vrai transfert.
 - **Le démarrage.** Un lundi, l'ancien outil s'arrête. Il faut une date loin de l'inventaire et de la clôture, des gens dans les ateliers le premier matin, et un plan pour revenir en arrière.
 - **La facturation électronique.** Depuis le 1er septembre 2026, toute entreprise doit pouvoir recevoir ses factures sous cette forme, et les plus grandes, ETI comprises, doivent en émettre. Les PME suivront le 1er septembre 2027, indique l'administration fiscale. Tout passe par une plateforme agréée par l'État : votre ERP doit y être relié.
-- **La fin du support.** SAP arrête la maintenance standard de son ancien ERP, SAP ERP 6.0, fin 2027, avec une prolongation payante jusqu'à fin 2030. Si vous y êtes encore, cherchez quelqu'un qui a déjà mené un passage à S/4HANA.
+- **La fin du support.** SAP ne maintient plus les versions les plus anciennes de SAP ERP 6.0 (EHP 0 à 5) depuis fin 2025. Pour les suivantes (EHP 6 à 8), la maintenance standard s'arrête fin 2027, avec une prolongation payante jusqu'à fin 2030. Si vous y êtes encore, cherchez quelqu'un qui a déjà mené un passage à S/4HANA.
 
 ## Nous lisons les projets, pas le code
 
@@ -169,7 +169,7 @@ A good candidate will bring these up before you ask.
 - **Data migration.** Duplicate customers, items with no unit, wrong stock levels: the new ERP takes it all over. Ask who cleaned the data, and how many dry runs took place before the real transfer.
 - **The go-live.** One Monday, the old tool stops. You need a date far from the stocktake and the closing of the accounts, people in the workshops on the first morning, and a plan for going back.
 - **Electronic invoicing.** Since 1 September 2026, every company in France must be able to receive its invoices in this form, and the largest ones, including mid-sized companies (ETI, the French tier above SMEs), must issue them. SMEs will follow on 1 September 2027, according to the French tax authority. Everything goes through a platform approved by the state: your ERP has to be connected to it.
-- **The end of support.** SAP ends standard maintenance of its former ERP, SAP ERP 6.0, at the end of 2027, with a paid extension until the end of 2030. If you are still on it, look for someone who has already led a move to S/4HANA.
+- **The end of support.** SAP stopped maintaining the oldest versions of SAP ERP 6.0 (EHP 0 to 5) at the end of 2025. For the later ones (EHP 6 to 8), standard maintenance ends at the end of 2027, with a paid extension until the end of 2030. If you are still on it, look for someone who has already led a move to S/4HANA.
 
 ## We read projects, not code
 

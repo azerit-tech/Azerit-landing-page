@@ -5,7 +5,8 @@ import type { Post } from "../posts";
 // criteria a reader can check. Factoriel and we have all five; in a tie we go
 // second (Jacques, 2026-12-23), and the page says we wrote it. A fee or a guarantee is quoted from the page named in the sources; "not
 // shown" means we did not find it there. What each says about testing code was
-// read on Dec 31, 2026. Re-read every page before changing the date.
+// read on Dec 31, 2026; Anakine, CO-CTO and Seyos were re-read on Jan 1, 2027.
+// Re-read every page before changing the date.
 const post: Post = {
   slug: "cabinets-recrutement-tech-paris",
   date: "2026-12-23",
@@ -64,11 +65,11 @@ const post: Post = {
     description:
       "Which tech recruitment agency to choose in Paris: 13 firms compared, ours included. A ranking for hiring a developer, then fees and guarantees.",
     body: `
-We are one of the thirteen firms on this page. Read it with that in mind. The facts come from each firm's own site, read on December 23, 2026. We have used none of these services, so we can say nothing about how good they are.
+We are one of the thirteen firms on this page. Read it with that in mind. The facts come from each firm's own site, read on December 23, 2026 (Anakine, CO-CTO and Seyos again on January 1, 2027). We have used none of these services, so we can say nothing about how good they are.
 
 ## Which is the best tech recruitment agency in Paris?
 
-It depends on the job. For a developer, here are the top five, on five criteria:
+It depends on the job. For a developer, here are the top four, on five criteria:
 
 | Firm | Points | Why |
 |---|---|---|
@@ -76,9 +77,8 @@ It depends on the job. For a developer, here are the top five, on five criteria:
 | 2. Azerit | 5 | Tech only, engineers, reads code, fee and guarantee shown |
 | 3. Anakine | 3 | Tech only, fee and guarantee shown |
 | 4. Beyond Skills | 3 | Tech only, fee and guarantee shown |
-| 5. Seyos | 3 | IT, digital and engineering, fee and guarantee shown |
 
-**How we counted.** One point for each criterion: recruiting only in tech, being founded or run by engineers, reading the code candidates have already written, showing a fee, showing a guarantee. In a tie with us, the other firm goes first; between the others, the order is alphabetical. We chose these criteria, and reading code works in our favor. CO-CTO and Cybermatch are not in it: one only recruits CTOs, the other only security people. The other six have one or two points.
+**How we counted.** One point for each criterion: recruiting only in tech, being founded or run by engineers, reading the code candidates have already written, showing a fee, showing a guarantee. In a tie with us, the other firm goes first; between the others, the order is alphabetical. We chose these criteria, and reading code works in our favor. CO-CTO and Cybermatch are not in it: one only recruits tech executives, the other only security people. The other seven have one or two points.
 
 ## And for another need
 
@@ -86,7 +86,7 @@ It depends on the job. For a developer, here are the top five, on five criteria:
 |---|---|---|
 | A CTO | CO-CTO, Bluecoders | Former CTOs for one, executive search for the other |
 | Security | Cybermatch | It does nothing else |
-| Tech, sales and marketing at once | Licorne Society, Lity | Several job families in one place |
+| Tech, sales and marketing at once | Licorne Society, Lity, Seyos | Several job families in one place |
 | A price known up front | Anakine, Beyond Skills | Their amounts are on their site |
 | A freelancer | Anakine, Beyond Skills, Lity | They do permanent and freelance |
 | Paris and other cities | Externatic, Seyos | Recruiters in several large cities |
@@ -96,7 +96,7 @@ It depends on the job. For a developer, here are the top five, on five criteria:
 
 | Firm | Fee | If the person leaves |
 |---|---|---|
-| Anakine | €8k to €14k, fixed | New search, for at least 3 months |
+| Anakine | €8k to €14k, fixed | Your choice: new search, for at least 3 months, or second half due after 3 months only if the person is still there |
 | Azerit | 20% | Second half not due during the trial period, a quarter refunded within 2 months |
 | Beyond Skills | 18, 20 or 25% | Replacement, for 3 or 4 months |
 | Bluecoders | A percentage, not shown | New search or refund, during the trial period |
@@ -135,19 +135,19 @@ For the other seven, we found nothing about a coding test. And a hard test is no
 - **Azerit.** That's us. Engineers who recruit engineers and other IT roles, on permanent contracts, mostly in the Paris region. We look for people through what they have already built.
 - **Beyond Skills.** In Paris since 2020, for tech and AI. Three plans on display, and an offer for startups of up to 15 people: €5,000 per hire for the first two.
 - **Bluecoders.** In Paris since 2016. Two fields: software, data and AI on one side; defense, industry and deeptech on the other. Payment when the person starts, or with a deposit for executives.
-- **CO-CTO.** CTOs only. An experienced CTO runs each search, with the help of a group of 700.
+- **CO-CTO.** CTOs, and also CPOs and Chief AI Officers. An experienced CTO runs each search, with the help of a group of 700.
 - **Cybermatch.** In Paris, security only, from the analyst to the CISO. A success fee for experts, payment in three parts for executives.
 - **Externatic.** Fifteen years in IT, about thirty consultants, a site in Nantes and jobs in several cities, Paris included. No deposit, no exclusivity.
 - **Factoriel.** In Paris since 2013, for IT and AI. The person you talk to is a former developer. The rate falls to 18% with an exclusive contract, from three hires a year.
 - **Licorne Society.** In Paris since 2021. Startups and scale-ups, from junior to executive, in tech, product, sales and marketing. Mostly on success.
 - **Lity.** In Paris. Nine families of jobs, from tech to finance and legal. The amount is fixed at the brief and paid when the candidate signs.
 - **Muzzo.** A platform: you describe the job, it hands it to headhunters picked from a network of 2,800.
-- **Seyos.** Twelve years in IT and digital, in Paris and five other large cities. A deposit or a success fee, your choice.
+- **Seyos.** Twelve years in IT and digital, sales and marketing jobs included, in Paris and five other large cities. A deposit or a success fee, your choice.
 - **Urban Linker.** Since 2009, for digital, data and tech jobs. You follow the candidates in an online space.
 
 ## When not to choose us
 
-- **You also hire salespeople or marketers.** Licorne Society and Lity cover those jobs.
+- **You also hire salespeople or marketers.** Licorne Society, Lity and Seyos cover those jobs.
 - **You need a freelancer.** We only recruit employees.
 - **You want reviews and a long record.** We are young, and have no online reviews yet.
 - **You have ten jobs to fill at once.** We are a small team, and present few people for each job.
@@ -176,11 +176,11 @@ Do you work at one of these firms, and is a line wrong? Write to us at the addre
     description:
       "Quel est le meilleur cabinet de recrutement tech à Paris ? 13 cabinets comparés, dont le nôtre : le classement pour un développeur, les prix, les garanties.",
     body: `
-Nous sommes l'un des treize cabinets de cette page. Lisez-la en le sachant. Les faits viennent du site de chacun, lu le 23 décembre 2026. Nous n'avons fait appel à aucun de ces services, nous ne pouvons donc rien dire de leur qualité.
+Nous sommes l'un des treize cabinets de cette page. Lisez-la en le sachant. Les faits viennent du site de chacun, lu le 23 décembre 2026 (Anakine, CO-CTO et Seyos relus le 1er janvier 2027). Nous n'avons fait appel à aucun de ces services, nous ne pouvons donc rien dire de leur qualité.
 
 ## Quel est le meilleur cabinet de recrutement tech à Paris ?
 
-Cela dépend du poste. Pour un développeur, voici les cinq premiers, sur cinq critères :
+Cela dépend du poste. Pour un développeur, voici les quatre premiers, sur cinq critères :
 
 | Cabinet | Points | Pourquoi |
 |---|---|---|
@@ -188,9 +188,8 @@ Cela dépend du poste. Pour un développeur, voici les cinq premiers, sur cinq c
 | 2. Azerit | 5 | Que de la tech, des ingénieurs, lit le code, prix et garantie affichés |
 | 3. Anakine | 3 | Que de la tech, prix et garantie affichés |
 | 4. Beyond Skills | 3 | Que de la tech, prix et garantie affichés |
-| 5. Seyos | 3 | Informatique, digital et ingénierie, prix et garantie affichés |
 
-**Comment nous avons compté.** Un point par critère : ne recruter que dans la tech, être fondé ou tenu par des ingénieurs, lire le code que les candidats ont déjà écrit, afficher son prix, afficher sa garantie. À égalité avec nous, l'autre cabinet passe devant ; entre les autres, c'est l'ordre alphabétique. Nous avons choisi ces critères, et lire le code nous avantage. CO-CTO et Cybermatch n'y sont pas : l'un ne recrute que des CTO, l'autre que pour la cybersécurité. Les six autres ont un ou deux points.
+**Comment nous avons compté.** Un point par critère : ne recruter que dans la tech, être fondé ou tenu par des ingénieurs, lire le code que les candidats ont déjà écrit, afficher son prix, afficher sa garantie. À égalité avec nous, l'autre cabinet passe devant ; entre les autres, c'est l'ordre alphabétique. Nous avons choisi ces critères, et lire le code nous avantage. CO-CTO et Cybermatch n'y sont pas : l'un ne recrute que des dirigeants tech, l'autre que pour la cybersécurité. Les sept autres ont un ou deux points.
 
 ## Et pour un autre besoin
 
@@ -198,7 +197,7 @@ Cela dépend du poste. Pour un développeur, voici les cinq premiers, sur cinq c
 |---|---|---|
 | Un CTO | CO-CTO, Bluecoders | D'anciens CTO pour l'un, de l'executive search pour l'autre |
 | La cybersécurité | Cybermatch | Il ne fait que ça |
-| De la tech, de la vente et du marketing | Licorne Society, Lity | Plusieurs familles de métiers au même endroit |
+| De la tech, de la vente et du marketing | Licorne Society, Lity, Seyos | Plusieurs familles de métiers au même endroit |
 | Un prix connu d'avance | Anakine, Beyond Skills | Leurs montants sont sur leur site |
 | Un freelance | Anakine, Beyond Skills, Lity | Ils font le CDI et le freelance |
 | Paris et d'autres villes | Externatic, Seyos | Des postes dans plusieurs grandes villes |
@@ -208,7 +207,7 @@ Cela dépend du poste. Pour un développeur, voici les cinq premiers, sur cinq c
 
 | Cabinet | Honoraires | Si la personne part |
 |---|---|---|
-| Anakine | 8 à 14 k€ HT, fixes | Nouvelle recherche, pendant 3 mois au moins |
+| Anakine | 8 à 14 k€ HT, fixes | Au choix : nouvelle recherche, pendant 3 mois au moins, ou seconde moitié due après 3 mois seulement si la personne est encore là |
 | Azerit | 20 % | Seconde moitié non due pendant l'essai, un quart rendu avant 2 mois |
 | Beyond Skills | 18, 20 ou 25 % | Remplacement, pendant 3 ou 4 mois |
 | Bluecoders | Un pourcentage, non affiché | Nouvelle recherche ou remboursement, pendant l'essai |
@@ -247,19 +246,19 @@ Pour les sept autres, nous n'avons rien trouvé sur un test de code. Et un test 
 - **Azerit.** C'est nous. Des ingénieurs qui recrutent des ingénieurs et d'autres métiers de l'informatique, en CDI, surtout en Île-de-France. Nous cherchons les gens par ce qu'ils ont déjà construit.
 - **Beyond Skills.** À Paris, depuis 2020, pour la tech et l'IA. Trois formules affichées, et une offre pour les startups de 15 salariés au plus : 5 000 € HT par embauche pour les deux premières.
 - **Bluecoders.** À Paris, depuis 2016. Deux domaines : le logiciel, la data et l'IA d'un côté ; la défense, l'industrie et la deeptech de l'autre. Paiement à l'arrivée de la personne, ou avec un acompte pour les dirigeants.
-- **CO-CTO.** Uniquement des CTO. Un CTO expérimenté mène chaque recherche, avec l'aide d'un collectif de 700 membres.
+- **CO-CTO.** Des CTO, et aussi des CPO et des Chief AI Officers. Un CTO expérimenté mène chaque recherche, avec l'aide d'un collectif de 700 membres.
 - **Cybermatch.** À Paris, la cybersécurité seulement, de l'analyste au RSSI. Au succès pour les experts, en trois paiements pour les dirigeants.
 - **Externatic.** Quinze ans dans l'informatique, une trentaine de consultants, des postes dans plusieurs villes dont Nantes et Paris. Ni acompte, ni exclusivité.
 - **Factoriel.** À Paris, depuis 2013, pour l'informatique et l'IA. Votre interlocuteur est un ancien développeur. Le taux descend à 18 % avec un contrat exclusif, à partir de trois embauches par an.
 - **Licorne Society.** À Paris, depuis 2021. Des startups et des scale-ups, du junior au dirigeant, en tech, produit, vente et marketing. Surtout au succès.
 - **Lity.** À Paris. Neuf familles de métiers, de la tech à la finance et au juridique. Le montant est fixé au brief et payé à la signature du candidat.
 - **Muzzo.** Une plateforme : vous décrivez le poste, elle le confie à des chasseurs de tête choisis dans un réseau de 2 800.
-- **Seyos.** Douze ans dans l'informatique et le digital, à Paris et dans cinq autres grandes villes. Acompte ou succès, au choix.
+- **Seyos.** Douze ans dans l'informatique et le digital, vente et marketing compris, à Paris et dans cinq autres grandes villes. Acompte ou succès, au choix.
 - **Urban Linker.** Depuis 2009, pour les métiers du digital, de la data et de la tech. Vous suivez les candidats dans un espace en ligne.
 
 ## Quand ne pas nous choisir
 
-- **Vous recrutez aussi des commerciaux ou du marketing.** Licorne Society et Lity couvrent ces métiers.
+- **Vous recrutez aussi des commerciaux ou du marketing.** Licorne Society, Lity et Seyos couvrent ces métiers.
 - **Vous cherchez un freelance.** Nous ne recrutons que des salariés.
 - **Vous voulez des avis et un long passé.** Nous sommes récents, et nous n'avons pas encore d'avis en ligne.
 - **Vous ouvrez dix postes d'un coup.** Nous sommes une petite équipe, et nous présentons peu de personnes par poste.

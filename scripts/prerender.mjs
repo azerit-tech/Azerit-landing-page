@@ -17,6 +17,7 @@ import {
   OFFERS,
   OFFERS_META,
   offerDesc,
+  offerFacts,
   offerHtml,
   offerTitle,
   EN_SLUGS,
@@ -317,7 +318,7 @@ function pageGraph({ url, path, lang, title, desc, post, blog, role, list, offer
         "@type": "BreadcrumbList",
         name: v.title,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}/` },
+          { "@type": "ListItem", position: 1, name: "Azerit", item: `${SITE_URL}${href(lang, "/")}` },
           { "@type": "ListItem", position: 2, name: "Blog", item: blogUrl },
           { "@type": "ListItem", position: 3, name: v.title, item: url },
         ],
@@ -331,7 +332,7 @@ function pageGraph({ url, path, lang, title, desc, post, blog, role, list, offer
       "@type": "JobPosting",
       "@id": `${url}#job`,
       title: offer.title,
-      description: `<p>${offer.lede}</p>${offerHtml(offer.body)}`,
+      description: `<p>${offer.lede}</p><ul>${offerFacts(offer).map(([name, value]) => `<li>${name} : ${value}</li>`).join("")}</ul>${offerHtml(offer.body)}`,
       identifier: { "@type": "PropertyValue", name: "Azerit", value: offer.slug },
       datePosted: offer.posted,
       employmentType: "FULL_TIME",
@@ -376,7 +377,9 @@ for (const route of ROUTES) {
   const title = attr(route.title ?? HOME_TITLE);
   const desc = route.desc && attr(route.desc);
   const url = `${SITE_URL}${path}`;
-  let html = base.replace(marker, () => `<div id="root">${render(path)}</div>`);
+  const markup = await render(path);
+  // main.tsx hydrates this markup only at its own address
+  let html = base.replace(marker, () => `<div id="root" data-path="${path}">${markup}</div>`);
   html = html
     .replace('<html lang="en">', `<html lang="${lang}">`)
     .replace(/<link rel="canonical" href="[^"]*"/, `<link rel="canonical" href="${url}"`)
@@ -485,7 +488,7 @@ const llms = `# Azerit
 
 > Azerit is a recruiting service for software engineers. Tell it the role you're hiring for; it searches GitHub for the developers who have already built what you need, reads their code (commits, pull requests, reviews), contacts them about their own work, and sends you the one who fits and wants to talk, with skills proven by their work. Built by two engineers from Centrale, Paris. The fee is 20% of the gross annual salary (fixed pay), half when the person starts and half at the end of the trial period if they are still there: no hire, no fee, nothing to start a search.
 
-Azerit does not rank CVs or keywords: it starts from public code. Every match comes with the projects and contributions behind it. Azerit does the outreach itself: candidates are contacted through the professional email they publish, with one personal message about their own work, which is why reply rates are around 30% instead of the 1 to 3% of LinkedIn InMails. The client meets the engineer who answered.
+Azerit does not rank CVs or keywords: it starts from public code. Every match comes with the projects and contributions behind it. Azerit does the outreach itself: candidates are contacted by email and on LinkedIn, with a personal message about their own work. Across six of its engineering campaigns, 21% replied when the first message opened on their code, 11% when it opened on their career history. The client meets the engineer who answered.
 
 ## Pages
 

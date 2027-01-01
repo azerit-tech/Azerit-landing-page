@@ -1,3 +1,128 @@
+/* The fonts, served from here: Google's stylesheet held up the first paint.
+   Google Fonts' own Latin files, under the SIL Open Font License 1.1 (Inter,
+   JetBrains Mono, Newsreader), cut with subset-font to the letters and sizes the
+   site uses. Newsreader's italic is two files: quotes (regular, 16 to 24 px) and
+   titles (semibold, optical size 72). Mono keeps its three weights. */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url("/fonts/inter.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono.woff2") format("woff2");
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/jetbrains-mono-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("/fonts/newsreader.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic-title.woff2") format("woff2");
+}
+/* What shows until they arrive: the system's own, at the same width and height
+   (measured in Chrome on a page by role), so the text does not move. */
+@font-face {
+  font-family: "Inter Fallback";
+  font-style: normal;
+  font-weight: 400 500;
+  src: local("Arial");
+  size-adjust: 106.6%;
+  ascent-override: 91.0%;
+  descent-override: 22.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Inter Fallback";
+  font-style: normal;
+  font-weight: 600 800;
+  src: local("Arial Bold");
+  size-adjust: 101.3%;
+  ascent-override: 95.8%;
+  descent-override: 23.7%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  font-style: normal;
+  font-weight: 400 500;
+  src: local("Georgia");
+  size-adjust: 90.8%;
+  ascent-override: 81.5%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  font-style: normal;
+  font-weight: 600 700;
+  src: local("Georgia Bold");
+  size-adjust: 90.9%;
+  ascent-override: 81.4%;
+  descent-override: 28.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  font-style: italic;
+  font-weight: 400 500;
+  src: local("Georgia Italic");
+  size-adjust: 85.4%;
+  ascent-override: 86.7%;
+  descent-override: 30.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Newsreader Fallback";
+  font-style: italic;
+  font-weight: 600 700;
+  src: local("Georgia Bold Italic");
+  size-adjust: 85.4%;
+  ascent-override: 86.7%;
+  descent-override: 30.4%;
+  line-gap-override: 0%;
+}
+
+
 :root {
   /* light theme; teal + chartreuse accents (from the first logo, the gem) */
   --bg: #ffffff;
@@ -24,7 +149,7 @@
   --dark: #0a0f16;
   --dark-soft: #101722;
   --dark-text: #e6ecf2;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", "Inter Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
   /* the interface voice: nav, buttons, labels, footer. Mono, the engineer's
      voice (Jacques, 2026-11-02: Inter here read as a mix of too many things). */
@@ -43,7 +168,7 @@
   --lawn-rgb: var(--hero-tint-rgb);
   /* the reading serif: the titles across the site, the about letter, the
      blog's headlines and articles */
-  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-serif: "Newsreader", "Newsreader Fallback", Georgia, "Times New Roman", serif;
   /* the cream of the rounded panels, and of a table's head */
   --cream: #faf7f0;
   /* one size for every section title (features, how it works, demo, founders) */

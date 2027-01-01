@@ -17,6 +17,7 @@ export type Offer = {
   place: string;
   employer: string;
   remote?: string;
+  studies: string;
   posted: string;
   hint: string; // a few words on the job, in the bar's menu
   lede: string;
@@ -32,6 +33,8 @@ export const OFFERS: Offer[] = [
     region: "Île-de-France",
     place: "Paris",
     employer: "Un éditeur de logiciel",
+    remote: "Jusqu'à trois jours par semaine, selon l'équipe",
+    studies: "Aucun diplôme demandé",
     posted: "2026-12-23",
     hint: "Disponibilité, alertes, coûts",
     lede: "Vous tenez en production un logiciel professionnel, et vous le rendez plus simple à exploiter.",
@@ -46,7 +49,7 @@ export const OFFERS: Offer[] = [
 
 ## Ce qu'il faut savoir faire
 
-- Exploiter Kubernetes en production : vous l'avez déjà fait.
+- Exploiter Kubernetes en production : vous l'avez déjà fait, à un niveau senior.
 - Décrire une infrastructure avec Terraform et livrer en continu.
 - Travailler à l'aise avec AWS, Linux et le réseau.
 - Écrire du code testé, en Python ou en Node.js.
@@ -61,6 +64,8 @@ export const OFFERS: Offer[] = [
     region: "Île-de-France",
     place: "Paris",
     employer: "Un éditeur de logiciel",
+    remote: "Jusqu'à trois jours par semaine, selon l'équipe",
+    studies: "Aucun diplôme demandé",
     posted: "2026-12-23",
     hint: "Une architecture à construire",
     lede: "Presque tout reste à décider : vous proposez l'architecture sur Google Cloud, puis vous la construisez.",
@@ -74,7 +79,7 @@ export const OFFERS: Offer[] = [
 
 ## Ce qu'il faut savoir faire
 
-- Déployer sur Google Cloud avec Terraform : vous l'avez déjà fait.
+- Déployer sur Google Cloud avec Terraform : vous l'avez déjà fait, à un niveau confirmé.
 - Travailler avec Docker et Kubernetes.
 - Écrire des scripts et du code testé.
 - Garder la tête froide sur un système complexe en production.
@@ -92,6 +97,7 @@ De bonnes bases en réseau et en Linux feront la différence.
     place: "Paris",
     employer: "Un éditeur de logiciel",
     remote: "Jusqu'à trois jours par semaine",
+    studies: "Aucun diplôme demandé",
     posted: "2026-12-23",
     hint: "Comptes, accès, déploiements",
     lede: "Vous construisez ce dont les autres équipes ont besoin : les comptes, les droits d'accès, les outils et les déploiements.",
@@ -121,6 +127,7 @@ De bonnes bases en réseau et en Linux feront la différence.
     place: "Paris",
     employer: "Un éditeur de logiciel",
     remote: "Jusqu'à trois jours par semaine",
+    studies: "Aucun diplôme demandé",
     posted: "2026-12-23",
     hint: "Assistant, outils de rédaction",
     lede: "Vous mettez des modèles de langage dans un outil de travail que des professionnels ouvrent tous les jours.",
@@ -134,7 +141,7 @@ De bonnes bases en réseau et en Linux feront la différence.
 
 ## Ce qu'il faut savoir faire
 
-- Écrire du TypeScript des deux côtés, avec Node.js et React.
+- Écrire du TypeScript des deux côtés, avec Node.js et React, à un niveau senior.
 - Livrer du code testé et fiable.
 - Penser à la personne qui utilise l'écran, pas seulement au code.
 - Expliquer vos choix et accepter ceux des autres.
@@ -151,6 +158,7 @@ Connaître le machine learning est un plus, pas une condition.
     place: "Saint-Étienne",
     employer: "Un groupe industriel",
     remote: "Non, poste sur place",
+    studies: "Aucun diplôme demandé",
     posted: "2026-12-23",
     hint: "API, applications à refaire",
     lede: "Vous remplacez peu à peu des applications anciennes par des outils modernes, à côté de ceux qui s'en servent.",
@@ -179,6 +187,7 @@ Connaître le machine learning est un plus, pas une condition.
     region: "Auvergne-Rhône-Alpes",
     place: "Saint-Étienne",
     employer: "Un groupe industriel",
+    studies: "Formation en informatique",
     posted: "2026-12-23",
     hint: "Messagerie, Teams, accès",
     lede: "Messagerie, Teams, fichiers, accès : vous avez la charge de Microsoft 365 pour tout le groupe.",
@@ -208,6 +217,7 @@ Connaître le machine learning est un plus, pas une condition.
     region: "Auvergne-Rhône-Alpes",
     place: "Saint-Étienne",
     employer: "Un groupe industriel",
+    studies: "Bac +3 à bac +5 en informatique",
     posted: "2026-12-23",
     hint: "Alertes, failles, NIS2",
     lede: "Vous dites si une alerte est grave ou non, et vous veillez à ce que les failles soient vraiment corrigées.",
@@ -236,6 +246,7 @@ Connaître le machine learning est un plus, pas une condition.
     place: "Près de Saint-Étienne",
     employer: "Un groupe industriel",
     remote: "Non, poste sur place",
+    studies: "Bac +4 ou +5 en informatique",
     posted: "2026-12-23",
     hint: "Un modèle commun, site par site",
     lede: "Un seul ERP pour tous les sites : vous construisez le modèle commun, puis vous l'installez site par site.",
@@ -266,6 +277,15 @@ export const OFFERS_META = {
 } as const;
 
 // French adverts must be open to everyone: "H/F" on each
+// its facts, on its page and in its JobPosting data, where Google wants the
+// hours and the studies asked for
+export const offerFacts = (o: Offer): [name: string, value: string][] => [
+  ["Entreprise", o.employer],
+  ["Lieu", o.place],
+  ["Contrat", "CDI, temps plein"],
+  ...(o.remote ? [["Télétravail", o.remote] as [string, string]] : []),
+  ["Formation", o.studies],
+];
 export const offerName = (o: Offer) => `${o.title} (H/F)`;
 export const offerTitle = (o: Offer) => `${o.title} H/F, ${o.city ?? "Loire"} · Azerit`;
 export const offerDesc = (o: Offer) => `${o.employer} recrute en CDI, ${o.place.replace(/^P(?=rès)/, "p")}. ${o.lede}`;
